@@ -1,0 +1,277 @@
+name	op	dtype	output_shape(ggml order)	sources
+embd	GET_ROWS	f32	768, 5, 1, 1	token_embd.weight{768, 50257, 1, 1}, inp_tokens{5, 1, 1, 1}}
+node_1	GET_ROWS	f32	768, 5, 1, 1	token_embd.weight{768, 50257, 1, 1}, inp_mixed_tokens{5, 1, 1, 1}}
+node_2	DUP	f32	768, 5, 1, 1	inp_mixed_embd{768, 5, 1, 1}, }
+(view)	SET_ROWS	f32	768, 5, 1, 1	node_1{768, 5, 1, 1}, inp_mixed_slots{5, 1, 1, 1}}
+pos_embd	GET_ROWS	f32	768, 5, 1, 1	position_embd.weight{768, 1024, 1, 1}, inp_pos{5, 1, 1, 1}}
+inpL	ADD	f32	768, 5, 1, 1	embd{768, 5, 1, 1}, pos_embd{768, 5, 1, 1}}
+norm-0	NORM	f32	768, 5, 1, 1	inpL{768, 5, 1, 1}, }
+norm_w-0	MUL	f32	768, 5, 1, 1	norm-0{768, 5, 1, 1}, blk.0.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-0	ADD	f32	768, 5, 1, 1	norm_w-0{768, 5, 1, 1}, blk.0.attn_norm.bias{768, 1, 1, 1}}
+wqkv-0	MUL_MAT	f32	2304, 5, 1, 1	blk.0.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-0{768, 5, 1, 1}}
+wqkv_b-0	ADD	f32	2304, 5, 1, 1	wqkv-0{2304, 5, 1, 1}, blk.0.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-0	VIEW	f32	64, 12, 5, 1	wqkv_b-0{2304, 5, 1, 1}, }
+Vcur-0	VIEW	f32	64, 12, 5, 1	wqkv_b-0{2304, 5, 1, 1}, }
+Kcur-0	VIEW	f32	64, 12, 5, 1	wqkv_b-0{2304, 5, 1, 1}, }
+node_24	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-0 (view) (permuted){64, 5, 12, 1}, cache_k_l0 (view) (permuted){64, 256, 12, 1}}
+kqv_out-0	RESHAPE	f32	768, 5, 1, 1	node_24{64, 12, 5, 1}, }
+node_26	MUL_MAT	f32	768, 5, 1, 1	blk.0.attn_output.weight{768, 768, 1, 1}, kqv_out-0{768, 5, 1, 1}}
+node_27	ADD	f32	768, 5, 1, 1	node_26{768, 5, 1, 1}, blk.0.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-0	ADD	f32	768, 5, 1, 1	node_27{768, 5, 1, 1}, inpL{768, 5, 1, 1}}
+norm-0	NORM	f32	768, 5, 1, 1	ffn_inp-0{768, 5, 1, 1}, }
+norm_w-0	MUL	f32	768, 5, 1, 1	norm-0{768, 5, 1, 1}, blk.0.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-0	ADD	f32	768, 5, 1, 1	norm_w-0{768, 5, 1, 1}, blk.0.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-0	MUL_MAT	f32	3072, 5, 1, 1	blk.0.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-0{768, 5, 1, 1}}
+ffn_up_b-0	ADD	f32	3072, 5, 1, 1	ffn_up-0{3072, 5, 1, 1}, blk.0.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-0	GELU	f32	3072, 5, 1, 1	ffn_up_b-0{3072, 5, 1, 1}, }
+ffn_down-0	MUL_MAT	f32	768, 5, 1, 1	blk.0.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-0{3072, 5, 1, 1}}
+ffn_out-0	ADD	f32	768, 5, 1, 1	ffn_down-0{768, 5, 1, 1}, blk.0.ffn_down.bias{768, 1, 1, 1}}
+l_out-0	ADD	f32	768, 5, 1, 1	ffn_out-0{768, 5, 1, 1}, ffn_inp-0{768, 5, 1, 1}}
+norm-1	NORM	f32	768, 5, 1, 1	l_out-0{768, 5, 1, 1}, }
+norm_w-1	MUL	f32	768, 5, 1, 1	norm-1{768, 5, 1, 1}, blk.1.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-1	ADD	f32	768, 5, 1, 1	norm_w-1{768, 5, 1, 1}, blk.1.attn_norm.bias{768, 1, 1, 1}}
+wqkv-1	MUL_MAT	f32	2304, 5, 1, 1	blk.1.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-1{768, 5, 1, 1}}
+wqkv_b-1	ADD	f32	2304, 5, 1, 1	wqkv-1{2304, 5, 1, 1}, blk.1.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-1	VIEW	f32	64, 12, 5, 1	wqkv_b-1{2304, 5, 1, 1}, }
+Vcur-1	VIEW	f32	64, 12, 5, 1	wqkv_b-1{2304, 5, 1, 1}, }
+Kcur-1	VIEW	f32	64, 12, 5, 1	wqkv_b-1{2304, 5, 1, 1}, }
+node_56	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-1 (view) (permuted){64, 5, 12, 1}, cache_k_l1 (view) (permuted){64, 256, 12, 1}}
+kqv_out-1	RESHAPE	f32	768, 5, 1, 1	node_56{64, 12, 5, 1}, }
+node_58	MUL_MAT	f32	768, 5, 1, 1	blk.1.attn_output.weight{768, 768, 1, 1}, kqv_out-1{768, 5, 1, 1}}
+node_59	ADD	f32	768, 5, 1, 1	node_58{768, 5, 1, 1}, blk.1.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-1	ADD	f32	768, 5, 1, 1	node_59{768, 5, 1, 1}, l_out-0{768, 5, 1, 1}}
+norm-1	NORM	f32	768, 5, 1, 1	ffn_inp-1{768, 5, 1, 1}, }
+norm_w-1	MUL	f32	768, 5, 1, 1	norm-1{768, 5, 1, 1}, blk.1.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-1	ADD	f32	768, 5, 1, 1	norm_w-1{768, 5, 1, 1}, blk.1.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-1	MUL_MAT	f32	3072, 5, 1, 1	blk.1.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-1{768, 5, 1, 1}}
+ffn_up_b-1	ADD	f32	3072, 5, 1, 1	ffn_up-1{3072, 5, 1, 1}, blk.1.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-1	GELU	f32	3072, 5, 1, 1	ffn_up_b-1{3072, 5, 1, 1}, }
+ffn_down-1	MUL_MAT	f32	768, 5, 1, 1	blk.1.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-1{3072, 5, 1, 1}}
+ffn_out-1	ADD	f32	768, 5, 1, 1	ffn_down-1{768, 5, 1, 1}, blk.1.ffn_down.bias{768, 1, 1, 1}}
+l_out-1	ADD	f32	768, 5, 1, 1	ffn_out-1{768, 5, 1, 1}, ffn_inp-1{768, 5, 1, 1}}
+norm-2	NORM	f32	768, 5, 1, 1	l_out-1{768, 5, 1, 1}, }
+norm_w-2	MUL	f32	768, 5, 1, 1	norm-2{768, 5, 1, 1}, blk.2.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-2	ADD	f32	768, 5, 1, 1	norm_w-2{768, 5, 1, 1}, blk.2.attn_norm.bias{768, 1, 1, 1}}
+wqkv-2	MUL_MAT	f32	2304, 5, 1, 1	blk.2.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-2{768, 5, 1, 1}}
+wqkv_b-2	ADD	f32	2304, 5, 1, 1	wqkv-2{2304, 5, 1, 1}, blk.2.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-2	VIEW	f32	64, 12, 5, 1	wqkv_b-2{2304, 5, 1, 1}, }
+Vcur-2	VIEW	f32	64, 12, 5, 1	wqkv_b-2{2304, 5, 1, 1}, }
+Kcur-2	VIEW	f32	64, 12, 5, 1	wqkv_b-2{2304, 5, 1, 1}, }
+node_88	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-2 (view) (permuted){64, 5, 12, 1}, cache_k_l2 (view) (permuted){64, 256, 12, 1}}
+kqv_out-2	RESHAPE	f32	768, 5, 1, 1	node_88{64, 12, 5, 1}, }
+node_90	MUL_MAT	f32	768, 5, 1, 1	blk.2.attn_output.weight{768, 768, 1, 1}, kqv_out-2{768, 5, 1, 1}}
+node_91	ADD	f32	768, 5, 1, 1	node_90{768, 5, 1, 1}, blk.2.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-2	ADD	f32	768, 5, 1, 1	node_91{768, 5, 1, 1}, l_out-1{768, 5, 1, 1}}
+norm-2	NORM	f32	768, 5, 1, 1	ffn_inp-2{768, 5, 1, 1}, }
+norm_w-2	MUL	f32	768, 5, 1, 1	norm-2{768, 5, 1, 1}, blk.2.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-2	ADD	f32	768, 5, 1, 1	norm_w-2{768, 5, 1, 1}, blk.2.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-2	MUL_MAT	f32	3072, 5, 1, 1	blk.2.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-2{768, 5, 1, 1}}
+ffn_up_b-2	ADD	f32	3072, 5, 1, 1	ffn_up-2{3072, 5, 1, 1}, blk.2.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-2	GELU	f32	3072, 5, 1, 1	ffn_up_b-2{3072, 5, 1, 1}, }
+ffn_down-2	MUL_MAT	f32	768, 5, 1, 1	blk.2.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-2{3072, 5, 1, 1}}
+ffn_out-2	ADD	f32	768, 5, 1, 1	ffn_down-2{768, 5, 1, 1}, blk.2.ffn_down.bias{768, 1, 1, 1}}
+l_out-2	ADD	f32	768, 5, 1, 1	ffn_out-2{768, 5, 1, 1}, ffn_inp-2{768, 5, 1, 1}}
+norm-3	NORM	f32	768, 5, 1, 1	l_out-2{768, 5, 1, 1}, }
+norm_w-3	MUL	f32	768, 5, 1, 1	norm-3{768, 5, 1, 1}, blk.3.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-3	ADD	f32	768, 5, 1, 1	norm_w-3{768, 5, 1, 1}, blk.3.attn_norm.bias{768, 1, 1, 1}}
+wqkv-3	MUL_MAT	f32	2304, 5, 1, 1	blk.3.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-3{768, 5, 1, 1}}
+wqkv_b-3	ADD	f32	2304, 5, 1, 1	wqkv-3{2304, 5, 1, 1}, blk.3.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-3	VIEW	f32	64, 12, 5, 1	wqkv_b-3{2304, 5, 1, 1}, }
+Vcur-3	VIEW	f32	64, 12, 5, 1	wqkv_b-3{2304, 5, 1, 1}, }
+Kcur-3	VIEW	f32	64, 12, 5, 1	wqkv_b-3{2304, 5, 1, 1}, }
+node_120	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-3 (view) (permuted){64, 5, 12, 1}, cache_k_l3 (view) (permuted){64, 256, 12, 1}}
+kqv_out-3	RESHAPE	f32	768, 5, 1, 1	node_120{64, 12, 5, 1}, }
+node_122	MUL_MAT	f32	768, 5, 1, 1	blk.3.attn_output.weight{768, 768, 1, 1}, kqv_out-3{768, 5, 1, 1}}
+node_123	ADD	f32	768, 5, 1, 1	node_122{768, 5, 1, 1}, blk.3.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-3	ADD	f32	768, 5, 1, 1	node_123{768, 5, 1, 1}, l_out-2{768, 5, 1, 1}}
+norm-3	NORM	f32	768, 5, 1, 1	ffn_inp-3{768, 5, 1, 1}, }
+norm_w-3	MUL	f32	768, 5, 1, 1	norm-3{768, 5, 1, 1}, blk.3.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-3	ADD	f32	768, 5, 1, 1	norm_w-3{768, 5, 1, 1}, blk.3.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-3	MUL_MAT	f32	3072, 5, 1, 1	blk.3.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-3{768, 5, 1, 1}}
+ffn_up_b-3	ADD	f32	3072, 5, 1, 1	ffn_up-3{3072, 5, 1, 1}, blk.3.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-3	GELU	f32	3072, 5, 1, 1	ffn_up_b-3{3072, 5, 1, 1}, }
+ffn_down-3	MUL_MAT	f32	768, 5, 1, 1	blk.3.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-3{3072, 5, 1, 1}}
+ffn_out-3	ADD	f32	768, 5, 1, 1	ffn_down-3{768, 5, 1, 1}, blk.3.ffn_down.bias{768, 1, 1, 1}}
+l_out-3	ADD	f32	768, 5, 1, 1	ffn_out-3{768, 5, 1, 1}, ffn_inp-3{768, 5, 1, 1}}
+norm-4	NORM	f32	768, 5, 1, 1	l_out-3{768, 5, 1, 1}, }
+norm_w-4	MUL	f32	768, 5, 1, 1	norm-4{768, 5, 1, 1}, blk.4.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-4	ADD	f32	768, 5, 1, 1	norm_w-4{768, 5, 1, 1}, blk.4.attn_norm.bias{768, 1, 1, 1}}
+wqkv-4	MUL_MAT	f32	2304, 5, 1, 1	blk.4.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-4{768, 5, 1, 1}}
+wqkv_b-4	ADD	f32	2304, 5, 1, 1	wqkv-4{2304, 5, 1, 1}, blk.4.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-4	VIEW	f32	64, 12, 5, 1	wqkv_b-4{2304, 5, 1, 1}, }
+Vcur-4	VIEW	f32	64, 12, 5, 1	wqkv_b-4{2304, 5, 1, 1}, }
+Kcur-4	VIEW	f32	64, 12, 5, 1	wqkv_b-4{2304, 5, 1, 1}, }
+node_152	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-4 (view) (permuted){64, 5, 12, 1}, cache_k_l4 (view) (permuted){64, 256, 12, 1}}
+kqv_out-4	RESHAPE	f32	768, 5, 1, 1	node_152{64, 12, 5, 1}, }
+node_154	MUL_MAT	f32	768, 5, 1, 1	blk.4.attn_output.weight{768, 768, 1, 1}, kqv_out-4{768, 5, 1, 1}}
+node_155	ADD	f32	768, 5, 1, 1	node_154{768, 5, 1, 1}, blk.4.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-4	ADD	f32	768, 5, 1, 1	node_155{768, 5, 1, 1}, l_out-3{768, 5, 1, 1}}
+norm-4	NORM	f32	768, 5, 1, 1	ffn_inp-4{768, 5, 1, 1}, }
+norm_w-4	MUL	f32	768, 5, 1, 1	norm-4{768, 5, 1, 1}, blk.4.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-4	ADD	f32	768, 5, 1, 1	norm_w-4{768, 5, 1, 1}, blk.4.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-4	MUL_MAT	f32	3072, 5, 1, 1	blk.4.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-4{768, 5, 1, 1}}
+ffn_up_b-4	ADD	f32	3072, 5, 1, 1	ffn_up-4{3072, 5, 1, 1}, blk.4.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-4	GELU	f32	3072, 5, 1, 1	ffn_up_b-4{3072, 5, 1, 1}, }
+ffn_down-4	MUL_MAT	f32	768, 5, 1, 1	blk.4.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-4{3072, 5, 1, 1}}
+ffn_out-4	ADD	f32	768, 5, 1, 1	ffn_down-4{768, 5, 1, 1}, blk.4.ffn_down.bias{768, 1, 1, 1}}
+l_out-4	ADD	f32	768, 5, 1, 1	ffn_out-4{768, 5, 1, 1}, ffn_inp-4{768, 5, 1, 1}}
+norm-5	NORM	f32	768, 5, 1, 1	l_out-4{768, 5, 1, 1}, }
+norm_w-5	MUL	f32	768, 5, 1, 1	norm-5{768, 5, 1, 1}, blk.5.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-5	ADD	f32	768, 5, 1, 1	norm_w-5{768, 5, 1, 1}, blk.5.attn_norm.bias{768, 1, 1, 1}}
+wqkv-5	MUL_MAT	f32	2304, 5, 1, 1	blk.5.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-5{768, 5, 1, 1}}
+wqkv_b-5	ADD	f32	2304, 5, 1, 1	wqkv-5{2304, 5, 1, 1}, blk.5.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-5	VIEW	f32	64, 12, 5, 1	wqkv_b-5{2304, 5, 1, 1}, }
+Vcur-5	VIEW	f32	64, 12, 5, 1	wqkv_b-5{2304, 5, 1, 1}, }
+Kcur-5	VIEW	f32	64, 12, 5, 1	wqkv_b-5{2304, 5, 1, 1}, }
+node_184	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-5 (view) (permuted){64, 5, 12, 1}, cache_k_l5 (view) (permuted){64, 256, 12, 1}}
+kqv_out-5	RESHAPE	f32	768, 5, 1, 1	node_184{64, 12, 5, 1}, }
+node_186	MUL_MAT	f32	768, 5, 1, 1	blk.5.attn_output.weight{768, 768, 1, 1}, kqv_out-5{768, 5, 1, 1}}
+node_187	ADD	f32	768, 5, 1, 1	node_186{768, 5, 1, 1}, blk.5.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-5	ADD	f32	768, 5, 1, 1	node_187{768, 5, 1, 1}, l_out-4{768, 5, 1, 1}}
+norm-5	NORM	f32	768, 5, 1, 1	ffn_inp-5{768, 5, 1, 1}, }
+norm_w-5	MUL	f32	768, 5, 1, 1	norm-5{768, 5, 1, 1}, blk.5.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-5	ADD	f32	768, 5, 1, 1	norm_w-5{768, 5, 1, 1}, blk.5.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-5	MUL_MAT	f32	3072, 5, 1, 1	blk.5.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-5{768, 5, 1, 1}}
+ffn_up_b-5	ADD	f32	3072, 5, 1, 1	ffn_up-5{3072, 5, 1, 1}, blk.5.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-5	GELU	f32	3072, 5, 1, 1	ffn_up_b-5{3072, 5, 1, 1}, }
+ffn_down-5	MUL_MAT	f32	768, 5, 1, 1	blk.5.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-5{3072, 5, 1, 1}}
+ffn_out-5	ADD	f32	768, 5, 1, 1	ffn_down-5{768, 5, 1, 1}, blk.5.ffn_down.bias{768, 1, 1, 1}}
+l_out-5	ADD	f32	768, 5, 1, 1	ffn_out-5{768, 5, 1, 1}, ffn_inp-5{768, 5, 1, 1}}
+norm-6	NORM	f32	768, 5, 1, 1	l_out-5{768, 5, 1, 1}, }
+norm_w-6	MUL	f32	768, 5, 1, 1	norm-6{768, 5, 1, 1}, blk.6.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-6	ADD	f32	768, 5, 1, 1	norm_w-6{768, 5, 1, 1}, blk.6.attn_norm.bias{768, 1, 1, 1}}
+wqkv-6	MUL_MAT	f32	2304, 5, 1, 1	blk.6.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-6{768, 5, 1, 1}}
+wqkv_b-6	ADD	f32	2304, 5, 1, 1	wqkv-6{2304, 5, 1, 1}, blk.6.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-6	VIEW	f32	64, 12, 5, 1	wqkv_b-6{2304, 5, 1, 1}, }
+Vcur-6	VIEW	f32	64, 12, 5, 1	wqkv_b-6{2304, 5, 1, 1}, }
+Kcur-6	VIEW	f32	64, 12, 5, 1	wqkv_b-6{2304, 5, 1, 1}, }
+node_216	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-6 (view) (permuted){64, 5, 12, 1}, cache_k_l6 (view) (permuted){64, 256, 12, 1}}
+kqv_out-6	RESHAPE	f32	768, 5, 1, 1	node_216{64, 12, 5, 1}, }
+node_218	MUL_MAT	f32	768, 5, 1, 1	blk.6.attn_output.weight{768, 768, 1, 1}, kqv_out-6{768, 5, 1, 1}}
+node_219	ADD	f32	768, 5, 1, 1	node_218{768, 5, 1, 1}, blk.6.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-6	ADD	f32	768, 5, 1, 1	node_219{768, 5, 1, 1}, l_out-5{768, 5, 1, 1}}
+norm-6	NORM	f32	768, 5, 1, 1	ffn_inp-6{768, 5, 1, 1}, }
+norm_w-6	MUL	f32	768, 5, 1, 1	norm-6{768, 5, 1, 1}, blk.6.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-6	ADD	f32	768, 5, 1, 1	norm_w-6{768, 5, 1, 1}, blk.6.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-6	MUL_MAT	f32	3072, 5, 1, 1	blk.6.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-6{768, 5, 1, 1}}
+ffn_up_b-6	ADD	f32	3072, 5, 1, 1	ffn_up-6{3072, 5, 1, 1}, blk.6.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-6	GELU	f32	3072, 5, 1, 1	ffn_up_b-6{3072, 5, 1, 1}, }
+ffn_down-6	MUL_MAT	f32	768, 5, 1, 1	blk.6.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-6{3072, 5, 1, 1}}
+ffn_out-6	ADD	f32	768, 5, 1, 1	ffn_down-6{768, 5, 1, 1}, blk.6.ffn_down.bias{768, 1, 1, 1}}
+l_out-6	ADD	f32	768, 5, 1, 1	ffn_out-6{768, 5, 1, 1}, ffn_inp-6{768, 5, 1, 1}}
+norm-7	NORM	f32	768, 5, 1, 1	l_out-6{768, 5, 1, 1}, }
+norm_w-7	MUL	f32	768, 5, 1, 1	norm-7{768, 5, 1, 1}, blk.7.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-7	ADD	f32	768, 5, 1, 1	norm_w-7{768, 5, 1, 1}, blk.7.attn_norm.bias{768, 1, 1, 1}}
+wqkv-7	MUL_MAT	f32	2304, 5, 1, 1	blk.7.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-7{768, 5, 1, 1}}
+wqkv_b-7	ADD	f32	2304, 5, 1, 1	wqkv-7{2304, 5, 1, 1}, blk.7.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-7	VIEW	f32	64, 12, 5, 1	wqkv_b-7{2304, 5, 1, 1}, }
+Vcur-7	VIEW	f32	64, 12, 5, 1	wqkv_b-7{2304, 5, 1, 1}, }
+Kcur-7	VIEW	f32	64, 12, 5, 1	wqkv_b-7{2304, 5, 1, 1}, }
+node_248	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-7 (view) (permuted){64, 5, 12, 1}, cache_k_l7 (view) (permuted){64, 256, 12, 1}}
+kqv_out-7	RESHAPE	f32	768, 5, 1, 1	node_248{64, 12, 5, 1}, }
+node_250	MUL_MAT	f32	768, 5, 1, 1	blk.7.attn_output.weight{768, 768, 1, 1}, kqv_out-7{768, 5, 1, 1}}
+node_251	ADD	f32	768, 5, 1, 1	node_250{768, 5, 1, 1}, blk.7.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-7	ADD	f32	768, 5, 1, 1	node_251{768, 5, 1, 1}, l_out-6{768, 5, 1, 1}}
+norm-7	NORM	f32	768, 5, 1, 1	ffn_inp-7{768, 5, 1, 1}, }
+norm_w-7	MUL	f32	768, 5, 1, 1	norm-7{768, 5, 1, 1}, blk.7.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-7	ADD	f32	768, 5, 1, 1	norm_w-7{768, 5, 1, 1}, blk.7.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-7	MUL_MAT	f32	3072, 5, 1, 1	blk.7.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-7{768, 5, 1, 1}}
+ffn_up_b-7	ADD	f32	3072, 5, 1, 1	ffn_up-7{3072, 5, 1, 1}, blk.7.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-7	GELU	f32	3072, 5, 1, 1	ffn_up_b-7{3072, 5, 1, 1}, }
+ffn_down-7	MUL_MAT	f32	768, 5, 1, 1	blk.7.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-7{3072, 5, 1, 1}}
+ffn_out-7	ADD	f32	768, 5, 1, 1	ffn_down-7{768, 5, 1, 1}, blk.7.ffn_down.bias{768, 1, 1, 1}}
+l_out-7	ADD	f32	768, 5, 1, 1	ffn_out-7{768, 5, 1, 1}, ffn_inp-7{768, 5, 1, 1}}
+norm-8	NORM	f32	768, 5, 1, 1	l_out-7{768, 5, 1, 1}, }
+norm_w-8	MUL	f32	768, 5, 1, 1	norm-8{768, 5, 1, 1}, blk.8.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-8	ADD	f32	768, 5, 1, 1	norm_w-8{768, 5, 1, 1}, blk.8.attn_norm.bias{768, 1, 1, 1}}
+wqkv-8	MUL_MAT	f32	2304, 5, 1, 1	blk.8.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-8{768, 5, 1, 1}}
+wqkv_b-8	ADD	f32	2304, 5, 1, 1	wqkv-8{2304, 5, 1, 1}, blk.8.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-8	VIEW	f32	64, 12, 5, 1	wqkv_b-8{2304, 5, 1, 1}, }
+Vcur-8	VIEW	f32	64, 12, 5, 1	wqkv_b-8{2304, 5, 1, 1}, }
+Kcur-8	VIEW	f32	64, 12, 5, 1	wqkv_b-8{2304, 5, 1, 1}, }
+node_280	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-8 (view) (permuted){64, 5, 12, 1}, cache_k_l8 (view) (permuted){64, 256, 12, 1}}
+kqv_out-8	RESHAPE	f32	768, 5, 1, 1	node_280{64, 12, 5, 1}, }
+node_282	MUL_MAT	f32	768, 5, 1, 1	blk.8.attn_output.weight{768, 768, 1, 1}, kqv_out-8{768, 5, 1, 1}}
+node_283	ADD	f32	768, 5, 1, 1	node_282{768, 5, 1, 1}, blk.8.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-8	ADD	f32	768, 5, 1, 1	node_283{768, 5, 1, 1}, l_out-7{768, 5, 1, 1}}
+norm-8	NORM	f32	768, 5, 1, 1	ffn_inp-8{768, 5, 1, 1}, }
+norm_w-8	MUL	f32	768, 5, 1, 1	norm-8{768, 5, 1, 1}, blk.8.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-8	ADD	f32	768, 5, 1, 1	norm_w-8{768, 5, 1, 1}, blk.8.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-8	MUL_MAT	f32	3072, 5, 1, 1	blk.8.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-8{768, 5, 1, 1}}
+ffn_up_b-8	ADD	f32	3072, 5, 1, 1	ffn_up-8{3072, 5, 1, 1}, blk.8.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-8	GELU	f32	3072, 5, 1, 1	ffn_up_b-8{3072, 5, 1, 1}, }
+ffn_down-8	MUL_MAT	f32	768, 5, 1, 1	blk.8.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-8{3072, 5, 1, 1}}
+ffn_out-8	ADD	f32	768, 5, 1, 1	ffn_down-8{768, 5, 1, 1}, blk.8.ffn_down.bias{768, 1, 1, 1}}
+l_out-8	ADD	f32	768, 5, 1, 1	ffn_out-8{768, 5, 1, 1}, ffn_inp-8{768, 5, 1, 1}}
+norm-9	NORM	f32	768, 5, 1, 1	l_out-8{768, 5, 1, 1}, }
+norm_w-9	MUL	f32	768, 5, 1, 1	norm-9{768, 5, 1, 1}, blk.9.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-9	ADD	f32	768, 5, 1, 1	norm_w-9{768, 5, 1, 1}, blk.9.attn_norm.bias{768, 1, 1, 1}}
+wqkv-9	MUL_MAT	f32	2304, 5, 1, 1	blk.9.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-9{768, 5, 1, 1}}
+wqkv_b-9	ADD	f32	2304, 5, 1, 1	wqkv-9{2304, 5, 1, 1}, blk.9.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-9	VIEW	f32	64, 12, 5, 1	wqkv_b-9{2304, 5, 1, 1}, }
+Vcur-9	VIEW	f32	64, 12, 5, 1	wqkv_b-9{2304, 5, 1, 1}, }
+Kcur-9	VIEW	f32	64, 12, 5, 1	wqkv_b-9{2304, 5, 1, 1}, }
+node_312	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-9 (view) (permuted){64, 5, 12, 1}, cache_k_l9 (view) (permuted){64, 256, 12, 1}}
+kqv_out-9	RESHAPE	f32	768, 5, 1, 1	node_312{64, 12, 5, 1}, }
+node_314	MUL_MAT	f32	768, 5, 1, 1	blk.9.attn_output.weight{768, 768, 1, 1}, kqv_out-9{768, 5, 1, 1}}
+node_315	ADD	f32	768, 5, 1, 1	node_314{768, 5, 1, 1}, blk.9.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-9	ADD	f32	768, 5, 1, 1	node_315{768, 5, 1, 1}, l_out-8{768, 5, 1, 1}}
+norm-9	NORM	f32	768, 5, 1, 1	ffn_inp-9{768, 5, 1, 1}, }
+norm_w-9	MUL	f32	768, 5, 1, 1	norm-9{768, 5, 1, 1}, blk.9.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-9	ADD	f32	768, 5, 1, 1	norm_w-9{768, 5, 1, 1}, blk.9.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-9	MUL_MAT	f32	3072, 5, 1, 1	blk.9.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-9{768, 5, 1, 1}}
+ffn_up_b-9	ADD	f32	3072, 5, 1, 1	ffn_up-9{3072, 5, 1, 1}, blk.9.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-9	GELU	f32	3072, 5, 1, 1	ffn_up_b-9{3072, 5, 1, 1}, }
+ffn_down-9	MUL_MAT	f32	768, 5, 1, 1	blk.9.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-9{3072, 5, 1, 1}}
+ffn_out-9	ADD	f32	768, 5, 1, 1	ffn_down-9{768, 5, 1, 1}, blk.9.ffn_down.bias{768, 1, 1, 1}}
+l_out-9	ADD	f32	768, 5, 1, 1	ffn_out-9{768, 5, 1, 1}, ffn_inp-9{768, 5, 1, 1}}
+norm-10	NORM	f32	768, 5, 1, 1	l_out-9{768, 5, 1, 1}, }
+norm_w-10	MUL	f32	768, 5, 1, 1	norm-10{768, 5, 1, 1}, blk.10.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-10	ADD	f32	768, 5, 1, 1	norm_w-10{768, 5, 1, 1}, blk.10.attn_norm.bias{768, 1, 1, 1}}
+wqkv-10	MUL_MAT	f32	2304, 5, 1, 1	blk.10.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-10{768, 5, 1, 1}}
+wqkv_b-10	ADD	f32	2304, 5, 1, 1	wqkv-10{2304, 5, 1, 1}, blk.10.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-10	VIEW	f32	64, 12, 5, 1	wqkv_b-10{2304, 5, 1, 1}, }
+Vcur-10	VIEW	f32	64, 12, 5, 1	wqkv_b-10{2304, 5, 1, 1}, }
+Kcur-10	VIEW	f32	64, 12, 5, 1	wqkv_b-10{2304, 5, 1, 1}, }
+node_344	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-10 (view) (permuted){64, 5, 12, 1}, cache_k_l10 (view) (permuted){64, 256, 12, 1}}
+kqv_out-10	RESHAPE	f32	768, 5, 1, 1	node_344{64, 12, 5, 1}, }
+node_346	MUL_MAT	f32	768, 5, 1, 1	blk.10.attn_output.weight{768, 768, 1, 1}, kqv_out-10{768, 5, 1, 1}}
+node_347	ADD	f32	768, 5, 1, 1	node_346{768, 5, 1, 1}, blk.10.attn_output.bias{768, 1, 1, 1}}
+ffn_inp-10	ADD	f32	768, 5, 1, 1	node_347{768, 5, 1, 1}, l_out-9{768, 5, 1, 1}}
+norm-10	NORM	f32	768, 5, 1, 1	ffn_inp-10{768, 5, 1, 1}, }
+norm_w-10	MUL	f32	768, 5, 1, 1	norm-10{768, 5, 1, 1}, blk.10.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-10	ADD	f32	768, 5, 1, 1	norm_w-10{768, 5, 1, 1}, blk.10.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-10	MUL_MAT	f32	3072, 5, 1, 1	blk.10.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-10{768, 5, 1, 1}}
+ffn_up_b-10	ADD	f32	3072, 5, 1, 1	ffn_up-10{3072, 5, 1, 1}, blk.10.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-10	GELU	f32	3072, 5, 1, 1	ffn_up_b-10{3072, 5, 1, 1}, }
+ffn_down-10	MUL_MAT	f32	768, 5, 1, 1	blk.10.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-10{3072, 5, 1, 1}}
+ffn_out-10	ADD	f32	768, 5, 1, 1	ffn_down-10{768, 5, 1, 1}, blk.10.ffn_down.bias{768, 1, 1, 1}}
+l_out-10	ADD	f32	768, 5, 1, 1	ffn_out-10{768, 5, 1, 1}, ffn_inp-10{768, 5, 1, 1}}
+norm-11	NORM	f32	768, 5, 1, 1	l_out-10{768, 5, 1, 1}, }
+norm_w-11	MUL	f32	768, 5, 1, 1	norm-11{768, 5, 1, 1}, blk.11.attn_norm.weight{768, 1, 1, 1}}
+attn_norm-11	ADD	f32	768, 5, 1, 1	norm_w-11{768, 5, 1, 1}, blk.11.attn_norm.bias{768, 1, 1, 1}}
+wqkv-11	MUL_MAT	f32	2304, 5, 1, 1	blk.11.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-11{768, 5, 1, 1}}
+wqkv_b-11	ADD	f32	2304, 5, 1, 1	wqkv-11{2304, 5, 1, 1}, blk.11.attn_qkv.bias{2304, 1, 1, 1}}
+Qcur-11	VIEW	f32	64, 12, 5, 1	wqkv_b-11{2304, 5, 1, 1}, }
+Vcur-11	VIEW	f32	64, 12, 5, 1	wqkv_b-11{2304, 5, 1, 1}, }
+Kcur-11	VIEW	f32	64, 12, 5, 1	wqkv_b-11{2304, 5, 1, 1}, }
+node_376	FLASH_ATTN_EXT	f32	64, 12, 5, 1	Qcur-11 (view) (permuted){64, 5, 12, 1}, cache_k_l11 (view) (permuted){64, 256, 12, 1}}
+kqv_out-11	RESHAPE	f32	768, 5, 1, 1	node_376{64, 12, 5, 1}, }
+node_378	MUL_MAT	f32	768, 5, 1, 1	blk.11.attn_output.weight{768, 768, 1, 1}, kqv_out-11{768, 5, 1, 1}}
+node_379	ADD	f32	768, 5, 1, 1	node_378{768, 5, 1, 1}, blk.11.attn_output.bias{768, 1, 1, 1}}
+node_380	GET_ROWS	f32	768, 1, 1, 1	node_379{768, 5, 1, 1}, out_ids{1, 1, 1, 1}}
+node_381	GET_ROWS	f32	768, 1, 1, 1	l_out-10{768, 5, 1, 1}, out_ids{1, 1, 1, 1}}
+ffn_inp-11	ADD	f32	768, 1, 1, 1	node_380{768, 1, 1, 1}, node_381{768, 1, 1, 1}}
+norm-11	NORM	f32	768, 1, 1, 1	ffn_inp-11{768, 1, 1, 1}, }
+norm_w-11	MUL	f32	768, 1, 1, 1	norm-11{768, 1, 1, 1}, blk.11.ffn_norm.weight{768, 1, 1, 1}}
+ffn_norm-11	ADD	f32	768, 1, 1, 1	norm_w-11{768, 1, 1, 1}, blk.11.ffn_norm.bias{768, 1, 1, 1}}
+ffn_up-11	MUL_MAT	f32	3072, 1, 1, 1	blk.11.ffn_up.weight{768, 3072, 1, 1}, ffn_norm-11{768, 1, 1, 1}}
+ffn_up_b-11	ADD	f32	3072, 1, 1, 1	ffn_up-11{3072, 1, 1, 1}, blk.11.ffn_up.bias{3072, 1, 1, 1}}
+ffn_gelu-11	GELU	f32	3072, 1, 1, 1	ffn_up_b-11{3072, 1, 1, 1}, }
+ffn_down-11	MUL_MAT	f32	768, 1, 1, 1	blk.11.ffn_down.weight{3072, 768, 1, 1}, ffn_gelu-11{3072, 1, 1, 1}}
+ffn_out-11	ADD	f32	768, 1, 1, 1	ffn_down-11{768, 1, 1, 1}, blk.11.ffn_down.bias{768, 1, 1, 1}}
+l_out-11	ADD	f32	768, 1, 1, 1	ffn_out-11{768, 1, 1, 1}, ffn_inp-11{768, 1, 1, 1}}
+norm	NORM	f32	768, 1, 1, 1	l_out-11{768, 1, 1, 1}, }
+norm_w	MUL	f32	768, 1, 1, 1	norm{768, 1, 1, 1}, output_norm.weight{768, 1, 1, 1}}
+result_norm	ADD	f32	768, 1, 1, 1	norm_w{768, 1, 1, 1}, output_norm.bias{768, 1, 1, 1}}
+result_output	MUL_MAT	f32	50257, 1, 1, 1	token_embd.weight{768, 50257, 1, 1}, result_norm{768, 1, 1, 1}}

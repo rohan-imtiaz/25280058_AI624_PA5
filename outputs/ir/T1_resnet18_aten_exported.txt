@@ -1,0 +1,194 @@
+graph():
+    %p_conv1_weight : [num_users=1] = placeholder[target=p_conv1_weight]
+    %p_bn1_weight : [num_users=1] = placeholder[target=p_bn1_weight]
+    %p_bn1_bias : [num_users=1] = placeholder[target=p_bn1_bias]
+    %p_layer1_0_conv1_weight : [num_users=1] = placeholder[target=p_layer1_0_conv1_weight]
+    %p_layer1_0_bn1_weight : [num_users=1] = placeholder[target=p_layer1_0_bn1_weight]
+    %p_layer1_0_bn1_bias : [num_users=1] = placeholder[target=p_layer1_0_bn1_bias]
+    %p_layer1_0_conv2_weight : [num_users=1] = placeholder[target=p_layer1_0_conv2_weight]
+    %p_layer1_0_bn2_weight : [num_users=1] = placeholder[target=p_layer1_0_bn2_weight]
+    %p_layer1_0_bn2_bias : [num_users=1] = placeholder[target=p_layer1_0_bn2_bias]
+    %p_layer1_1_conv1_weight : [num_users=1] = placeholder[target=p_layer1_1_conv1_weight]
+    %p_layer1_1_bn1_weight : [num_users=1] = placeholder[target=p_layer1_1_bn1_weight]
+    %p_layer1_1_bn1_bias : [num_users=1] = placeholder[target=p_layer1_1_bn1_bias]
+    %p_layer1_1_conv2_weight : [num_users=1] = placeholder[target=p_layer1_1_conv2_weight]
+    %p_layer1_1_bn2_weight : [num_users=1] = placeholder[target=p_layer1_1_bn2_weight]
+    %p_layer1_1_bn2_bias : [num_users=1] = placeholder[target=p_layer1_1_bn2_bias]
+    %p_layer2_0_conv1_weight : [num_users=1] = placeholder[target=p_layer2_0_conv1_weight]
+    %p_layer2_0_bn1_weight : [num_users=1] = placeholder[target=p_layer2_0_bn1_weight]
+    %p_layer2_0_bn1_bias : [num_users=1] = placeholder[target=p_layer2_0_bn1_bias]
+    %p_layer2_0_conv2_weight : [num_users=1] = placeholder[target=p_layer2_0_conv2_weight]
+    %p_layer2_0_bn2_weight : [num_users=1] = placeholder[target=p_layer2_0_bn2_weight]
+    %p_layer2_0_bn2_bias : [num_users=1] = placeholder[target=p_layer2_0_bn2_bias]
+    %p_layer2_0_downsample_0_weight : [num_users=1] = placeholder[target=p_layer2_0_downsample_0_weight]
+    %p_layer2_0_downsample_1_weight : [num_users=1] = placeholder[target=p_layer2_0_downsample_1_weight]
+    %p_layer2_0_downsample_1_bias : [num_users=1] = placeholder[target=p_layer2_0_downsample_1_bias]
+    %p_layer2_1_conv1_weight : [num_users=1] = placeholder[target=p_layer2_1_conv1_weight]
+    %p_layer2_1_bn1_weight : [num_users=1] = placeholder[target=p_layer2_1_bn1_weight]
+    %p_layer2_1_bn1_bias : [num_users=1] = placeholder[target=p_layer2_1_bn1_bias]
+    %p_layer2_1_conv2_weight : [num_users=1] = placeholder[target=p_layer2_1_conv2_weight]
+    %p_layer2_1_bn2_weight : [num_users=1] = placeholder[target=p_layer2_1_bn2_weight]
+    %p_layer2_1_bn2_bias : [num_users=1] = placeholder[target=p_layer2_1_bn2_bias]
+    %p_layer3_0_conv1_weight : [num_users=1] = placeholder[target=p_layer3_0_conv1_weight]
+    %p_layer3_0_bn1_weight : [num_users=1] = placeholder[target=p_layer3_0_bn1_weight]
+    %p_layer3_0_bn1_bias : [num_users=1] = placeholder[target=p_layer3_0_bn1_bias]
+    %p_layer3_0_conv2_weight : [num_users=1] = placeholder[target=p_layer3_0_conv2_weight]
+    %p_layer3_0_bn2_weight : [num_users=1] = placeholder[target=p_layer3_0_bn2_weight]
+    %p_layer3_0_bn2_bias : [num_users=1] = placeholder[target=p_layer3_0_bn2_bias]
+    %p_layer3_0_downsample_0_weight : [num_users=1] = placeholder[target=p_layer3_0_downsample_0_weight]
+    %p_layer3_0_downsample_1_weight : [num_users=1] = placeholder[target=p_layer3_0_downsample_1_weight]
+    %p_layer3_0_downsample_1_bias : [num_users=1] = placeholder[target=p_layer3_0_downsample_1_bias]
+    %p_layer3_1_conv1_weight : [num_users=1] = placeholder[target=p_layer3_1_conv1_weight]
+    %p_layer3_1_bn1_weight : [num_users=1] = placeholder[target=p_layer3_1_bn1_weight]
+    %p_layer3_1_bn1_bias : [num_users=1] = placeholder[target=p_layer3_1_bn1_bias]
+    %p_layer3_1_conv2_weight : [num_users=1] = placeholder[target=p_layer3_1_conv2_weight]
+    %p_layer3_1_bn2_weight : [num_users=1] = placeholder[target=p_layer3_1_bn2_weight]
+    %p_layer3_1_bn2_bias : [num_users=1] = placeholder[target=p_layer3_1_bn2_bias]
+    %p_layer4_0_conv1_weight : [num_users=1] = placeholder[target=p_layer4_0_conv1_weight]
+    %p_layer4_0_bn1_weight : [num_users=1] = placeholder[target=p_layer4_0_bn1_weight]
+    %p_layer4_0_bn1_bias : [num_users=1] = placeholder[target=p_layer4_0_bn1_bias]
+    %p_layer4_0_conv2_weight : [num_users=1] = placeholder[target=p_layer4_0_conv2_weight]
+    %p_layer4_0_bn2_weight : [num_users=1] = placeholder[target=p_layer4_0_bn2_weight]
+    %p_layer4_0_bn2_bias : [num_users=1] = placeholder[target=p_layer4_0_bn2_bias]
+    %p_layer4_0_downsample_0_weight : [num_users=1] = placeholder[target=p_layer4_0_downsample_0_weight]
+    %p_layer4_0_downsample_1_weight : [num_users=1] = placeholder[target=p_layer4_0_downsample_1_weight]
+    %p_layer4_0_downsample_1_bias : [num_users=1] = placeholder[target=p_layer4_0_downsample_1_bias]
+    %p_layer4_1_conv1_weight : [num_users=1] = placeholder[target=p_layer4_1_conv1_weight]
+    %p_layer4_1_bn1_weight : [num_users=1] = placeholder[target=p_layer4_1_bn1_weight]
+    %p_layer4_1_bn1_bias : [num_users=1] = placeholder[target=p_layer4_1_bn1_bias]
+    %p_layer4_1_conv2_weight : [num_users=1] = placeholder[target=p_layer4_1_conv2_weight]
+    %p_layer4_1_bn2_weight : [num_users=1] = placeholder[target=p_layer4_1_bn2_weight]
+    %p_layer4_1_bn2_bias : [num_users=1] = placeholder[target=p_layer4_1_bn2_bias]
+    %p_fc_weight : [num_users=1] = placeholder[target=p_fc_weight]
+    %p_fc_bias : [num_users=1] = placeholder[target=p_fc_bias]
+    %b_bn1_running_mean : [num_users=1] = placeholder[target=b_bn1_running_mean]
+    %b_bn1_running_var : [num_users=1] = placeholder[target=b_bn1_running_var]
+    %b_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_bn1_num_batches_tracked]
+    %b_layer1_0_bn1_running_mean : [num_users=1] = placeholder[target=b_layer1_0_bn1_running_mean]
+    %b_layer1_0_bn1_running_var : [num_users=1] = placeholder[target=b_layer1_0_bn1_running_var]
+    %b_layer1_0_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer1_0_bn1_num_batches_tracked]
+    %b_layer1_0_bn2_running_mean : [num_users=1] = placeholder[target=b_layer1_0_bn2_running_mean]
+    %b_layer1_0_bn2_running_var : [num_users=1] = placeholder[target=b_layer1_0_bn2_running_var]
+    %b_layer1_0_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer1_0_bn2_num_batches_tracked]
+    %b_layer1_1_bn1_running_mean : [num_users=1] = placeholder[target=b_layer1_1_bn1_running_mean]
+    %b_layer1_1_bn1_running_var : [num_users=1] = placeholder[target=b_layer1_1_bn1_running_var]
+    %b_layer1_1_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer1_1_bn1_num_batches_tracked]
+    %b_layer1_1_bn2_running_mean : [num_users=1] = placeholder[target=b_layer1_1_bn2_running_mean]
+    %b_layer1_1_bn2_running_var : [num_users=1] = placeholder[target=b_layer1_1_bn2_running_var]
+    %b_layer1_1_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer1_1_bn2_num_batches_tracked]
+    %b_layer2_0_bn1_running_mean : [num_users=1] = placeholder[target=b_layer2_0_bn1_running_mean]
+    %b_layer2_0_bn1_running_var : [num_users=1] = placeholder[target=b_layer2_0_bn1_running_var]
+    %b_layer2_0_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer2_0_bn1_num_batches_tracked]
+    %b_layer2_0_bn2_running_mean : [num_users=1] = placeholder[target=b_layer2_0_bn2_running_mean]
+    %b_layer2_0_bn2_running_var : [num_users=1] = placeholder[target=b_layer2_0_bn2_running_var]
+    %b_layer2_0_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer2_0_bn2_num_batches_tracked]
+    %b_layer2_0_downsample_1_running_mean : [num_users=1] = placeholder[target=b_layer2_0_downsample_1_running_mean]
+    %b_layer2_0_downsample_1_running_var : [num_users=1] = placeholder[target=b_layer2_0_downsample_1_running_var]
+    %b_layer2_0_downsample_1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer2_0_downsample_1_num_batches_tracked]
+    %b_layer2_1_bn1_running_mean : [num_users=1] = placeholder[target=b_layer2_1_bn1_running_mean]
+    %b_layer2_1_bn1_running_var : [num_users=1] = placeholder[target=b_layer2_1_bn1_running_var]
+    %b_layer2_1_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer2_1_bn1_num_batches_tracked]
+    %b_layer2_1_bn2_running_mean : [num_users=1] = placeholder[target=b_layer2_1_bn2_running_mean]
+    %b_layer2_1_bn2_running_var : [num_users=1] = placeholder[target=b_layer2_1_bn2_running_var]
+    %b_layer2_1_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer2_1_bn2_num_batches_tracked]
+    %b_layer3_0_bn1_running_mean : [num_users=1] = placeholder[target=b_layer3_0_bn1_running_mean]
+    %b_layer3_0_bn1_running_var : [num_users=1] = placeholder[target=b_layer3_0_bn1_running_var]
+    %b_layer3_0_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer3_0_bn1_num_batches_tracked]
+    %b_layer3_0_bn2_running_mean : [num_users=1] = placeholder[target=b_layer3_0_bn2_running_mean]
+    %b_layer3_0_bn2_running_var : [num_users=1] = placeholder[target=b_layer3_0_bn2_running_var]
+    %b_layer3_0_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer3_0_bn2_num_batches_tracked]
+    %b_layer3_0_downsample_1_running_mean : [num_users=1] = placeholder[target=b_layer3_0_downsample_1_running_mean]
+    %b_layer3_0_downsample_1_running_var : [num_users=1] = placeholder[target=b_layer3_0_downsample_1_running_var]
+    %b_layer3_0_downsample_1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer3_0_downsample_1_num_batches_tracked]
+    %b_layer3_1_bn1_running_mean : [num_users=1] = placeholder[target=b_layer3_1_bn1_running_mean]
+    %b_layer3_1_bn1_running_var : [num_users=1] = placeholder[target=b_layer3_1_bn1_running_var]
+    %b_layer3_1_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer3_1_bn1_num_batches_tracked]
+    %b_layer3_1_bn2_running_mean : [num_users=1] = placeholder[target=b_layer3_1_bn2_running_mean]
+    %b_layer3_1_bn2_running_var : [num_users=1] = placeholder[target=b_layer3_1_bn2_running_var]
+    %b_layer3_1_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer3_1_bn2_num_batches_tracked]
+    %b_layer4_0_bn1_running_mean : [num_users=1] = placeholder[target=b_layer4_0_bn1_running_mean]
+    %b_layer4_0_bn1_running_var : [num_users=1] = placeholder[target=b_layer4_0_bn1_running_var]
+    %b_layer4_0_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer4_0_bn1_num_batches_tracked]
+    %b_layer4_0_bn2_running_mean : [num_users=1] = placeholder[target=b_layer4_0_bn2_running_mean]
+    %b_layer4_0_bn2_running_var : [num_users=1] = placeholder[target=b_layer4_0_bn2_running_var]
+    %b_layer4_0_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer4_0_bn2_num_batches_tracked]
+    %b_layer4_0_downsample_1_running_mean : [num_users=1] = placeholder[target=b_layer4_0_downsample_1_running_mean]
+    %b_layer4_0_downsample_1_running_var : [num_users=1] = placeholder[target=b_layer4_0_downsample_1_running_var]
+    %b_layer4_0_downsample_1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer4_0_downsample_1_num_batches_tracked]
+    %b_layer4_1_bn1_running_mean : [num_users=1] = placeholder[target=b_layer4_1_bn1_running_mean]
+    %b_layer4_1_bn1_running_var : [num_users=1] = placeholder[target=b_layer4_1_bn1_running_var]
+    %b_layer4_1_bn1_num_batches_tracked : [num_users=0] = placeholder[target=b_layer4_1_bn1_num_batches_tracked]
+    %b_layer4_1_bn2_running_mean : [num_users=1] = placeholder[target=b_layer4_1_bn2_running_mean]
+    %b_layer4_1_bn2_running_var : [num_users=1] = placeholder[target=b_layer4_1_bn2_running_var]
+    %b_layer4_1_bn2_num_batches_tracked : [num_users=0] = placeholder[target=b_layer4_1_bn2_num_batches_tracked]
+    %x : [num_users=1] = placeholder[target=x]
+    %conv2d : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%x, %p_conv1_weight, None, [2, 2], [3, 3]), kwargs = {})
+    %batch_norm : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d, %p_bn1_weight, %p_bn1_bias, %b_bn1_running_mean, %b_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu_ : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm,), kwargs = {})
+    %max_pool2d : [num_users=2] = call_function[target=torch.ops.aten.max_pool2d.default](args = (%relu_, [3, 3], [2, 2], [1, 1]), kwargs = {})
+    %conv2d_1 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%max_pool2d, %p_layer1_0_conv1_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_1 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_1, %p_layer1_0_bn1_weight, %p_layer1_0_bn1_bias, %b_layer1_0_bn1_running_mean, %b_layer1_0_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__1 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_1,), kwargs = {})
+    %conv2d_2 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__1, %p_layer1_0_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_2 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_2, %p_layer1_0_bn2_weight, %p_layer1_0_bn2_bias, %b_layer1_0_bn2_running_mean, %b_layer1_0_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add_ : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_2, %max_pool2d), kwargs = {})
+    %relu__2 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add_,), kwargs = {})
+    %conv2d_3 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__2, %p_layer1_1_conv1_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_3 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_3, %p_layer1_1_bn1_weight, %p_layer1_1_bn1_bias, %b_layer1_1_bn1_running_mean, %b_layer1_1_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__3 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_3,), kwargs = {})
+    %conv2d_4 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__3, %p_layer1_1_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_4 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_4, %p_layer1_1_bn2_weight, %p_layer1_1_bn2_bias, %b_layer1_1_bn2_running_mean, %b_layer1_1_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__1 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_4, %relu__2), kwargs = {})
+    %relu__4 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add__1,), kwargs = {})
+    %conv2d_5 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__4, %p_layer2_0_conv1_weight, None, [2, 2], [1, 1]), kwargs = {})
+    %batch_norm_5 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_5, %p_layer2_0_bn1_weight, %p_layer2_0_bn1_bias, %b_layer2_0_bn1_running_mean, %b_layer2_0_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__5 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_5,), kwargs = {})
+    %conv2d_6 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__5, %p_layer2_0_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_6 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_6, %p_layer2_0_bn2_weight, %p_layer2_0_bn2_bias, %b_layer2_0_bn2_running_mean, %b_layer2_0_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %conv2d_7 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__4, %p_layer2_0_downsample_0_weight, None, [2, 2]), kwargs = {})
+    %batch_norm_7 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_7, %p_layer2_0_downsample_1_weight, %p_layer2_0_downsample_1_bias, %b_layer2_0_downsample_1_running_mean, %b_layer2_0_downsample_1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__2 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_6, %batch_norm_7), kwargs = {})
+    %relu__6 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add__2,), kwargs = {})
+    %conv2d_8 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__6, %p_layer2_1_conv1_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_8 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_8, %p_layer2_1_bn1_weight, %p_layer2_1_bn1_bias, %b_layer2_1_bn1_running_mean, %b_layer2_1_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__7 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_8,), kwargs = {})
+    %conv2d_9 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__7, %p_layer2_1_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_9 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_9, %p_layer2_1_bn2_weight, %p_layer2_1_bn2_bias, %b_layer2_1_bn2_running_mean, %b_layer2_1_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__3 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_9, %relu__6), kwargs = {})
+    %relu__8 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add__3,), kwargs = {})
+    %conv2d_10 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__8, %p_layer3_0_conv1_weight, None, [2, 2], [1, 1]), kwargs = {})
+    %batch_norm_10 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_10, %p_layer3_0_bn1_weight, %p_layer3_0_bn1_bias, %b_layer3_0_bn1_running_mean, %b_layer3_0_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__9 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_10,), kwargs = {})
+    %conv2d_11 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__9, %p_layer3_0_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_11 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_11, %p_layer3_0_bn2_weight, %p_layer3_0_bn2_bias, %b_layer3_0_bn2_running_mean, %b_layer3_0_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %conv2d_12 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__8, %p_layer3_0_downsample_0_weight, None, [2, 2]), kwargs = {})
+    %batch_norm_12 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_12, %p_layer3_0_downsample_1_weight, %p_layer3_0_downsample_1_bias, %b_layer3_0_downsample_1_running_mean, %b_layer3_0_downsample_1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__4 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_11, %batch_norm_12), kwargs = {})
+    %relu__10 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add__4,), kwargs = {})
+    %conv2d_13 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__10, %p_layer3_1_conv1_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_13 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_13, %p_layer3_1_bn1_weight, %p_layer3_1_bn1_bias, %b_layer3_1_bn1_running_mean, %b_layer3_1_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__11 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_13,), kwargs = {})
+    %conv2d_14 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__11, %p_layer3_1_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_14 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_14, %p_layer3_1_bn2_weight, %p_layer3_1_bn2_bias, %b_layer3_1_bn2_running_mean, %b_layer3_1_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__5 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_14, %relu__10), kwargs = {})
+    %relu__12 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add__5,), kwargs = {})
+    %conv2d_15 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__12, %p_layer4_0_conv1_weight, None, [2, 2], [1, 1]), kwargs = {})
+    %batch_norm_15 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_15, %p_layer4_0_bn1_weight, %p_layer4_0_bn1_bias, %b_layer4_0_bn1_running_mean, %b_layer4_0_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__13 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_15,), kwargs = {})
+    %conv2d_16 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__13, %p_layer4_0_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_16 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_16, %p_layer4_0_bn2_weight, %p_layer4_0_bn2_bias, %b_layer4_0_bn2_running_mean, %b_layer4_0_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %conv2d_17 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__12, %p_layer4_0_downsample_0_weight, None, [2, 2]), kwargs = {})
+    %batch_norm_17 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_17, %p_layer4_0_downsample_1_weight, %p_layer4_0_downsample_1_bias, %b_layer4_0_downsample_1_running_mean, %b_layer4_0_downsample_1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__6 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_16, %batch_norm_17), kwargs = {})
+    %relu__14 : [num_users=2] = call_function[target=torch.ops.aten.relu_.default](args = (%add__6,), kwargs = {})
+    %conv2d_18 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__14, %p_layer4_1_conv1_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_18 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_18, %p_layer4_1_bn1_weight, %p_layer4_1_bn1_bias, %b_layer4_1_bn1_running_mean, %b_layer4_1_bn1_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %relu__15 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%batch_norm_18,), kwargs = {})
+    %conv2d_19 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu__15, %p_layer4_1_conv2_weight, None, [1, 1], [1, 1]), kwargs = {})
+    %batch_norm_19 : [num_users=1] = call_function[target=torch.ops.aten.batch_norm.default](args = (%conv2d_19, %p_layer4_1_bn2_weight, %p_layer4_1_bn2_bias, %b_layer4_1_bn2_running_mean, %b_layer4_1_bn2_running_var, False, 0.1, 1e-05, False), kwargs = {})
+    %add__7 : [num_users=1] = call_function[target=torch.ops.aten.add_.Tensor](args = (%batch_norm_19, %relu__14), kwargs = {})
+    %relu__16 : [num_users=1] = call_function[target=torch.ops.aten.relu_.default](args = (%add__7,), kwargs = {})
+    %adaptive_avg_pool2d : [num_users=1] = call_function[target=torch.ops.aten.adaptive_avg_pool2d.default](args = (%relu__16, [1, 1]), kwargs = {})
+    %flatten : [num_users=1] = call_function[target=torch.ops.aten.flatten.using_ints](args = (%adaptive_avg_pool2d, 1), kwargs = {})
+    %linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%flatten, %p_fc_weight, %p_fc_bias), kwargs = {})
+    return (linear,)
