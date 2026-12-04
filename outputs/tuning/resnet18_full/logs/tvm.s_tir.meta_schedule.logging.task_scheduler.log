@@ -1,0 +1,933 @@
+2026-12-01 18:46:45 [INFO] Logging directory: /kaggle/working/ai624_a5/tuning/resnet18_full/logs
+2026-12-01 18:47:56 [INFO] LocalRunner: max_workers = 1
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #0: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #1: "fused_matmul_add13"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #2: "fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #3: "fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #4: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #5: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #6: "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #7: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #8: "fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #9: "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #10: "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu"
+2026-12-01 18:47:59 [INFO] [task_scheduler.cc:172] Initializing Task #11: "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2"
+2026-12-01 18:48:00 [INFO] [task_scheduler.cc:172] Initializing Task #12: "fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3"
+2026-12-01 18:48:00 [INFO] [task_scheduler.cc:172] Initializing Task #13: "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3"
+2026-12-01 18:48:00 [INFO] [task_scheduler.cc:172] Initializing Task #14: "fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11"
+2026-12-01 18:48:00 [INFO] [task_scheduler.cc:172] Initializing Task #15: "fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4"
+2026-12-01 18:48:00 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 0
+Total latency (us): 0
+
+2026-12-01 18:48:00 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #0: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4"
+2026-12-01 18:48:19 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 18:49:54 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 18:50:04 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "fused_matmul_add13"
+2026-12-01 18:50:07 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 18:51:41 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 18:51:49 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #2: "fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2"
+2026-12-01 18:52:12 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 18:54:20 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 18:54:27 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #3: "fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8"
+2026-12-01 18:54:38 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 18:56:14 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 18:56:21 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4"
+2026-12-01 18:56:41 [INFO] [task_scheduler.cc:206] Sending 31 sample(s) to builder
+2026-12-01 18:58:13 [INFO] [task_scheduler.cc:216] Sending 31 valid sample(s) to runner
+2026-12-01 18:58:22 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #5: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1"
+2026-12-01 18:58:44 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:00:15 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:00:24 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #6: "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2"
+2026-12-01 19:00:45 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:02:15 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:02:23 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #7: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1"
+2026-12-01 19:02:46 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:04:21 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:04:29 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #8: "fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5"
+2026-12-01 19:04:40 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:06:12 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:06:20 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #9: "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3"
+2026-12-01 19:06:41 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:08:16 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:08:24 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #10: "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu"
+2026-12-01 19:08:48 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:10:33 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:10:40 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #11: "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2"
+2026-12-01 19:11:03 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:12:37 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:12:46 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #12: "fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3"
+2026-12-01 19:13:08 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:14:42 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:14:50 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #13: "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3"
+2026-12-01 19:15:12 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:16:49 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:16:57 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #14: "fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11"
+2026-12-01 19:17:09 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:18:48 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:18:55 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #15: "fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4"
+2026-12-01 19:19:17 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:20:56 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:21:05 [DEBUG] XGB iter   0: tr-p-rmse: 0.662899	tr-a-peak@32: 0.924483	tr-rmse: 0.395941	tr-rmse: 0.395941
+2026-12-01 19:21:05 [DEBUG] XGB iter  25: tr-p-rmse: 0.062178	tr-a-peak@32: 1.000000	tr-rmse: 0.434708	tr-rmse: 0.434708
+2026-12-01 19:21:05 [DEBUG] XGB iter  50: tr-p-rmse: 0.062178	tr-a-peak@32: 1.000000	tr-rmse: 0.434708	tr-rmse: 0.434708
+2026-12-01 19:21:05 [DEBUG] XGB stopped. Best iteration: [24] tr-p-rmse:0.06218	tr-a-peak@32:1.00000	tr-rmse:0.43471	tr-rmse:0.43471 
+2026-12-01 19:21:05 [INFO] [task_scheduler.cc:259] [Updated] Task #0: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4"
+2026-12-01 19:21:05 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 32
+Total latency (us): 4592.38
+
+2026-12-01 19:21:05 [DEBUG] XGB iter   0: tr-p-rmse: 0.574383	tr-a-peak@32: 0.890824	tr-rmse: 0.333466	tr-rmse: 0.333466
+2026-12-01 19:21:05 [DEBUG] XGB iter  25: tr-p-rmse: 0.055230	tr-a-peak@32: 1.000000	tr-rmse: 0.375938	tr-rmse: 0.375938
+2026-12-01 19:21:05 [DEBUG] XGB iter  50: tr-p-rmse: 0.055041	tr-a-peak@32: 1.000000	tr-rmse: 0.376117	tr-rmse: 0.376117
+2026-12-01 19:21:05 [DEBUG] XGB iter  75: tr-p-rmse: 0.055041	tr-a-peak@32: 1.000000	tr-rmse: 0.376117	tr-rmse: 0.376117
+2026-12-01 19:21:05 [DEBUG] XGB stopped. Best iteration: [44] tr-p-rmse:0.05504	tr-a-peak@32:1.00000	tr-rmse:0.37612	tr-rmse:0.37612 
+2026-12-01 19:21:05 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "fused_matmul_add13"
+2026-12-01 19:21:05 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 64
+Total latency (us): 4635.57
+
+2026-12-01 19:21:05 [DEBUG] XGB iter   0: tr-p-rmse: 0.561976	tr-a-peak@32: 1.000000	tr-rmse: 0.328924	tr-rmse: 0.328924
+2026-12-01 19:21:05 [DEBUG] XGB iter  25: tr-p-rmse: 0.049523	tr-a-peak@32: 1.000000	tr-rmse: 0.384765	tr-rmse: 0.384765
+2026-12-01 19:21:05 [DEBUG] XGB iter  50: tr-p-rmse: 0.049523	tr-a-peak@32: 1.000000	tr-rmse: 0.384765	tr-rmse: 0.384765
+2026-12-01 19:21:05 [DEBUG] XGB stopped. Best iteration: [24] tr-p-rmse:0.04952	tr-a-peak@32:1.00000	tr-rmse:0.38476	tr-rmse:0.38476 
+2026-12-01 19:21:05 [INFO] [task_scheduler.cc:259] [Updated] Task #2: "fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2"
+2026-12-01 19:21:05 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 96
+Total latency (us): 8649.54
+
+2026-12-01 19:21:06 [DEBUG] XGB iter   0: tr-p-rmse: 0.546531	tr-a-peak@32: 0.948575	tr-rmse: 0.310116	tr-rmse: 0.310116
+2026-12-01 19:21:06 [DEBUG] XGB iter  25: tr-p-rmse: 0.048959	tr-a-peak@32: 1.000000	tr-rmse: 0.363670	tr-rmse: 0.363670
+2026-12-01 19:21:06 [DEBUG] XGB iter  50: tr-p-rmse: 0.048959	tr-a-peak@32: 1.000000	tr-rmse: 0.363670	tr-rmse: 0.363670
+2026-12-01 19:21:06 [DEBUG] XGB iter  75: tr-p-rmse: 0.048959	tr-a-peak@32: 1.000000	tr-rmse: 0.363670	tr-rmse: 0.363670
+2026-12-01 19:21:06 [DEBUG] XGB stopped. Best iteration: [25] tr-p-rmse:0.04896	tr-a-peak@32:1.00000	tr-rmse:0.36367	tr-rmse:0.36367 
+2026-12-01 19:21:06 [INFO] [task_scheduler.cc:259] [Updated] Task #3: "fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8"
+2026-12-01 19:21:06 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 128
+Total latency (us): 9053.09
+
+2026-12-01 19:21:06 [DEBUG] XGB iter   0: tr-p-rmse: 0.570068	tr-a-peak@32: 1.000000	tr-rmse: 0.310619	tr-rmse: 0.310619
+2026-12-01 19:21:06 [DEBUG] XGB iter  25: tr-p-rmse: 0.049917	tr-a-peak@32: 1.000000	tr-rmse: 0.370072	tr-rmse: 0.370072
+2026-12-01 19:21:06 [DEBUG] XGB iter  50: tr-p-rmse: 0.049917	tr-a-peak@32: 1.000000	tr-rmse: 0.370072	tr-rmse: 0.370072
+2026-12-01 19:21:06 [DEBUG] XGB stopped. Best iteration: [22] tr-p-rmse:0.04992	tr-a-peak@32:1.00000	tr-rmse:0.37007	tr-rmse:0.37007 
+2026-12-01 19:21:06 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4"
+2026-12-01 19:21:06 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 159
+Total latency (us): 17931.9
+
+2026-12-01 19:21:07 [DEBUG] XGB iter   0: tr-p-rmse: 0.577991	tr-a-peak@32: 0.990434	tr-rmse: 0.326846	tr-rmse: 0.326846
+2026-12-01 19:21:07 [DEBUG] XGB iter  25: tr-p-rmse: 0.052229	tr-a-peak@32: 1.000000	tr-rmse: 0.379023	tr-rmse: 0.379023
+2026-12-01 19:21:07 [DEBUG] XGB iter  50: tr-p-rmse: 0.052229	tr-a-peak@32: 1.000000	tr-rmse: 0.379023	tr-rmse: 0.379023
+2026-12-01 19:21:07 [DEBUG] XGB stopped. Best iteration: [23] tr-p-rmse:0.05223	tr-a-peak@32:1.00000	tr-rmse:0.37902	tr-rmse:0.37902 
+2026-12-01 19:21:07 [INFO] [task_scheduler.cc:259] [Updated] Task #5: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1"
+2026-12-01 19:21:07 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 191
+Total latency (us): 28797.1
+
+2026-12-01 19:21:07 [INFO] [task_scheduler.cc:259] [Updated] Task #6: "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2"
+2026-12-01 19:21:07 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |            N/A |          N/A |                   N/A |      0 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 223
+Total latency (us): 32970.7
+
+2026-12-01 19:21:08 [DEBUG] XGB iter   0: tr-p-rmse: 0.568836	tr-a-peak@32: 1.000000	tr-rmse: 0.327301	tr-rmse: 0.327301
+2026-12-01 19:21:08 [DEBUG] XGB iter  25: tr-p-rmse: 0.050438	tr-a-peak@32: 1.000000	tr-rmse: 0.390406	tr-rmse: 0.390406
+2026-12-01 19:21:08 [DEBUG] XGB iter  50: tr-p-rmse: 0.050438	tr-a-peak@32: 1.000000	tr-rmse: 0.390406	tr-rmse: 0.390406
+2026-12-01 19:21:08 [DEBUG] XGB stopped. Best iteration: [23] tr-p-rmse:0.05044	tr-a-peak@32:1.00000	tr-rmse:0.39041	tr-rmse:0.39041 
+2026-12-01 19:21:08 [INFO] [task_scheduler.cc:259] [Updated] Task #7: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1"
+2026-12-01 19:21:08 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 255
+Total latency (us): 46482.5
+
+2026-12-01 19:21:09 [INFO] [task_scheduler.cc:259] [Updated] Task #8: "fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5"
+2026-12-01 19:21:09 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 287
+Total latency (us): 46768.8
+
+2026-12-01 19:21:09 [DEBUG] XGB iter   0: tr-p-rmse: 0.573957	tr-a-peak@32: 1.000000	tr-rmse: 0.320308	tr-rmse: 0.320308
+2026-12-01 19:21:09 [DEBUG] XGB iter  25: tr-p-rmse: 0.052261	tr-a-peak@32: 1.000000	tr-rmse: 0.379577	tr-rmse: 0.379577
+2026-12-01 19:21:09 [DEBUG] XGB iter  50: tr-p-rmse: 0.052260	tr-a-peak@32: 1.000000	tr-rmse: 0.379578	tr-rmse: 0.379578
+2026-12-01 19:21:09 [DEBUG] XGB iter  75: tr-p-rmse: 0.052260	tr-a-peak@32: 1.000000	tr-rmse: 0.379578	tr-rmse: 0.379578
+2026-12-01 19:21:09 [DEBUG] XGB stopped. Best iteration: [27] tr-p-rmse:0.05226	tr-a-peak@32:1.00000	tr-rmse:0.37958	tr-rmse:0.37958 
+2026-12-01 19:21:09 [INFO] [task_scheduler.cc:259] [Updated] Task #9: "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3"
+2026-12-01 19:21:09 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 319
+Total latency (us): 50513
+
+2026-12-01 19:21:10 [INFO] [task_scheduler.cc:259] [Updated] Task #10: "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu"
+2026-12-01 19:21:10 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 351
+Total latency (us): 55573.4
+
+2026-12-01 19:21:10 [DEBUG] XGB iter   0: tr-p-rmse: 0.568951	tr-a-peak@32: 1.000000	tr-rmse: 0.321902	tr-rmse: 0.321902
+2026-12-01 19:21:10 [DEBUG] XGB iter  25: tr-p-rmse: 0.048906	tr-a-peak@32: 1.000000	tr-rmse: 0.380704	tr-rmse: 0.380704
+2026-12-01 19:21:10 [DEBUG] XGB iter  50: tr-p-rmse: 0.048905	tr-a-peak@32: 1.000000	tr-rmse: 0.380705	tr-rmse: 0.380705
+2026-12-01 19:21:10 [DEBUG] XGB iter  75: tr-p-rmse: 0.048905	tr-a-peak@32: 1.000000	tr-rmse: 0.380705	tr-rmse: 0.380705
+2026-12-01 19:21:10 [DEBUG] XGB stopped. Best iteration: [26] tr-p-rmse:0.04890	tr-a-peak@32:1.00000	tr-rmse:0.38070	tr-rmse:0.38070 
+2026-12-01 19:21:10 [INFO] [task_scheduler.cc:259] [Updated] Task #11: "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2"
+2026-12-01 19:21:10 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 383
+Total latency (us): 63576.2
+
+2026-12-01 19:21:11 [INFO] [task_scheduler.cc:259] [Updated] Task #12: "fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3"
+2026-12-01 19:21:11 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |            N/A |          N/A |                   N/A |      0 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 415
+Total latency (us): 66016
+
+2026-12-01 19:21:11 [INFO] [task_scheduler.cc:259] [Updated] Task #13: "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3"
+2026-12-01 19:21:11 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |            N/A |          N/A |                   N/A |      0 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 447
+Total latency (us): 72410.4
+
+2026-12-01 19:21:11 [DEBUG] XGB iter   0: tr-p-rmse: 0.571425	tr-a-peak@32: 1.000000	tr-rmse: 0.317836	tr-rmse: 0.317836
+2026-12-01 19:21:11 [DEBUG] XGB iter  25: tr-p-rmse: 0.054671	tr-a-peak@32: 1.000000	tr-rmse: 0.373095	tr-rmse: 0.373095
+2026-12-01 19:21:11 [DEBUG] XGB iter  50: tr-p-rmse: 0.054670	tr-a-peak@32: 1.000000	tr-rmse: 0.373096	tr-rmse: 0.373096
+2026-12-01 19:21:11 [DEBUG] XGB iter  75: tr-p-rmse: 0.054670	tr-a-peak@32: 1.000000	tr-rmse: 0.373096	tr-rmse: 0.373096
+2026-12-01 19:21:11 [DEBUG] XGB stopped. Best iteration: [27] tr-p-rmse:0.05467	tr-a-peak@32:1.00000	tr-rmse:0.37310	tr-rmse:0.37310 
+2026-12-01 19:21:11 [INFO] [task_scheduler.cc:259] [Updated] Task #14: "fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11"
+2026-12-01 19:21:11 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 479
+Total latency (us): 72819.2
+
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:259] [Updated] Task #15: "fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4"
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |      
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #7: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1"
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:282] Task #7 has finished. Remaining task(s): 15
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |      
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #5: "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1"
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:282] Task #5 has finished. Remaining task(s): 14
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |      
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:21:12 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4"
+2026-12-01 19:21:48 [INFO] [task_scheduler.cc:206] Sending 1 sample(s) to builder
+2026-12-01 19:22:27 [INFO] [task_scheduler.cc:216] Sending 1 valid sample(s) to runner
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #0 has finished. Remaining task(s): 13
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |      
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #1 has finished. Remaining task(s): 12
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |      
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #2 has finished. Remaining task(s): 11
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |      
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #3 has finished. Remaining task(s): 10
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     31 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 511
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [DEBUG] XGB validation: p-rmse: 0.640672	a-peak@32: 1.000000
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4"
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |      
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #4 has finished. Remaining task(s): 9
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |      
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #6 has finished. Remaining task(s): 8
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |      
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #8 has finished. Remaining task(s): 7
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |      
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #9 has finished. Remaining task(s): 6
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |      
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #10 has finished. Remaining task(s): 5
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |    Y 
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |      
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #11 has finished. Remaining task(s): 4
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |    Y 
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |    Y 
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |      
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #12 has finished. Remaining task(s): 3
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |    Y 
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |    Y 
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |    Y 
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |      
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #13 has finished. Remaining task(s): 2
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |    Y 
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |    Y 
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |    Y 
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |    Y 
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |      
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #14 has finished. Remaining task(s): 1
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |    Y 
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |    Y 
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |    Y 
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |    Y 
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |    Y 
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:282] Task #15 has finished. Remaining task(s): 0
+2026-12-01 19:22:28 [INFO] [task_scheduler.cc:342] 
+ ID |                                                                                  Name |      FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0 |       fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 231336448 |      1 |        50.3740 |    4592.3753 |             4592.3753 |     32 |    Y 
+  1 |                                                                    fused_matmul_add13 |   1025000 |      1 |        23.7280 |      43.1980 |               43.1980 |     32 |    Y 
+  2 |        fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 116107264 |      1 |        28.9258 |    4013.9627 |             4013.9627 |     32 |    Y 
+  3 |              fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8 |  13045760 |      1 |        32.3270 |     403.5567 |              403.5567 |     32 |    Y 
+  4 | fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4 | 231361536 |      2 |        52.1157 |    4439.3798 |             8878.7597 |     32 |    Y 
+  5 |          fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1 | 232214528 |      2 |        42.7446 |    5432.6026 |            10865.2051 |     32 |    Y 
+  6 |        fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2 | 231712768 |      1 |        55.5180 |    4173.6522 |             4173.6522 |     32 |    Y 
+  7 |     fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1 | 232415232 |      2 |        34.4019 |    6755.8769 |            13511.7537 |     32 |    Y 
+  8 |              fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5 |  13246464 |      1 |        46.2547 |     286.3807 |              286.3807 |     32 |    Y 
+  9 |        fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 231461888 |      1 |        61.8189 |    3744.1951 |             3744.1951 |     32 |    Y 
+ 10 |               fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu | 240041984 |      1 |        47.4359 |    5060.3494 |             5060.3494 |     32 |    Y 
+ 11 |   fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2 | 231813120 |      2 |        57.9331 |    4001.3927 |             8002.7854 |     32 |    Y 
+ 12 |        fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3 | 115856384 |      1 |        47.4860 |    2439.8020 |             2439.8020 |     32 |    Y 
+ 13 |   fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3 | 231512064 |      2 |        72.4108 |    3197.2025 |             6394.4050 |     32 |    Y 
+ 14 |            fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11 |  12945408 |      1 |        31.6646 |     408.8295 |              408.8295 |     32 |    Y 
+ 15 |       fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4 | 115730944 |      1 |        56.0308 |    2065.4882 |             2065.4882 |     32 |    Y 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total trials: 512
+Total latency (us): 74884.7
+
+2026-12-01 19:23:17 [INFO] LocalBuilder: max_workers = 4

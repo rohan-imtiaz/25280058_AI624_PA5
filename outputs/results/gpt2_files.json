@@ -1,0 +1,30 @@
+{
+  "F32": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-f32.gguf",
+    "mb": 499.534528
+  },
+  "F16": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-f16.gguf",
+    "mb": 252.470464
+  },
+  "Q8_0_pure": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf",
+    "mb": 136.6592
+  },
+  "Q4_0_pure": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-q4_0-pure.gguf",
+    "mb": 74.893184
+  },
+  "Q8_0": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-q8_0.gguf",
+    "mb": 136.6592
+  },
+  "Q4_0": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-q4_0.gguf",
+    "mb": 84.844064
+  },
+  "Q4_K_M": {
+    "path": "/kaggle/working/ai624_a5/models/gpt2-q4_k_m.gguf",
+    "mb": 91.230752
+  }
+}

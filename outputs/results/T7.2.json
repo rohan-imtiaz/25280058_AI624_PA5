@@ -1,0 +1,408 @@
+{
+  "qwen_F16_t1": {
+    "family": "qwen",
+    "type": "F16",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 17.516997,
+        "std": 0.033251,
+        "model_size": 3554465792,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 2.928067,
+        "std": 0.005477,
+        "model_size": 3554465792,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_F16_t2": {
+    "family": "qwen",
+    "type": "F16",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 31.312321,
+        "std": 5.957647,
+        "model_size": 3554465792,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 5.431462,
+        "std": 0.010492,
+        "model_size": 3554465792,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_Q8_0_t1": {
+    "family": "qwen",
+    "type": "Q8_0",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 14.977895,
+        "std": 0.02481,
+        "model_size": 1888581632,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 4.78521,
+        "std": 0.005709,
+        "model_size": 1888581632,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_Q8_0_t2": {
+    "family": "qwen",
+    "type": "Q8_0",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 28.482153,
+        "std": 0.972762,
+        "model_size": 1888581632,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 8.200399,
+        "std": 1.276105,
+        "model_size": 1888581632,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_Q4_K_M_t1": {
+    "family": "qwen",
+    "type": "Q4_K_M",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 20.36144,
+        "std": 0.03297,
+        "model_size": 1111370240,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 6.740649,
+        "std": 0.005068,
+        "model_size": 1111370240,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_Q4_K_M_t2": {
+    "family": "qwen",
+    "type": "Q4_K_M",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 39.483378,
+        "std": 0.163217,
+        "model_size": 1111370240,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 12.234469,
+        "std": 0.041934,
+        "model_size": 1111370240,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_Q2_K_t1": {
+    "family": "qwen",
+    "type": "Q2_K",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 19.907921,
+        "std": 0.045542,
+        "model_size": 746929664,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 7.074945,
+        "std": 0.761843,
+        "model_size": 746929664,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "qwen_Q2_K_t2": {
+    "family": "qwen",
+    "type": "Q2_K",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 38.671062,
+        "std": 0.152743,
+        "model_size": 746929664,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 14.073648,
+        "std": 0.042095,
+        "model_size": 746929664,
+        "n_params": 1777088000,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "gpt2_F16_t1": {
+    "family": "gpt2",
+    "type": "F16",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 235.24268,
+        "std": 1.943167,
+        "model_size": 250695168,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 32.49032,
+        "std": 0.113881,
+        "model_size": 250695168,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "gpt2_F16_t2": {
+    "family": "gpt2",
+    "type": "F16",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 462.090682,
+        "std": 1.883494,
+        "model_size": 250695168,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 59.360959,
+        "std": 0.6224,
+        "model_size": 250695168,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "gpt2_Q8_0_t1": {
+    "family": "gpt2",
+    "type": "Q8_0",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 201.405381,
+        "std": 1.665072,
+        "model_size": 134883888,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 52.495985,
+        "std": 0.299168,
+        "model_size": 134883888,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "gpt2_Q8_0_t2": {
+    "family": "gpt2",
+    "type": "Q8_0",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 383.863943,
+        "std": 8.776309,
+        "model_size": 134883888,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 92.135734,
+        "std": 1.431297,
+        "model_size": 134883888,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "gpt2_Q4_0_t1": {
+    "family": "gpt2",
+    "type": "Q4_0",
+    "threads": 1,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 1,
+        "tps": 234.091417,
+        "std": 1.928345,
+        "model_size": 83068758,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 1,
+        "tps": 67.465427,
+        "std": 0.444958,
+        "model_size": 83068758,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  },
+  "gpt2_Q4_0_t2": {
+    "family": "gpt2",
+    "type": "Q4_0",
+    "threads": 2,
+    "rows": [
+      {
+        "test": "pp512",
+        "threads": 2,
+        "tps": 446.602911,
+        "std": 8.197917,
+        "model_size": 83068758,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      },
+      {
+        "test": "tg128",
+        "threads": 2,
+        "tps": 119.011589,
+        "std": 1.515024,
+        "model_size": 83068758,
+        "n_params": 124439808,
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": -1
+      }
+    ]
+  }
+}

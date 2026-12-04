@@ -1,0 +1,1103 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 17:59:37 job llama_d (session llamacpp, mode full): executing the tutorial notebook
+[PROGRESS] 17:59:37 tutorial [llamacpp] cell 2: Configuration
+[PROGRESS] 17:59:37 tutorial cell 2 took 0s
+[PROGRESS] 17:59:37 tutorial [llamacpp] cell 4: Helpers (run in every session)
+Platform: kaggle, session: llamacpp, python: /tmp/ai624_venvs/llamacpp/bin/python, CPUs usable: [0, 1, 2, 3]
+[PROGRESS] 17:59:37 tutorial cell 4 took 0s
+[PROGRESS] 17:59:37 tutorial [llamacpp] cell 6: Install (run before importing torch)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 17:59:39 tutorial cell 6 took 2s
+[PROGRESS] 17:59:39 tutorial [llamacpp] cell 8: Working directory
+WORK:    /kaggle/working/ai624_a5
+SCRATCH: /tmp/ai624_scratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  3.6G   16G  19% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+
+[PROGRESS] 17:59:39 tutorial cell 8 took 0s
+[PROGRESS] 17:59:39 tutorial [llamacpp] cell 10: def env_report():
+session: llamacpp
+python: 3.13.18
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+vcpus: 4
+threads used: 2
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4399.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                   
+[PASS] C1 environment report: kaggle, 4 vCPUs, GPU present: False
+[PROGRESS] 17:59:39 tutorial cell 10 took 1s
+[PROGRESS] 17:59:39 tutorial [llamacpp] cell 12: import numpy as np
+[PASS] C2 evaluation data: windows (50, 128), text files present
+[PROGRESS] 17:59:40 tutorial cell 12 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 14: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 17:59:40 tutorial cell 14 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 16: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 17:59:40 tutorial cell 16 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 18: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 17:59:40 tutorial cell 18 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 20: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 20 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 23: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 23 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 25: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 25 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 27: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 27 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 29: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 29 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 31: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 31 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 33: if SESSION == 'tvm' and RUN_TUNING:
+[PROGRESS] 17:59:40 tutorial cell 33 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 35: if SESSION == 'tvm':
+[PROGRESS] 17:59:40 tutorial cell 35 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 38: if SESSION == 'litert':
+[PROGRESS] 17:59:40 tutorial cell 38 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 40: if SESSION == 'litert':
+[PROGRESS] 17:59:40 tutorial cell 40 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 42: if SESSION == 'litert':
+[PROGRESS] 17:59:40 tutorial cell 42 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 44: if SESSION == 'litert':
+[PROGRESS] 17:59:40 tutorial cell 44 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 46: if SESSION == 'litert':
+[PROGRESS] 17:59:40 tutorial cell 46 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 48: if SESSION == 'litert':
+[PROGRESS] 17:59:40 tutorial cell 48 took 0s
+[PROGRESS] 17:59:40 tutorial [llamacpp] cell 51: if SESSION == 'llamacpp':
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- ggml version: 0.29.0
+-- ggml commit:  0c6dca2
+-- Generating embedded license file for target: llama-app
+-- Configuring done (0.7s)
+-- Generating done (1.2s)
+-- Build files have been written to: /tmp/ai624_scratch/llama.cpp/build
+[100%] Built target llama-common
+[100%] Built target llama-imatrix
+[  0%] Built target llama-common-base
+[  0%] Built target cpp-httplib
+[  5%] Built target ggml-base
+[ 20%] Built target ggml-cpu
+[ 23%] Built target ggml
+[ 55%] Built target llama
+[ 97%] Built target llama-common
+[100%] Built target llama-eval-callback
+[PASS] G1 build: 0.1 min, missing: []
+[PASS] G2 version: b12223 (commit 0c6dca2); version: 0.9.0-dev (build 1, commit 0c6dca2)
+built with GNU 13.3.0 for Linux x86_64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 17:59:51 tutorial cell 51 took 11s
+[PROGRESS] 17:59:51 tutorial [llamacpp] cell 53: if SESSION == 'llamacpp':
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 563.13it/s]
+metadata keys: ['GGUF.version', 'GGUF.tensor_count', 'GGUF.kv_count', 'general.architecture', 'general.type', 'general.name', 'general.finetune', 'general.size_label', 'gpt2.block_count', 'gpt2.context_length', 'gpt2.embedding_length', 'gpt2.feed_forward_length', 'gpt2.attention.head_count', 'gpt2.attention.layer_norm_epsilon', 'general.file_type', 'general.quantization_version', 'tokenizer.ggml.model', 'tokenizer.ggml.pre', 'tokenizer.ggml.tokens', 'tokenizer.ggml.token_type', 'tokenizer.ggml.merges', 'tokenizer.ggml.bos_token_id', 'tokenizer.ggml.eos_token_id', 'tokenizer.ggml.add_bos_token', 'tokenizer.ggml.add_eos_token']
+blk.0.attn_qkv.bias          F32   [np.uint64(2304)]
+blk.0.attn_qkv.weight        F32   [np.uint64(768), np.uint64(2304)]
+blk.0.attn_output.bias       F32   [np.uint64(768)]
+blk.0.attn_output.weight     F32   [np.uint64(768), np.uint64(768)]
+blk.0.attn_norm.bias         F32   [np.uint64(768)]
+blk.0.attn_norm.weight       F32   [np.uint64(768)]
+blk.0.ffn_norm.bias          F32   [np.uint64(768)]
+blk.0.ffn_norm.weight        F32   [np.uint64(768)]
+[PASS] G3 GPT-2 conversion: 148 tensors, 500 MB
+* File is LITTLE endian, script is running on a LITTLE endian host.
+* Dumping 25 key/value pair(s)
+      1: UINT32     |        1 | GGUF.version = 3
+      2: UINT64     |        1 | GGUF.tensor_count = 148
+      3: UINT64     |        1 | GGUF.kv_count = 22
+      4: STRING     |        1 | general.architecture = 'gpt2'
+      5: STRING     |        1 | general.type = 'model'
+      6: STRING     |        1 | general.name = '607a30d783dfa663caf39e06633721c8d4cfcd7e'
+      7: STRING     |        1 | general.finetune = '607a30d783dfa663caf39e06633721c8d4cfcd7e'
+      8: STRING     |        1 | general.size_label = '124M'
+      9: UINT32     |        1 | gpt2.block_count = 12
+     10: UINT32     |        1 | gpt2.context_length = 1024
+     11: UINT32     |        1 | gpt2.embedding_length = 768
+     12: UINT32     |        1 | gpt2.feed_forward_length = 3072
+     13: UINT32     |        1 | gpt2.attention.head_count = 12
+     14: FLOAT32    |        1 | gpt2.attention.layer_norm_epsilon = 9.999999747378752e-06
+     15: UINT32     |        1 | general.file_type = 0
+     16: UINT32     |        1 | general.quantization_version = 2
+     17: STRING     |        1 | tokenizer.ggml.model = 'gpt2'
+     18: STRING     |        1 | tokenizer.ggml.pre = 'gpt-2'
+     19: [STRING]   |    50257 | tokenizer.ggml.tokens = ['!', '"', '#', '$', '%', '&', ...]
+     20: [INT32]    |    50257 | tokenizer.ggml.token_type = [1, 1, 1, 1, 1, 1, ...]
+     21: [STRING]   |    50000 | tokenizer.ggml.merges = ['Ġ t', 'Ġ a', 'h e', 'i n', 'r e', 'o n', ...]
+     22: UINT32     |        1 | tokenizer.ggml.bos_token_id = 50256
+     23: UINT32     |        1 | tokenizer.ggml.eos_token_id = 50256
+     24: BOOL       |        1 | tokenizer.ggml.add_bos_token = False
+     25: BOOL       |        1 | tokenizer.ggml.add_eos_token = False
+* Dumping 148 tensor(s)
+      1:       2304 |  2304,     1,     1,     1 | F32     | blk.0.attn_qkv.bias
+      2:    1769472 |   768,  2304,     1,     1 | F32     | blk.0.attn_qkv.weight
+      3:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_output.bias
+      4:     589824 |   768,   768,     1,     1 | F32     | blk.0.attn_output.weight
+      5:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_norm.bias
+      6:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_norm.weight
+      7:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_norm.bias
+      8:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_norm.weight
+      9:       3072 |  3072,     1,     1,     1 | F32     | blk.0.ffn_up.bias
+     10:    2359296 |   768,  3072,     1,     1 | F32     | blk.0.ffn_up.weight
+     11:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_down.bias
+     12:    2359296 |  3072,   768,     1,     1 | F32     | blk.0.ffn_down.weight
+
+[PROGRESS] 18:00:01 tutorial cell 53 took 10s
+[PROGRESS] 18:00:01 tutorial [llamacpp] cell 55: if SESSION == 'llamacpp':
+blk.0.ffn_up.weight Q8_0
+  raw bytes: uint8 (3072, 816)   original weights: float32 (3072, 768)
+[PASS] G4 quantization: Q8_0 max error / max |w| = 0.0039
+[PROGRESS] 18:00:08 tutorial cell 55 took 7s
+[PROGRESS] 18:00:08 tutorial [llamacpp] cell 57: if SESSION == 'llamacpp':
+[PASS] G5 generation: The capital of France is the capital of the French Republic. The French Republic is a state of the French people, a state of the French people
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.1B Q8_0                 | 128.64 MiB |   124.44 M | CPU        |       2 |            pp64 |        412.51 ± 1.75 |
+| gpt2 0.1B Q8_0                 | 128.64 MiB |   124.44 M | CPU        |       2 |            tg16 |         94.31 ± 6.04 |
+
+build: 0c6dca2 (1)
+
+[PASS] G6 benchmark: pp and tg rows present
+common_debug_cb_eval:                     embd = (f32)   GET_ROWS(token_embd.weight{768, 50257, 1, 1}, inp_tokens{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   node_1 = (f32)   GET_ROWS(token_embd.weight{768, 50257, 1, 1}, inp_mixed_tokens{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   node_2 = (f32)        DUP(inp_mixed_embd{768, 2, 1, 1}, }) = {768, 2, 1, 1}
+common_debug_cb_eval:                   (view) = (f32)   SET_ROWS(node_1{768, 2, 1, 1}, inp_mixed_slots{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                 pos_embd = (f32)   GET_ROWS(position_embd.weight{768, 1024, 1, 1}, inp_pos{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                     inpL = (f32)        ADD(embd{768, 2, 1, 1}, pos_embd{768, 2, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   norm-0 = (f32)       NORM(inpL{768, 2, 1, 1}, }) = {768, 2, 1, 1}
+common_debug_cb_eval:                 norm_w-0 = (f32)        MUL(norm-0{768, 2, 1, 1}, blk.0.attn_norm.weight{768, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:              attn_norm-0 = (f32)        ADD(norm_w-0{768, 2, 1, 1}, blk.0.attn_norm.bias{768, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   wqkv-0 = (f32)    MUL_MAT(blk.0.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-0{768, 2, 1, 1}}) = {2304, 2, 1, 1}
+common_debug_cb_eval:                 wqkv_b-0 = (f32)        ADD(wqkv-0{2304, 2, 1, 1}, blk.0.attn_qkv.bias{2304, 1, 1, 1}}) = {2304, 2, 1, 1}
+common_debug_cb_eval:                   Qcur-0 = (f32)       VIEW(wqkv_b-0{2304, 2, 1, 1}, }) = {64, 12, 2, 1}
+[PASS] G7 graph inspection: 276 graph nodes printed
+[PASS] G8 perplexity: PPL 23.5820; system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+[PASS] G9 importance matrix: imatrix and quantize succeeded
+[PASS] G10 peak memory: 165 MB
+[PROGRESS] 18:00:30 tutorial cell 57 took 22s
+[PROGRESS] 18:00:30 tutorial [llamacpp] cell 59: if SESSION == 'llamacpp':
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Row lengths of 2-D tensors (multiple of 256?): {1536: (170, True), 8960: (28, True)}
+Q4_K_M file, share of weights by tensor type:
+  Q4_K    75.7%
+  Q6_K    24.3%
+  F32      0.0%
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |            pp64 |         38.57 ± 0.51 |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |            tg16 |         12.42 ± 0.04 |
+
+build: 0c6dca2 (1)
+
+[PASS] G11 LLM download: Qwen2.5-1.5B Q4_K_M benchmarked
+[PROGRESS] 18:00:55 tutorial cell 59 took 26s
+[PROGRESS] 18:00:55 START llama_d:T9
+[PROGRESS] 18:01:00 llama-quantize qwen2.5-0.5b-instruct-fp16.gguf -> qwen2.5-0.5b-q8_0.gguf (Q8_0)
+[PROGRESS] 18:03:23 T9 C1 1.5B Q3_K_M (imatrix) KV f16: decode @ depth 2048 + peak RSS
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q3_K - Medium       | 875.96 MiB |     1.78 B | CPU        |       2 |    tg64 @ d2048 |          8.35 ± 0.04 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1398868
+
+[exit code 0]
+[PROGRESS] 18:04:42 T9 C1: same candidate with lean runtime settings (-b 64 -ub 64 -mmp 0)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2  -b 64 -ub 64 -mmp 0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+error: invalid parameter for argument: -mmp
+usage: /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --version                                   show version and build info
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)
+
+test parameters:
+  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive
+                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                                    (default: unused)
+  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                                    (default: unused)
+  -hft, --hf-token <token>                          Hugging Face access token
+                                                    (default: value from HF_TOKEN environment variable)
+  --offline                                         Offline mode: forces use of cache, prevents network access
+                                                    (default: disabled)
+  -p, --n-prompt <n>                                (default: 512)
+  -n, --n-gen <n>                                   (default: 128)
+  -pg <pp,tg>                                       (default: )
+  -d, --n-depth <n>                                 (default: 0)
+  -b, --batch-size <n>                              (default: 2048)
+  -ub, --ubatch-size <n>                            (default: 512)
+  -ctk, --cache-type-k <t>                          (default: f16)
+  -ctv, --cache-type-v <t>                          (default: f16)
+  -t, --threads <n>                                 (default: 2)
+  -C, --cpu-mask <hex,hex>                          (default: 0x0)
+  --cpu-strict <0|1>                                (default: 0)
+  --poll <0...100>                                  (default: 50)
+  -ngl, --n-gpu-layers <n>                          (default: -1)
+  -ncmoe, --n-cpu-moe <n>                           (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>         (default: layer)
+  -mg, --main-gpu <i>                               (default: 0)
+  -nkvo, --no-kv-offload <0|1>                      (default: 0)
+  -fa, --flash-attn <on|off|auto>                   (default: auto)
+  -dev, --device <dev0/dev1/...>                    (default: auto)
+  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)
+  -lzm, --lazy-mode <on|auto|off>                   (default: auto)
+  -embd, --embeddings <0|1>                         (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                                    (default: disabled)
+  -nopo, --no-op-offload <0|1>                      (default: 0)
+  --no-host <0|1>                                   (default: 0)
+  --repack <0|1>                                    (default: 1)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+Maximum resident set size (kbytes): 15576
+
+[exit code 1]
+[PROGRESS] 18:04:42 T9 C2 1.5B Q3_K_M (imatrix) KV q8_0: decode @ depth 2048 + peak RSS
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q3_K - Medium       | 875.96 MiB |     1.78 B | CPU        |       2 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |          8.02 ± 0.02 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1343544
+
+[exit code 0]
+[PROGRESS] 18:06:33 T9 C2: same candidate with lean runtime settings (-b 64 -ub 64 -mmp 0)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64 -mmp 0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+error: invalid parameter for argument: -mmp
+usage: /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --version                                   show version and build info
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)
+
+test parameters:
+  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive
+                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                                    (default: unused)
+  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                                    (default: unused)
+  -hft, --hf-token <token>                          Hugging Face access token
+                                                    (default: value from HF_TOKEN environment variable)
+  --offline                                         Offline mode: forces use of cache, prevents network access
+                                                    (default: disabled)
+  -p, --n-prompt <n>                                (default: 512)
+  -n, --n-gen <n>                                   (default: 128)
+  -pg <pp,tg>                                       (default: )
+  -d, --n-depth <n>                                 (default: 0)
+  -b, --batch-size <n>                              (default: 2048)
+  -ub, --ubatch-size <n>                            (default: 512)
+  -ctk, --cache-type-k <t>                          (default: f16)
+  -ctv, --cache-type-v <t>                          (default: f16)
+  -t, --threads <n>                                 (default: 2)
+  -C, --cpu-mask <hex,hex>                          (default: 0x0)
+  --cpu-strict <0|1>                                (default: 0)
+  --poll <0...100>                                  (default: 50)
+  -ngl, --n-gpu-layers <n>                          (default: -1)
+  -ncmoe, --n-cpu-moe <n>                           (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>         (default: layer)
+  -mg, --main-gpu <i>                               (default: 0)
+  -nkvo, --no-kv-offload <0|1>                      (default: 0)
+  -fa, --flash-attn <on|off|auto>                   (default: auto)
+  -dev, --device <dev0/dev1/...>                    (default: auto)
+  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)
+  -lzm, --lazy-mode <on|auto|off>                   (default: auto)
+  -embd, --embeddings <0|1>                         (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                                    (default: disabled)
+  -nopo, --no-op-offload <0|1>                      (default: 0)
+  --no-host <0|1>                                   (default: 0)
+  --repack <0|1>                                    (default: 1)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+Maximum resident set size (kbytes): 15576
+
+[exit code 1]
+[PROGRESS] 18:06:33 llama-perplexity t9_C2_q8_0 (40 chunks of 512, 4 threads)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 -ctk q8_0 -ctv q8_0 -fa on
+0.00.525.945 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.088.556 I cmn          init: llama threadpool init, n_threads = 4
+0.01.210.936 I 
+0.01.211.108 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.211.130 I perplexity: tokenizing the input ..
+0.02.220.233 I perplexity: tokenization took 1009.09 ms
+0.02.220.700 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.58.867.727 I perplexity: 56.65 seconds per pass - ETA 9.43 minutes
+[1]7.3278,[2]9.9376,[3]10.0637,[4]10.3556,[5]10.2982,[6]10.7104,[7]11.1042,[8]11.8195,[9]12.2960,[10]12.7798,[11]12.8080,[12]13.0962,[13]13.5540,[14]13.1730,[15]12.9561,[16]13.0859,[17]12.1952,[18]12.3748,[19]12.2671,[20]12.2587,[21]11.9000,[22]11.8636,[23]11.3626,[24]10.8090,[25]10.5216,[26]10.3266,[27]10.0224,[28]9.8644,[29]9.9419,[30]9.9172,[31]9.8081,[32]9.8166,[33]9.6658,[34]9.7343,[35]9.7844,[36]9.9037,[37]10.1014,[38]10.1392,[39]10.0692,[40]10.1339,
+9.42.617.771 I Final estimate: PPL = 10.1339 +/- 0.26866
+
+
+[exit code 0]
+[PROGRESS] 18:16:16 T9 C3 1.5B Q2_K (imatrix) KV f16: decode @ depth 2048 + peak RSS
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q2_K - Medium       | 712.33 MiB |     1.78 B | CPU        |       2 |    tg64 @ d2048 |          9.46 ± 0.05 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 991684
+
+[exit code 0]
+[PROGRESS] 18:17:36 T9 C3: same candidate with lean runtime settings (-b 64 -ub 64 -mmp 0)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2  -b 64 -ub 64 -mmp 0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+error: invalid parameter for argument: -mmp
+usage: /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --version                                   show version and build info
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)
+
+test parameters:
+  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive
+                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                                    (default: unused)
+  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                                    (default: unused)
+  -hft, --hf-token <token>                          Hugging Face access token
+                                                    (default: value from HF_TOKEN environment variable)
+  --offline                                         Offline mode: forces use of cache, prevents network access
+                                                    (default: disabled)
+  -p, --n-prompt <n>                                (default: 512)
+  -n, --n-gen <n>                                   (default: 128)
+  -pg <pp,tg>                                       (default: )
+  -d, --n-depth <n>                                 (default: 0)
+  -b, --batch-size <n>                              (default: 2048)
+  -ub, --ubatch-size <n>                            (default: 512)
+  -ctk, --cache-type-k <t>                          (default: f16)
+  -ctv, --cache-type-v <t>                          (default: f16)
+  -t, --threads <n>                                 (default: 2)
+  -C, --cpu-mask <hex,hex>                          (default: 0x0)
+  --cpu-strict <0|1>                                (default: 0)
+  --poll <0...100>                                  (default: 50)
+  -ngl, --n-gpu-layers <n>                          (default: -1)
+  -ncmoe, --n-cpu-moe <n>                           (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>         (default: layer)
+  -mg, --main-gpu <i>                               (default: 0)
+  -nkvo, --no-kv-offload <0|1>                      (default: 0)
+  -fa, --flash-attn <on|off|auto>                   (default: auto)
+  -dev, --device <dev0/dev1/...>                    (default: auto)
+  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)
+  -lzm, --lazy-mode <on|auto|off>                   (default: auto)
+  -embd, --embeddings <0|1>                         (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                                    (default: disabled)
+  -nopo, --no-op-offload <0|1>                      (default: 0)
+  --no-host <0|1>                                   (default: 0)
+  --repack <0|1>                                    (default: 1)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+Maximum resident set size (kbytes): 15188
+
+[exit code 1]
+[PROGRESS] 18:17:36 T9 C4 1.5B Q2_K (imatrix) KV q8_0: decode @ depth 2048 + peak RSS
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q2_K - Medium       | 712.33 MiB |     1.78 B | CPU        |       2 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |          9.27 ± 0.06 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 936196
+
+[exit code 0]
+[PROGRESS] 18:19:26 T9 C4: same candidate with lean runtime settings (-b 64 -ub 64 -mmp 0)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64 -mmp 0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+error: invalid parameter for argument: -mmp
+usage: /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --version                                   show version and build info
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)
+
+test parameters:
+  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive
+                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                                    (default: unused)
+  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                                    (default: unused)
+  -hft, --hf-token <token>                          Hugging Face access token
+                                                    (default: value from HF_TOKEN environment variable)
+  --offline                                         Offline mode: forces use of cache, prevents network access
+                                                    (default: disabled)
+  -p, --n-prompt <n>                                (default: 512)
+  -n, --n-gen <n>                                   (default: 128)
+  -pg <pp,tg>                                       (default: )
+  -d, --n-depth <n>                                 (default: 0)
+  -b, --batch-size <n>                              (default: 2048)
+  -ub, --ubatch-size <n>                            (default: 512)
+  -ctk, --cache-type-k <t>                          (default: f16)
+  -ctv, --cache-type-v <t>                          (default: f16)
+  -t, --threads <n>                                 (default: 2)
+  -C, --cpu-mask <hex,hex>                          (default: 0x0)
+  --cpu-strict <0|1>                                (default: 0)
+  --poll <0...100>                                  (default: 50)
+  -ngl, --n-gpu-layers <n>                          (default: -1)
+  -ncmoe, --n-cpu-moe <n>                           (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>         (default: layer)
+  -mg, --main-gpu <i>                               (default: 0)
+  -nkvo, --no-kv-offload <0|1>                      (default: 0)
+  -fa, --flash-attn <on|off|auto>                   (default: auto)
+  -dev, --device <dev0/dev1/...>                    (default: auto)
+  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)
+  -lzm, --lazy-mode <on|auto|off>                   (default: auto)
+  -embd, --embeddings <0|1>                         (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                                    (default: disabled)
+  -nopo, --no-op-offload <0|1>                      (default: 0)
+  --no-host <0|1>                                   (default: 0)
+  --repack <0|1>                                    (default: 1)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+Maximum resident set size (kbytes): 15500
+
+[exit code 1]
+[PROGRESS] 18:19:26 llama-perplexity t9_C4_q8_0 (40 chunks of 512, 4 threads)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 -ctk q8_0 -ctv q8_0 -fa on
+0.00.517.290 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.672.256 I cmn          init: llama threadpool init, n_threads = 4
+0.00.774.239 I 
+0.00.774.393 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.774.414 I perplexity: tokenizing the input ..
+0.01.790.475 I perplexity: tokenization took 1016.05 ms
+0.01.790.904 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+1.00.010.095 I perplexity: 58.22 seconds per pass - ETA 9.70 minutes
+[1]8.8685,[2]12.2812,[3]13.1764,[4]13.2886,[5]13.2081,[6]13.6301,[7]14.0226,[8]15.1074,[9]15.9303,[10]16.4214,[11]16.6942,[12]17.0136,[13]17.6071,[14]17.0746,[15]16.7612,[16]16.9090,[17]15.6204,[18]15.8593,[19]15.6921,[20]15.6528,[21]15.2180,[22]15.2668,[23]14.5588,[24]13.8711,[25]13.5088,[26]13.2669,[27]12.8745,[28]12.6540,[29]12.7670,[30]12.7371,[31]12.5644,[32]12.6011,[33]12.4358,[34]12.5366,[35]12.6554,[36]12.8240,[37]13.0954,[38]13.1017,[39]12.9960,[40]13.0531,
+9.41.331.669 I Final estimate: PPL = 13.0531 +/- 0.34818
+
+
+[exit code 0]
+[PROGRESS] 18:29:08 T9 C5 0.5B Q8_0 KV f16: decode @ depth 2048 + peak RSS
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -p 0 -n 64 -d 2048 -r 3 -t 2
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1B Q8_0                  | 638.74 MiB |   630.17 M | CPU        |       2 |    tg64 @ d2048 |         16.99 ± 0.15 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 808144
+
+[exit code 0]
+[PROGRESS] 18:29:46 T9 C5: same candidate with lean runtime settings (-b 64 -ub 64 -mmp 0)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -p 0 -n 64 -d 2048 -r 3 -t 2  -b 64 -ub 64 -mmp 0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+error: invalid parameter for argument: -mmp
+usage: /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --version                                   show version and build info
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)
+
+test parameters:
+  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive
+                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                                    (default: unused)
+  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                                    (default: unused)
+  -hft, --hf-token <token>                          Hugging Face access token
+                                                    (default: value from HF_TOKEN environment variable)
+  --offline                                         Offline mode: forces use of cache, prevents network access
+                                                    (default: disabled)
+  -p, --n-prompt <n>                                (default: 512)
+  -n, --n-gen <n>                                   (default: 128)
+  -pg <pp,tg>                                       (default: )
+  -d, --n-depth <n>                                 (default: 0)
+  -b, --batch-size <n>                              (default: 2048)
+  -ub, --ubatch-size <n>                            (default: 512)
+  -ctk, --cache-type-k <t>                          (default: f16)
+  -ctv, --cache-type-v <t>                          (default: f16)
+  -t, --threads <n>                                 (default: 2)
+  -C, --cpu-mask <hex,hex>                          (default: 0x0)
+  --cpu-strict <0|1>                                (default: 0)
+  --poll <0...100>                                  (default: 50)
+  -ngl, --n-gpu-layers <n>                          (default: -1)
+  -ncmoe, --n-cpu-moe <n>                           (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>         (default: layer)
+  -mg, --main-gpu <i>                               (default: 0)
+  -nkvo, --no-kv-offload <0|1>                      (default: 0)
+  -fa, --flash-attn <on|off|auto>                   (default: auto)
+  -dev, --device <dev0/dev1/...>                    (default: auto)
+  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)
+  -lzm, --lazy-mode <on|auto|off>                   (default: auto)
+  -embd, --embeddings <0|1>                         (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                                    (default: disabled)
+  -nopo, --no-op-offload <0|1>                      (default: 0)
+  --no-host <0|1>                                   (default: 0)
+  --repack <0|1>                                    (default: 1)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+Maximum resident set size (kbytes): 15312
+
+[exit code 1]
+[PROGRESS] 18:29:46 llama-perplexity t9_C5_f16 (40 chunks of 512, 4 threads)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+0.00.524.762 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.658.115 I cmn          init: llama threadpool init, n_threads = 4
+0.00.700.906 I 
+0.00.701.146 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.701.168 I perplexity: tokenizing the input ..
+0.01.701.623 I perplexity: tokenization took 1000.44 ms
+0.01.702.124 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.24.307.017 I perplexity: 22.60 seconds per pass - ETA 3.77 minutes
+[1]9.8145,[2]13.1969,[3]13.4984,[4]13.4861,[5]13.6493,[6]14.1050,[7]14.6110,[8]15.6580,[9]16.5766,[10]17.1264,[11]17.3898,[12]17.5664,[13]18.4002,[14]17.7567,[15]17.5244,[16]17.9343,[17]16.5875,[18]16.7977,[19]16.5711,[20]16.6547,[21]16.3048,[22]16.3546,[23]15.5900,[24]14.8852,[25]14.6081,[26]14.2911,[27]13.9620,[28]13.7704,[29]13.9132,[30]13.9057,[31]13.7488,[32]13.8200,[33]13.6269,[34]13.7444,[35]13.8616,[36]14.0109,[37]14.2967,[38]14.3182,[39]14.1513,[40]14.2154,
+3.45.317.383 I Final estimate: PPL = 14.2154 +/- 0.40816
+
+
+[exit code 0]
+[PROGRESS] 18:33:31 T9 C6 1.5B Q4_K_M KV q8_0: decode @ depth 2048 + peak RSS
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |          8.45 ± 0.03 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1889660
+
+[exit code 0]
+[PROGRESS] 18:35:37 T9 C6: same candidate with lean runtime settings (-b 64 -ub 64 -mmp 0)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64 -mmp 0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+error: invalid parameter for argument: -mmp
+usage: /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --version                                   show version and build info
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)
+
+test parameters:
+  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive
+                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                                    (default: unused)
+  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                                    (default: unused)
+  -hft, --hf-token <token>                          Hugging Face access token
+                                                    (default: value from HF_TOKEN environment variable)
+  --offline                                         Offline mode: forces use of cache, prevents network access
+                                                    (default: disabled)
+  -p, --n-prompt <n>                                (default: 512)
+  -n, --n-gen <n>                                   (default: 128)
+  -pg <pp,tg>                                       (default: )
+  -d, --n-depth <n>                                 (default: 0)
+  -b, --batch-size <n>                              (default: 2048)
+  -ub, --ubatch-size <n>                            (default: 512)
+  -ctk, --cache-type-k <t>                          (default: f16)
+  -ctv, --cache-type-v <t>                          (default: f16)
+  -t, --threads <n>                                 (default: 2)
+  -C, --cpu-mask <hex,hex>                          (default: 0x0)
+  --cpu-strict <0|1>                                (default: 0)
+  --poll <0...100>                                  (default: 50)
+  -ngl, --n-gpu-layers <n>                          (default: -1)
+  -ncmoe, --n-cpu-moe <n>                           (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>         (default: layer)
+  -mg, --main-gpu <i>                               (default: 0)
+  -nkvo, --no-kv-offload <0|1>                      (default: 0)
+  -fa, --flash-attn <on|off|auto>                   (default: auto)
+  -dev, --device <dev0/dev1/...>                    (default: auto)
+  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)
+  -lzm, --lazy-mode <on|auto|off>                   (default: auto)
+  -embd, --embeddings <0|1>                         (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                                    (default: disabled)
+  -nopo, --no-op-offload <0|1>                      (default: 0)
+  --no-host <0|1>                                   (default: 0)
+  --repack <0|1>                                    (default: 1)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+Maximum resident set size (kbytes): 15384
+
+[exit code 1]
+[PROGRESS] 18:35:37 llama-perplexity t9_C6_q8_0 (40 chunks of 512, 4 threads)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 -ctk q8_0 -ctv q8_0 -fa on
+0.00.523.397 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.738.993 I cmn          init: llama threadpool init, n_threads = 4
+0.01.851.691 I 
+0.01.851.870 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.851.890 I perplexity: tokenizing the input ..
+0.02.873.704 I perplexity: tokenization took 1021.8 ms
+0.02.874.175 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+1.03.240.176 I perplexity: 60.37 seconds per pass - ETA 10.05 minutes
+[1]7.0933,[2]9.7637,[3]9.6923,[4]9.9296,[5]9.8787,[6]10.2466,[7]10.6333,[8]11.2842,[9]11.7091,[10]12.1240,[11]12.1477,[12]12.4357,[13]12.8655,[14]12.4698,[15]12.2470,[16]12.3674,[17]11.5448,[18]11.7139,[19]11.5939,[20]11.6170,[21]11.2879,[22]11.2508,[23]10.7660,[24]10.2305,[25]9.9472,[26]9.7539,[27]9.4728,[28]9.3207,[29]9.4067,[30]9.3819,[31]9.2820,[32]9.2936,[33]9.1562,[34]9.2024,[35]9.2604,[36]9.3737,[37]9.5607,[38]9.5883,[39]9.5212,[40]9.5805,
+9.56.921.244 I Final estimate: PPL = 9.5805 +/- 0.25212
+
+
+[exit code 0]
+[PROGRESS] 18:45:34 DONE llama_d:T9 in 44.7 min
+[PROGRESS] 18:45:34 job llama_d finished in 46.0 min
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 03:45:45 job llama_d (session llamacpp, mode full): executing the tutorial notebook
+[PROGRESS] 03:45:45 tutorial [llamacpp] cell 2: Configuration
+[PROGRESS] 03:45:45 tutorial cell 2 took 0s
+[PROGRESS] 03:45:45 tutorial [llamacpp] cell 4: Helpers (run in every session)
+Platform: kaggle, session: llamacpp, python: /tmp/ai624_venvs/llamacpp/bin/python, CPUs usable: [0, 1, 2, 3]
+[PROGRESS] 03:45:45 tutorial cell 4 took 0s
+[PROGRESS] 03:45:45 tutorial [llamacpp] cell 6: Install (run before importing torch)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 03:47:06 tutorial cell 6 took 80s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 8: Working directory
+WORK:    /kaggle/working/ai624_a5
+SCRATCH: /tmp/ai624_scratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  3.6G   16G  19% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+
+[PROGRESS] 03:47:06 tutorial cell 8 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 10: def env_report():
+session: llamacpp
+python: 3.13.18
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+vcpus: 4
+threads used: 2
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4400.43
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                   
+[PASS] C1 environment report: kaggle, 4 vCPUs, GPU present: False
+[PROGRESS] 03:47:06 tutorial cell 10 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 12: import numpy as np
+[PASS] C2 evaluation data: windows (50, 128), text files present
+[PROGRESS] 03:47:06 tutorial cell 12 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 14: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 03:47:06 tutorial cell 14 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 16: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 03:47:06 tutorial cell 16 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 18: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 03:47:06 tutorial cell 18 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 20: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 20 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 23: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 23 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 25: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 25 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 27: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 27 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 29: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 29 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 31: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 31 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 33: if SESSION == 'tvm' and RUN_TUNING:
+[PROGRESS] 03:47:06 tutorial cell 33 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 35: if SESSION == 'tvm':
+[PROGRESS] 03:47:06 tutorial cell 35 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 38: if SESSION == 'litert':
+[PROGRESS] 03:47:06 tutorial cell 38 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 40: if SESSION == 'litert':
+[PROGRESS] 03:47:06 tutorial cell 40 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 42: if SESSION == 'litert':
+[PROGRESS] 03:47:06 tutorial cell 42 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 44: if SESSION == 'litert':
+[PROGRESS] 03:47:06 tutorial cell 44 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 46: if SESSION == 'litert':
+[PROGRESS] 03:47:06 tutorial cell 46 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 48: if SESSION == 'litert':
+[PROGRESS] 03:47:06 tutorial cell 48 took 0s
+[PROGRESS] 03:47:06 tutorial [llamacpp] cell 51: if SESSION == 'llamacpp':
+Note: switching to '0c6dca2faeb5650c74464bd5938f856058953ef9'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Patched /tmp/ai624_scratch/llama.cpp/conversion/gpt2.py
+-- Found OpenMP: TRUE (found version "4.5")
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- ggml version: 0.29.0
+-- ggml commit:  0c6dca2
+-- Generating embedded license file for target: llama-app
+-- Configuring done (2.1s)
+-- Generating done (0.5s)
+-- Build files have been written to: /tmp/ai624_scratch/llama.cpp/build
+[  0%] Built target llama-common-base
+[  0%] Built target cpp-httplib
+[  5%] Built target ggml-base
+[ 20%] Built target ggml-cpu
+[ 23%] Built target ggml
+[ 55%] Built target llama
+[ 97%] Built target llama-common
+[100%] Building CXX object examples/eval-callback/CMakeFiles/llama-eval-callback.dir/eval-callback.cpp.o
+[100%] Linking CXX executable ../../bin/llama-eval-callback
+[100%] Built target llama-eval-callback
+[PASS] G1 build: 5.9 min, missing: []
+[PASS] G2 version: b12223 (commit 0c6dca2); version: 0.9.0-dev (build 1, commit 0c6dca2)
+built with GNU 13.3.0 for Linux x86_64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 03:53:09 tutorial cell 51 took 362s
+[PROGRESS] 03:53:09 tutorial [llamacpp] cell 53: if SESSION == 'llamacpp':
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:  29%|██▊       | 4/14 [00:00<00:00, 34.15it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:00<00:00, 41.49it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 46.28it/s]
+metadata keys: ['GGUF.version', 'GGUF.tensor_count', 'GGUF.kv_count', 'general.architecture', 'general.type', 'general.name', 'general.finetune', 'general.size_label', 'gpt2.block_count', 'gpt2.context_length', 'gpt2.embedding_length', 'gpt2.feed_forward_length', 'gpt2.attention.head_count', 'gpt2.attention.layer_norm_epsilon', 'general.file_type', 'general.quantization_version', 'tokenizer.ggml.model', 'tokenizer.ggml.pre', 'tokenizer.ggml.tokens', 'tokenizer.ggml.token_type', 'tokenizer.ggml.merges', 'tokenizer.ggml.bos_token_id', 'tokenizer.ggml.eos_token_id', 'tokenizer.ggml.add_bos_token', 'tokenizer.ggml.add_eos_token']
+blk.0.attn_qkv.bias          F32   [np.uint64(2304)]
+blk.0.attn_qkv.weight        F32   [np.uint64(768), np.uint64(2304)]
+blk.0.attn_output.bias       F32   [np.uint64(768)]
+blk.0.attn_output.weight     F32   [np.uint64(768), np.uint64(768)]
+blk.0.attn_norm.bias         F32   [np.uint64(768)]
+blk.0.attn_norm.weight       F32   [np.uint64(768)]
+blk.0.ffn_norm.bias          F32   [np.uint64(768)]
+blk.0.ffn_norm.weight        F32   [np.uint64(768)]
+[PASS] G3 GPT-2 conversion: 148 tensors, 500 MB
+* File is LITTLE endian, script is running on a LITTLE endian host.
+* Dumping 25 key/value pair(s)
+      1: UINT32     |        1 | GGUF.version = 3
+      2: UINT64     |        1 | GGUF.tensor_count = 148
+      3: UINT64     |        1 | GGUF.kv_count = 22
+      4: STRING     |        1 | general.architecture = 'gpt2'
+      5: STRING     |        1 | general.type = 'model'
+      6: STRING     |        1 | general.name = '607a30d783dfa663caf39e06633721c8d4cfcd7e'
+      7: STRING     |        1 | general.finetune = '607a30d783dfa663caf39e06633721c8d4cfcd7e'
+      8: STRING     |        1 | general.size_label = '124M'
+      9: UINT32     |        1 | gpt2.block_count = 12
+     10: UINT32     |        1 | gpt2.context_length = 1024
+     11: UINT32     |        1 | gpt2.embedding_length = 768
+     12: UINT32     |        1 | gpt2.feed_forward_length = 3072
+     13: UINT32     |        1 | gpt2.attention.head_count = 12
+     14: FLOAT32    |        1 | gpt2.attention.layer_norm_epsilon = 9.999999747378752e-06
+     15: UINT32     |        1 | general.file_type = 0
+     16: UINT32     |        1 | general.quantization_version = 2
+     17: STRING     |        1 | tokenizer.ggml.model = 'gpt2'
+     18: STRING     |        1 | tokenizer.ggml.pre = 'gpt-2'
+     19: [STRING]   |    50257 | tokenizer.ggml.tokens = ['!', '"', '#', '$', '%', '&', ...]
+     20: [INT32]    |    50257 | tokenizer.ggml.token_type = [1, 1, 1, 1, 1, 1, ...]
+     21: [STRING]   |    50000 | tokenizer.ggml.merges = ['Ġ t', 'Ġ a', 'h e', 'i n', 'r e', 'o n', ...]
+     22: UINT32     |        1 | tokenizer.ggml.bos_token_id = 50256
+     23: UINT32     |        1 | tokenizer.ggml.eos_token_id = 50256
+     24: BOOL       |        1 | tokenizer.ggml.add_bos_token = False
+     25: BOOL       |        1 | tokenizer.ggml.add_eos_token = False
+* Dumping 148 tensor(s)
+      1:       2304 |  2304,     1,     1,     1 | F32     | blk.0.attn_qkv.bias
+      2:    1769472 |   768,  2304,     1,     1 | F32     | blk.0.attn_qkv.weight
+      3:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_output.bias
+      4:     589824 |   768,   768,     1,     1 | F32     | blk.0.attn_output.weight
+      5:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_norm.bias
+      6:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_norm.weight
+      7:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_norm.bias
+      8:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_norm.weight
+      9:       3072 |  3072,     1,     1,     1 | F32     | blk.0.ffn_up.bias
+     10:    2359296 |   768,  3072,     1,     1 | F32     | blk.0.ffn_up.weight
+     11:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_down.bias
+     12:    2359296 |  3072,   768,     1,     1 | F32     | blk.0.ffn_down.weight
+
+[PROGRESS] 03:53:17 tutorial cell 53 took 8s
+[PROGRESS] 03:53:17 tutorial [llamacpp] cell 55: if SESSION == 'llamacpp':
+blk.0.ffn_up.weight Q8_0
+  raw bytes: uint8 (3072, 816)   original weights: float32 (3072, 768)
+[PASS] G4 quantization: Q8_0 max error / max |w| = 0.0039
+[PROGRESS] 03:53:23 tutorial cell 55 took 7s
+[PROGRESS] 03:53:23 tutorial [llamacpp] cell 57: if SESSION == 'llamacpp':
+[PASS] G5 generation: The capital of France is the capital of the French Republic. The French Republic is a state of the French people, a state of the French people
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.1B Q8_0                 | 128.64 MiB |   124.44 M | CPU        |       2 |            pp64 |        449.33 ± 1.50 |
+| gpt2 0.1B Q8_0                 | 128.64 MiB |   124.44 M | CPU        |       2 |            tg16 |         98.97 ± 0.23 |
+
+build: 0c6dca2 (1)
+
+[PASS] G6 benchmark: pp and tg rows present
+common_debug_cb_eval:                     embd = (f32)   GET_ROWS(token_embd.weight{768, 50257, 1, 1}, inp_tokens{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   node_1 = (f32)   GET_ROWS(token_embd.weight{768, 50257, 1, 1}, inp_mixed_tokens{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   node_2 = (f32)        DUP(inp_mixed_embd{768, 2, 1, 1}, }) = {768, 2, 1, 1}
+common_debug_cb_eval:                   (view) = (f32)   SET_ROWS(node_1{768, 2, 1, 1}, inp_mixed_slots{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                 pos_embd = (f32)   GET_ROWS(position_embd.weight{768, 1024, 1, 1}, inp_pos{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                     inpL = (f32)        ADD(embd{768, 2, 1, 1}, pos_embd{768, 2, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   norm-0 = (f32)       NORM(inpL{768, 2, 1, 1}, }) = {768, 2, 1, 1}
+common_debug_cb_eval:                 norm_w-0 = (f32)        MUL(norm-0{768, 2, 1, 1}, blk.0.attn_norm.weight{768, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:              attn_norm-0 = (f32)        ADD(norm_w-0{768, 2, 1, 1}, blk.0.attn_norm.bias{768, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   wqkv-0 = (f32)    MUL_MAT(blk.0.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-0{768, 2, 1, 1}}) = {2304, 2, 1, 1}
+common_debug_cb_eval:                 wqkv_b-0 = (f32)        ADD(wqkv-0{2304, 2, 1, 1}, blk.0.attn_qkv.bias{2304, 1, 1, 1}}) = {2304, 2, 1, 1}
+common_debug_cb_eval:                   Qcur-0 = (f32)       VIEW(wqkv_b-0{2304, 2, 1, 1}, }) = {64, 12, 2, 1}
+[PASS] G7 graph inspection: 276 graph nodes printed
+[PASS] G8 perplexity: PPL 23.5820; system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+[PASS] G9 importance matrix: imatrix and quantize succeeded
+[PASS] G10 peak memory: 166 MB
+[PROGRESS] 03:53:41 tutorial cell 57 took 18s
+[PROGRESS] 03:53:41 tutorial [llamacpp] cell 59: if SESSION == 'llamacpp':
+Row lengths of 2-D tensors (multiple of 256?): {1536: (170, True), 8960: (28, True)}
+Q4_K_M file, share of weights by tensor type:
+  Q4_K    75.7%
+  Q6_K    24.3%
+  F32      0.0%
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |            pp64 |         44.00 ± 0.21 |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |            tg16 |         13.19 ± 0.27 |
+
+build: 0c6dca2 (1)
+
+[PASS] G11 LLM download: Qwen2.5-1.5B Q4_K_M benchmarked
+[PROGRESS] 03:54:20 tutorial cell 59 took 39s
+[PROGRESS] 03:54:20 START llama_d:T9
+[PROGRESS] 03:54:23 llama-quantize qwen2.5-0.5b-instruct-fp16.gguf -> qwen2.5-0.5b-q8_0.gguf (Q8_0)
+[PROGRESS] 03:54:32 llama-imatrix on F16 (40 chunks of 512, calibration = WikiText-2 train)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf.part.gguf -c 512 --chunks 40 -t 4
+0.00.603.655 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.831.389 I cmn          init: llama threadpool init, n_threads = 4
+0.00.831.452 I 
+0.00.831.580 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.831.585 I compute_imatrix: tokenizing the input ..
+0.01.984.215 I compute_imatrix: tokenization took 1152.62 ms
+0.01.984.656 I compute_imatrix: computing over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+1.04.997.445 I compute_imatrix: 63.01 seconds per pass - ETA 10.50 minutes
+[1]12.5431,[2]15.1552,[3]16.2736,[4]14.5500,[5]14.9780,[6]14.6707,[7]15.7492,[8]15.7762,
+[9]14.5292,[10]13.5876,[11]13.5790,[12]13.4616,[13]12.8520,[14]13.4277,[15]13.4428,[16]13.3794,
+[17]13.1513,[18]12.9525,[19]13.0313,[20]13.0897,[21]13.1524,[22]13.1076,[23]13.3452,[24]13.1536,[25]12.5202,[26]12.3016,[27]12.1270,[28]11.9596,
+[29]11.6745,[30]11.6355,[31]11.3878,[32]11.2720,[33]11.1959,[34]11.1005,[35]11.1400,[36]11.1889,
+[37]11.1059,[38]11.0455,[39]11.0324,[40]11.0348,
+Final estimate: PPL = 11.0348 +/- 0.29908
+
+
+
+[exit code 0]
+[PROGRESS] 04:05:05 llama-quantize qwen2.5-1.5b-instruct-fp16.gguf -> qwen2.5-1.5b-q3_k_m-imat.gguf (Q3_K_M)
+[PROGRESS] 04:06:37 llama-quantize qwen2.5-1.5b-instruct-fp16.gguf -> qwen2.5-1.5b-q2_k-imat.gguf (Q2_K)
+[PROGRESS] 04:08:58 llama-quantize qwen2.5-1.5b-instruct-fp16.gguf -> qwen2.5-1.5b-q4_k_m.gguf (Q4_K_M)
+[PROGRESS] 04:12:51 T9 C1: lean runtime settings only (default run and perplexity kept)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | --------------: | -------------------: |
+| qwen2 1.5B Q3_K - Medium       | 875.96 MiB |     1.78 B | CPU        |       2 |      64 |       64 |    tg64 @ d2048 |          8.88 ± 0.09 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1336696
+
+[exit code 0]
+[PROGRESS] 04:14:10 T9 C2: lean runtime settings only (default run and perplexity kept)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q3_K - Medium       | 875.96 MiB |     1.78 B | CPU        |       2 |      64 |       64 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |          8.63 ± 0.07 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1280700
+
+[exit code 0]
+[PROGRESS] 04:15:55 T9 C3: lean runtime settings only (default run and perplexity kept)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | --------------: | -------------------: |
+| qwen2 1.5B Q2_K - Medium       | 712.33 MiB |     1.78 B | CPU        |       2 |      64 |       64 |    tg64 @ d2048 |          7.92 ± 1.16 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 929176
+
+[exit code 0]
+[PROGRESS] 04:17:23 T9 C4: lean runtime settings only (default run and perplexity kept)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q2_K - Medium       | 712.33 MiB |     1.78 B | CPU        |       2 |      64 |       64 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |         10.08 ± 0.04 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 873284
+
+[exit code 0]
+[PROGRESS] 04:19:07 T9 C5: lean runtime settings only (default run and perplexity kept)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | --------------: | -------------------: |
+| qwen2 1B Q8_0                  | 638.74 MiB |   630.17 M | CPU        |       2 |      64 |       64 |    tg64 @ d2048 |         17.88 ± 0.16 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 772332
+
+[exit code 0]
+[PROGRESS] 04:19:45 T9 C6: lean runtime settings only (default run and perplexity kept)
+$ /tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |      64 |       64 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |          8.66 ± 0.02 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1826480
+
+[exit code 0]
+[PROGRESS] 04:21:33 DONE llama_d:T9 in 27.2 min
+[PROGRESS] 04:21:33 job llama_d finished in 35.8 min

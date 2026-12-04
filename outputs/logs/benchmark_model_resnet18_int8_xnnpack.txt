@@ -1,0 +1,151 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [20]
+INFO: Num threads: [2]
+INFO: Min warmup runs: [10]
+INFO: Graph: [/kaggle/working/ai624_a5/models/resnet18_int8.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [1]
+INFO: Loaded model /kaggle/working/ai624_a5/models/resnet18_int8.tflite
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: XNNPACK delegate created.
+INFO: Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 2 delegate kernels.
+INFO: The input model file size (MB): 11.8102
+INFO: Initialized session in 35.035ms.
+INFO: Running benchmark for at least 10 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=12 first=48067 curr=43349 min=41356 max=48067 avg=42396.2 std=1777 p5=41356 median=41830 p95=48067
+
+INFO: Running benchmark for at least 20 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=24 first=43053 curr=42216 min=41159 max=43617 avg=41824.8 std=559 p5=41211 median=41709 p95=43053
+
+INFO: Inference timings in us: Init: 35035, First inference: 48067, Warmup (avg): 42396.2, Inference (avg): 41824.8
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=36.2305 overall=42.6719
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                 ModifyGraphWithDelegate	   22.508	   11.265	 66.531%	 66.531%	     0.000	        2	ModifyGraphWithDelegate/0
+	                         AllocateTensors	   11.334	   11.334	 33.469%	100.000%	 10624.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	   11.334	   11.334	 33.469%	 33.469%	 10624.000	        1	AllocateTensors/0
+	                 ModifyGraphWithDelegate	   22.508	   11.265	 66.531%	100.000%	     0.000	        2	ModifyGraphWithDelegate/0
+
+Number of nodes executed: 2
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                 ModifyGraphWithDelegate	        1	    22.530	    66.531%	    66.531%	     0.000	        2
+	                         AllocateTensors	        1	    11.334	    33.469%	   100.000%	 10624.000	        1
+
+Timings (microseconds): count=1 curr=33864
+Memory (bytes): count=0
+2 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	           Transpose (ND, X32) Transpose	    0.136	    0.122	  0.292%	  0.292%	     0.000	        1	Delegate/Transpose (ND, X32) Transpose:0
+	                  Constant Pad (ND, X32)	    0.725	    0.754	  1.807%	  2.099%	     0.000	        1	Delegate/Constant Pad (ND, X32):1
+	                  Convert (NC, F32, QD8)	    0.071	    0.078	  0.187%	  2.286%	     0.000	        1	Delegate/Convert (NC, F32, QD8):2
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    7.946	    7.913	 18.964%	 21.250%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:3
+	                                   PADV2	    0.652	    0.644	  1.544%	 22.795%	     0.000	        1	[torchvision.models.resnet.ResNet/torch.nn.modules.pooling.MaxPool2d_maxpool;1]:3
+	                 Max Pooling (NHWC, F32)	    0.206	    0.202	  0.485%	 23.280%	     0.000	        1	Delegate/Max Pooling (NHWC, F32):0
+	                  Convert (NC, F32, QD8)	    0.083	    0.096	  0.231%	 23.511%	     0.000	        1	Delegate/Convert (NC, F32, QD8):1
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.149	    2.136	  5.119%	 28.630%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:2
+	                  Convert (NC, F32, QD8)	    0.063	    0.067	  0.160%	 28.790%	     0.000	        1	Delegate/Convert (NC, F32, QD8):3
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.872	    2.113	  5.064%	 33.854%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:4
+	                 Binary Elementwise (ND)	    0.048	    0.031	  0.074%	 33.928%	     0.000	        1	Delegate/Binary Elementwise (ND):5
+	                  Unary Elementwise (NC)	    0.061	    0.049	  0.118%	 34.046%	     0.000	        1	Delegate/Unary Elementwise (NC):6
+	                  Convert (NC, F32, QD8)	    0.107	    0.072	  0.173%	 34.219%	     0.000	        1	Delegate/Convert (NC, F32, QD8):7
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.567	    2.115	  5.070%	 39.289%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:8
+	                  Convert (NC, F32, QD8)	    0.082	    0.072	  0.172%	 39.460%	     0.000	        1	Delegate/Convert (NC, F32, QD8):9
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.124	    2.053	  4.919%	 44.380%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:10
+	                 Binary Elementwise (ND)	    0.034	    0.037	  0.088%	 44.468%	     0.000	        1	Delegate/Binary Elementwise (ND):11
+	                  Unary Elementwise (NC)	    0.040	    0.036	  0.087%	 44.555%	     0.000	        1	Delegate/Unary Elementwise (NC):12
+	                  Constant Pad (ND, X32)	    0.071	    0.073	  0.175%	 44.730%	     0.000	        1	Delegate/Constant Pad (ND, X32):13
+	                  Convert (NC, F32, QD8)	    0.080	    0.068	  0.162%	 44.892%	     0.000	        1	Delegate/Convert (NC, F32, QD8):14
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.065	    1.046	  2.507%	 47.398%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:15
+	                  Convert (NC, F32, QD8)	    0.028	    0.028	  0.068%	 47.466%	     0.000	        1	Delegate/Convert (NC, F32, QD8):16
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.965	    2.009	  4.815%	 52.281%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:17
+	                  Convert (NC, F32, QD8)	    0.067	    0.068	  0.163%	 52.444%	     0.000	        1	Delegate/Convert (NC, F32, QD8):18
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    0.152	    0.153	  0.366%	 52.810%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:19
+	                 Binary Elementwise (ND)	    0.010	    0.019	  0.045%	 52.855%	     0.000	        1	Delegate/Binary Elementwise (ND):20
+	                  Unary Elementwise (NC)	    0.010	    0.011	  0.027%	 52.882%	     0.000	        1	Delegate/Unary Elementwise (NC):21
+	                  Convert (NC, F32, QD8)	    0.038	    0.030	  0.071%	 52.953%	     0.000	        1	Delegate/Convert (NC, F32, QD8):22
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.929	    1.978	  4.741%	 57.694%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:23
+	                  Convert (NC, F32, QD8)	    0.027	    0.028	  0.068%	 57.762%	     0.000	        1	Delegate/Convert (NC, F32, QD8):24
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.947	    1.975	  4.734%	 62.496%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:25
+	                 Binary Elementwise (ND)	    0.026	    0.015	  0.037%	 62.533%	     0.000	        1	Delegate/Binary Elementwise (ND):26
+	                  Unary Elementwise (NC)	    0.028	    0.022	  0.052%	 62.585%	     0.000	        1	Delegate/Unary Elementwise (NC):27
+	                  Constant Pad (ND, X32)	    0.029	    0.028	  0.067%	 62.652%	     0.000	        1	Delegate/Constant Pad (ND, X32):28
+	                  Convert (NC, F32, QD8)	    0.033	    0.034	  0.082%	 62.734%	     0.000	        1	Delegate/Convert (NC, F32, QD8):29
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.066	    1.006	  2.412%	 65.146%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:30
+	                  Convert (NC, F32, QD8)	    0.013	    0.015	  0.036%	 65.181%	     0.000	        1	Delegate/Convert (NC, F32, QD8):31
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.986	    1.990	  4.768%	 69.950%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:32
+	                  Convert (NC, F32, QD8)	    0.037	    0.036	  0.086%	 70.036%	     0.000	        1	Delegate/Convert (NC, F32, QD8):33
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    0.132	    0.134	  0.320%	 70.356%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:34
+	                 Binary Elementwise (ND)	    0.006	    0.006	  0.013%	 70.369%	     0.000	        1	Delegate/Binary Elementwise (ND):35
+	                  Unary Elementwise (NC)	    0.006	    0.005	  0.013%	 70.382%	     0.000	        1	Delegate/Unary Elementwise (NC):36
+	                  Convert (NC, F32, QD8)	    0.016	    0.015	  0.037%	 70.419%	     0.000	        1	Delegate/Convert (NC, F32, QD8):37
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.965	    1.992	  4.774%	 75.193%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:38
+	                  Convert (NC, F32, QD8)	    0.014	    0.016	  0.038%	 75.230%	     0.000	        1	Delegate/Convert (NC, F32, QD8):39
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.945	    1.999	  4.790%	 80.020%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:40
+	                 Binary Elementwise (ND)	    0.007	    0.009	  0.022%	 80.042%	     0.000	        1	Delegate/Binary Elementwise (ND):41
+	                  Unary Elementwise (NC)	    0.012	    0.013	  0.032%	 80.074%	     0.000	        1	Delegate/Unary Elementwise (NC):42
+	                  Constant Pad (ND, X32)	    0.014	    0.013	  0.032%	 80.106%	     0.000	        1	Delegate/Constant Pad (ND, X32):43
+	                  Convert (NC, F32, QD8)	    0.020	    0.020	  0.048%	 80.154%	     0.000	        1	Delegate/Convert (NC, F32, QD8):44
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.166	    1.153	  2.764%	 82.918%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:45
+	                  Convert (NC, F32, QD8)	    0.007	    0.008	  0.019%	 82.937%	     0.000	        1	Delegate/Convert (NC, F32, QD8):46
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.253	    2.305	  5.524%	 88.461%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:47
+	                  Convert (NC, F32, QD8)	    0.016	    0.018	  0.044%	 88.505%	     0.000	        1	Delegate/Convert (NC, F32, QD8):48
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    0.142	    0.147	  0.351%	 88.856%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:49
+	                 Binary Elementwise (ND)	    0.004	    0.004	  0.010%	 88.866%	     0.000	        1	Delegate/Binary Elementwise (ND):50
+	                  Unary Elementwise (NC)	    0.004	    0.004	  0.010%	 88.875%	     0.000	        1	Delegate/Unary Elementwise (NC):51
+	                  Convert (NC, F32, QD8)	    0.008	    0.009	  0.022%	 88.897%	     0.000	        1	Delegate/Convert (NC, F32, QD8):52
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.331	    2.294	  5.498%	 94.396%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:53
+	                  Convert (NC, F32, QD8)	    0.007	    0.009	  0.021%	 94.417%	     0.000	        1	Delegate/Convert (NC, F32, QD8):54
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.236	    2.279	  5.463%	 99.879%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:55
+	                 Binary Elementwise (ND)	    0.006	    0.007	  0.018%	 99.897%	     0.000	        1	Delegate/Binary Elementwise (ND):56
+	                  Unary Elementwise (NC)	    0.003	    0.004	  0.009%	 99.906%	     0.000	        1	Delegate/Unary Elementwise (NC):57
+	                           Sum (ND) Mean	    0.007	    0.007	  0.016%	 99.922%	     0.000	        1	Delegate/Sum (ND) Mean:58
+	                  Convert (NC, F32, QD8)	    0.000	    0.000	  0.000%	 99.922%	     0.000	        1	Delegate/Convert (NC, F32, QD8):59
+	Fully Connected (NC, QD8, F32, QC8W) GEMM	    0.043	    0.033	  0.078%	100.000%	     0.000	        1	Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:60
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    7.946	    7.913	 18.964%	 18.964%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:3
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.253	    2.305	  5.524%	 24.489%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:47
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.331	    2.294	  5.498%	 29.987%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:53
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.236	    2.279	  5.463%	 35.450%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:55
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.149	    2.136	  5.119%	 40.569%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:2
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.567	    2.115	  5.070%	 45.639%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:8
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.872	    2.113	  5.064%	 50.703%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:4
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    2.124	    2.053	  4.919%	 55.622%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:10
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.965	    2.009	  4.815%	 60.437%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:17
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	    1.945	    1.999	  4.790%	 65.227%	     0.000	        1	Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:40
+
+Number of nodes executed: 66
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	Convolution (NHWC, QD8, F32, QC8W) IGEMM	       20	    38.781	    93.013%	    93.013%	     0.000	       20
+	                  Constant Pad (ND, X32)	        4	     0.867	     2.079%	    95.093%	     0.000	        4
+	                  Convert (NC, F32, QD8)	       21	     0.775	     1.859%	    96.952%	     0.000	       21
+	                                   PADV2	        1	     0.644	     1.545%	    98.496%	     0.000	        1
+	                 Max Pooling (NHWC, F32)	        1	     0.202	     0.484%	    98.981%	     0.000	        1
+	                  Unary Elementwise (NC)	        8	     0.142	     0.341%	    99.321%	     0.000	        8
+	                 Binary Elementwise (ND)	        8	     0.124	     0.297%	    99.619%	     0.000	        8
+	           Transpose (ND, X32) Transpose	        1	     0.121	     0.290%	    99.909%	     0.000	        1
+	Fully Connected (NC, QD8, F32, QC8W) GEMM	        1	     0.032	     0.077%	    99.986%	     0.000	        1
+	                           Sum (ND) Mean	        1	     0.006	     0.014%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=24 first=42943 curr=42114 min=41070 max=43514 avg=41725.8 std=556
+Memory (bytes): count=0
+66 nodes observed
+
+
+

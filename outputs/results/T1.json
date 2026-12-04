@@ -1,0 +1,375 @@
+{
+  "resnet18": {
+    "params": 11689512,
+    "max_abs_diff": 0.0,
+    "n_inputs_checked": 20,
+    "node_kinds": {
+      "placeholder": 123,
+      "call_function": 69,
+      "output": 1
+    },
+    "total_ops_exported": 69,
+    "total_ops_decomposed": 91,
+    "top10_exported": [
+      [
+        "aten.conv2d.default",
+        20
+      ],
+      [
+        "aten.batch_norm.default",
+        20
+      ],
+      [
+        "aten.relu_.default",
+        17
+      ],
+      [
+        "aten.add_.Tensor",
+        8
+      ],
+      [
+        "aten.max_pool2d.default",
+        1
+      ],
+      [
+        "aten.adaptive_avg_pool2d.default",
+        1
+      ],
+      [
+        "aten.flatten.using_ints",
+        1
+      ],
+      [
+        "aten.linear.default",
+        1
+      ]
+    ],
+    "top10_decomposed": [
+      [
+        "<built-in function getitem>",
+        21
+      ],
+      [
+        "aten.convolution.default",
+        20
+      ],
+      [
+        "aten._native_batch_norm_legit_no_training.default",
+        20
+      ],
+      [
+        "aten.relu.default",
+        17
+      ],
+      [
+        "aten.add.Tensor",
+        8
+      ],
+      [
+        "aten.max_pool2d_with_indices.default",
+        1
+      ],
+      [
+        "aten.mean.dim",
+        1
+      ],
+      [
+        "aten.view.default",
+        1
+      ],
+      [
+        "aten.permute.default",
+        1
+      ],
+      [
+        "aten.addmm.default",
+        1
+      ]
+    ],
+    "hist_exported": {
+      "aten.conv2d.default": 20,
+      "aten.batch_norm.default": 20,
+      "aten.relu_.default": 17,
+      "aten.max_pool2d.default": 1,
+      "aten.add_.Tensor": 8,
+      "aten.adaptive_avg_pool2d.default": 1,
+      "aten.flatten.using_ints": 1,
+      "aten.linear.default": 1
+    },
+    "hist_decomposed": {
+      "aten.convolution.default": 20,
+      "aten._native_batch_norm_legit_no_training.default": 20,
+      "<built-in function getitem>": 21,
+      "aten.relu.default": 17,
+      "aten.max_pool2d_with_indices.default": 1,
+      "aten.add.Tensor": 8,
+      "aten.mean.dim": 1,
+      "aten.view.default": 1,
+      "aten.permute.default": 1,
+      "aten.addmm.default": 1
+    },
+    "flops_by_op": {
+      "aten.convolution": 3627122688,
+      "aten.addmm": 1024000
+    },
+    "total_flops": 3628146688,
+    "block_layer1_0_exported": {
+      "aten.conv2d.default": 2,
+      "aten.batch_norm.default": 2,
+      "aten.relu_.default": 2,
+      "aten.add_.Tensor": 1
+    },
+    "block_layer1_0_decomposed": {
+      "aten.convolution.default": 2,
+      "aten._native_batch_norm_legit_no_training.default": 2,
+      "<built-in function getitem>": 2,
+      "aten.relu.default": 2,
+      "aten.add.Tensor": 1
+    }
+  },
+  "gpt2": {
+    "params": 124439808,
+    "max_abs_diff": 0.0,
+    "n_inputs_checked": 5,
+    "node_kinds": {
+      "placeholder": 150,
+      "call_function": 618,
+      "output": 1
+    },
+    "total_ops_exported": 618,
+    "total_ops_decomposed": 763,
+    "top10_exported": [
+      [
+        "aten.view.default",
+        134
+      ],
+      [
+        "aten.add.Tensor",
+        64
+      ],
+      [
+        "aten.transpose.int",
+        60
+      ],
+      [
+        "aten.mul.Tensor",
+        60
+      ],
+      [
+        "aten.addmm.default",
+        48
+      ],
+      [
+        "aten.dropout.default",
+        37
+      ],
+      [
+        "<built-in function getitem>",
+        36
+      ],
+      [
+        "aten.layer_norm.default",
+        25
+      ],
+      [
+        "aten.matmul.default",
+        24
+      ],
+      [
+        "aten._assert_tensor_metadata.default",
+        15
+      ]
+    ],
+    "top10_decomposed": [
+      [
+        "aten.view.default",
+        220
+      ],
+      [
+        "aten.add.Tensor",
+        64
+      ],
+      [
+        "<built-in function getitem>",
+        61
+      ],
+      [
+        "aten.permute.default",
+        61
+      ],
+      [
+        "aten.mul.Tensor",
+        60
+      ],
+      [
+        "aten.expand.default",
+        50
+      ],
+      [
+        "aten.clone.default",
+        49
+      ],
+      [
+        "aten.addmm.default",
+        48
+      ],
+      [
+        "aten.native_layer_norm.default",
+        25
+      ],
+      [
+        "aten.bmm.default",
+        24
+      ]
+    ],
+    "hist_exported": {
+      "aten.view.default": 134,
+      "aten.embedding.default": 2,
+      "aten.arange.default": 5,
+      "aten.add.Tensor": 64,
+      "aten.unsqueeze.default": 13,
+      "aten._assert_tensor_metadata.default": 15,
+      "aten.to.dtype_layout": 3,
+      "aten.slice.Tensor": 1,
+      "aten.sub.Tensor": 1,
+      "aten.diff.default": 1,
+      "aten.ne.Scalar": 1,
+      "aten.cumsum.default": 1,
+      "aten.expand.default": 2,
+      "aten.new_ones.default": 1,
+      "aten.index.Tensor": 4,
+      "aten.le.Tensor": 1,
+      "aten.__and__.Tensor": 2,
+      "aten.eq.Tensor": 1,
+      "aten.zeros.default": 1,
+      "aten.where.ScalarOther": 1,
+      "aten.dropout.default": 37,
+      "aten.layer_norm.default": 25,
+      "aten.addmm.default": 48,
+      "aten.split.Tensor": 12,
+      "<built-in function getitem>": 36,
+      "aten.transpose.int": 60,
+      "aten.matmul.default": 24,
+      "aten.mul.Tensor": 60,
+      "aten.softmax.int": 12,
+      "aten.to.dtype": 12,
+      "aten.reshape.default": 12,
+      "aten.pow.Tensor_Scalar": 12,
+      "aten.tanh.default": 12,
+      "aten.alias.default": 1,
+      "aten.linear.default": 1
+    },
+    "hist_decomposed": {
+      "aten.view.default": 220,
+      "aten.embedding.default": 2,
+      "aten.arange.start_step": 4,
+      "aten.add.Tensor": 64,
+      "aten.unsqueeze.default": 10,
+      "aten._assert_tensor_metadata.default": 15,
+      "aten.slice.Tensor": 3,
+      "aten.sub.Tensor": 2,
+      "aten.cat.default": 1,
+      "aten.ne.Scalar": 1,
+      "aten.cumsum.default": 1,
+      "aten.expand.default": 50,
+      "aten.full.default": 2,
+      "aten.index.Tensor": 4,
+      "aten.le.Tensor": 1,
+      "aten.bitwise_and.Tensor": 2,
+      "aten.eq.Tensor": 1,
+      "aten.scalar_tensor.default": 1,
+      "aten.where.self": 1,
+      "aten.clone.default": 49,
+      "aten.native_layer_norm.default": 25,
+      "<built-in function getitem>": 61,
+      "aten.addmm.default": 48,
+      "aten.split_with_sizes.default": 12,
+      "aten.permute.default": 61,
+      "aten.bmm.default": 24,
+      "aten.mul.Tensor": 60,
+      "aten._softmax.default": 12,
+      "aten.pow.Tensor_Scalar": 12,
+      "aten.tanh.default": 12,
+      "aten.alias.default": 1,
+      "aten.mm.default": 1
+    },
+    "flops_by_op": {
+      "aten.addmm": 21743271936,
+      "aten.bmm": 603979776,
+      "aten.mm": 9880928256
+    },
+    "total_flops": 32228179968,
+    "block0_attn_exported": {
+      "aten.view.default": 7,
+      "aten.addmm.default": 2,
+      "aten.split.Tensor": 1,
+      "<built-in function getitem>": 3,
+      "aten.transpose.int": 5,
+      "aten.matmul.default": 2,
+      "aten.mul.Tensor": 1,
+      "aten.add.Tensor": 1,
+      "aten.softmax.int": 1,
+      "aten._assert_tensor_metadata.default": 1,
+      "aten.to.dtype": 1,
+      "aten.dropout.default": 2,
+      "aten.reshape.default": 1
+    },
+    "block0_attn_decomposed": {
+      "aten.view.default": 14,
+      "aten.addmm.default": 2,
+      "aten.split_with_sizes.default": 1,
+      "<built-in function getitem>": 3,
+      "aten.permute.default": 5,
+      "aten.expand.default": 4,
+      "aten.bmm.default": 2,
+      "aten.mul.Tensor": 1,
+      "aten.add.Tensor": 1,
+      "aten._softmax.default": 1,
+      "aten._assert_tensor_metadata.default": 1,
+      "aten.clone.default": 3
+    },
+    "block0_exported": {
+      "aten.layer_norm.default": 2,
+      "aten.view.default": 11,
+      "aten.addmm.default": 4,
+      "aten.split.Tensor": 1,
+      "<built-in function getitem>": 3,
+      "aten.transpose.int": 5,
+      "aten.matmul.default": 2,
+      "aten.mul.Tensor": 5,
+      "aten.add.Tensor": 5,
+      "aten.softmax.int": 1,
+      "aten._assert_tensor_metadata.default": 1,
+      "aten.to.dtype": 1,
+      "aten.dropout.default": 3,
+      "aten.reshape.default": 1,
+      "aten.pow.Tensor_Scalar": 1,
+      "aten.tanh.default": 1
+    },
+    "block0_decomposed": {
+      "aten.native_layer_norm.default": 2,
+      "<built-in function getitem>": 5,
+      "aten.view.default": 18,
+      "aten.addmm.default": 4,
+      "aten.split_with_sizes.default": 1,
+      "aten.permute.default": 5,
+      "aten.expand.default": 4,
+      "aten.bmm.default": 2,
+      "aten.mul.Tensor": 5,
+      "aten.add.Tensor": 5,
+      "aten._softmax.default": 1,
+      "aten._assert_tensor_metadata.default": 1,
+      "aten.clone.default": 4,
+      "aten.pow.Tensor_Scalar": 1,
+      "aten.tanh.default": 1
+    }
+  },
+  "count_choice": "after run_decompositions() (core ATen), as TVM and LiteRT import it",
+  "torch_version": "2.13.0+cpu",
+  "gpt2_export_notes": [
+    "wrapped in GPT2Logits: input_ids -> logits only (single graph output)",
+    "use_cache=False: no past_key_values outputs",
+    "attn_implementation='eager': attention exported as matmul/scale/mask/softmax/matmul instead of one scaled_dot_product_attention call",
+    "fixed shape (1, 128) int64 input_ids; no dynamic shapes"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "Q8_0": {
+    "path": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf",
+    "mb": 1894.532128,
+    "quantize_seconds": 18.934248476999983
+  },
+  "Q6_K": {
+    "path": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q6_k.gguf",
+    "mb": 1464.17872,
+    "quantize_seconds": 49.65851904200008
+  },
+  "Q4_K_M": {
+    "path": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+    "mb": 1117.320736,
+    "quantize_seconds": 98.97092822399964
+  },
+  "Q3_K_M": {
+    "path": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m.gguf",
+    "mb": 924.455968,
+    "quantize_seconds": 51.50940472000002
+  },
+  "Q2_K": {
+    "path": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf",
+    "mb": 752.88016,
+    "quantize_seconds": 70.81813673899978
+  },
+  "F16": {
+    "path": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf",
+    "mb": 3560.416288,
+    "source": "Qwen/Qwen2.5-1.5B-Instruct-GGUF qwen2.5-1.5b-instruct-fp16.gguf"
+  },
+  "official_vs_own_Q4_K_M": {
+    "official_mb": 1117.320736,
+    "own_mb": 1117.320736,
+    "official_types": {
+      "Q6_K": {
+        "tensors": 29,
+        "elements": 431554560,
+        "bytes": 354009600
+      },
+      "Q4_K": {
+        "tensors": 169,
+        "elements": 1345388544,
+        "bytes": 756781056
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      }
+    },
+    "own_types": {
+      "Q6_K": {
+        "tensors": 29,
+        "elements": 431554560,
+        "bytes": 354009600
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      },
+      "Q4_K": {
+        "tensors": 169,
+        "elements": 1345388544,
+        "bytes": 756781056
+      }
+    }
+  }
+}

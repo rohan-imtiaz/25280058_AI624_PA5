@@ -1,0 +1,8 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen2 1.5B Q3_K - Medium       | 875.96 MiB |     1.78 B | CPU        |       2 |      64 |       64 |   q8_0 |   q8_0 |   1 |    tg64 @ d2048 |          8.63 ± 0.07 |
+
+build: 0c6dca2 (1)
+Maximum resident set size (kbytes): 1280700

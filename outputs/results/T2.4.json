@@ -1,0 +1,458 @@
+{
+  "resnet18": {
+    "tuning": {
+      "tune_seconds": 2159.9605612369996,
+      "tune_trials": 512,
+      "trials_per_task": 32,
+      "tune_ops": [
+        "conv2d",
+        "matmul"
+      ],
+      "compile_from_records_s": 14.252961199999845,
+      "n_workloads": 16,
+      "n_records": 512
+    },
+    "correctness": {
+      "max_abs_logit_err": 2.288818359375e-05,
+      "top1_agreement": 1.0,
+      "n_images": 20
+    },
+    "latency_tvm_tuned": {
+      "median_ms": 81.75295899945922,
+      "min_ms": 80.87681399956637,
+      "max_ms": 99.00462399855314
+    },
+    "latency_pytorch_eager": {
+      "median_ms": 49.22344950045954,
+      "min_ms": 48.191826999754994,
+      "max_ms": 52.280035999501706
+    },
+    "profile": [
+      [
+        "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1",
+        11.436174099708296,
+        2
+      ],
+      [
+        "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+        11.025906100167049,
+        2
+      ],
+      [
+        "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4",
+        10.771058999944216,
+        2
+      ],
+      [
+        "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3",
+        8.346826099841564,
+        2
+      ],
+      [
+        "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2",
+        8.21075510002629,
+        2
+      ],
+      [
+        "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu",
+        5.306986100003996,
+        1
+      ],
+      [
+        "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4",
+        4.798568849764706,
+        1
+      ],
+      [
+        "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2",
+        4.264659200271126,
+        1
+      ],
+      [
+        "fused_conv2d2_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2",
+        3.9031111501572013,
+        1
+      ],
+      [
+        "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3",
+        3.896757599977718,
+        1
+      ],
+      [
+        "fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3",
+        2.664557900152431,
+        1
+      ],
+      [
+        "transpose",
+        2.51775414981239,
+        1
+      ],
+      [
+        "fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4",
+        2.230863650129322,
+        1
+      ],
+      [
+        "max_pool2d",
+        0.9689040000012028,
+        1
+      ],
+      [
+        "fused_conv2d10_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11",
+        0.5356324002605106,
+        1
+      ],
+      [
+        "fused_conv2d7_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8",
+        0.4398199499519251,
+        1
+      ],
+      [
+        "fused_conv2d4_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5",
+        0.3587804496419267,
+        1
+      ],
+      [
+        "fused_matmul_add13",
+        0.16045974998633028,
+        1
+      ],
+      [
+        "vm.builtin.alloc_tensor",
+        0.1511064997430367,
+        24
+      ],
+      [
+        "vm.builtin.alloc_storage",
+        0.07474445001207641,
+        6
+      ],
+      [
+        "vm.builtin.null_value",
+        0.057754150202526944,
+        31
+      ],
+      [
+        "mean",
+        0.012810099906346295,
+        1
+      ],
+      [
+        "vm.builtin.reshape",
+        0.006241800110728946,
+        1
+      ],
+      [
+        "vm.builtin.check_tensor_info",
+        0.0061826000091969036,
+        1
+      ],
+      [
+        "vm.builtin.make_tuple",
+        0.00439609993918566,
+        1
+      ],
+      [
+        "vm.builtin.match_shape",
+        0.004341200019553071,
+        1
+      ]
+    ],
+    "top5": [
+      [
+        "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1",
+        11.436174099708296,
+        2
+      ],
+      [
+        "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+        11.025906100167049,
+        2
+      ],
+      [
+        "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4",
+        10.771058999944216,
+        2
+      ],
+      [
+        "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3",
+        8.346826099841564,
+        2
+      ],
+      [
+        "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2",
+        8.21075510002629,
+        2
+      ]
+    ],
+    "kernel_total_ms": 81.85038564970455,
+    "conv_matmul_ms": 78.35091739998461,
+    "conv_matmul_fraction": 0.9572455496459524,
+    "builtin_ms": 0.30476680003630463,
+    "n_kernel_calls_per_run": 24,
+    "n_distinct_kernels": 19,
+    "schedule": {
+      "scheduled": 17,
+      "unscheduled": 3
+    },
+    "exported_library_mb": 0.83992,
+    "num_threads": 2,
+    "schedule_applied": "MetaSchedule (conv2d/matmul tasks, fixed budget) + DLight for the remaining kernels"
+  },
+  "gpt2": {
+    "tuning": {
+      "tune_seconds": 914.8389121069995,
+      "tune_trials": 224,
+      "trials_per_task": 32,
+      "tune_ops": [
+        "matmul"
+      ],
+      "compile_from_records_s": 3.818200634999812,
+      "n_workloads": 7,
+      "n_records": 224
+    },
+    "correctness": {
+      "max_abs_logit_err": 0.00128173828125,
+      "argmax_agreement": 1.0,
+      "positions": 128
+    },
+    "latency_tvm_tuned": {
+      "median_ms": 1079.7767994990863,
+      "min_ms": 1069.0156979981111,
+      "max_ms": 1140.6976939979359
+    },
+    "latency_pytorch_eager": {
+      "median_ms": 374.8130600015429,
+      "min_ms": 370.9891059988877,
+      "max_ms": 420.0668390003557
+    },
+    "profile": [
+      [
+        "transpose3",
+        400.3789845997744,
+        1
+      ],
+      [
+        "matmul6",
+        150.99897675008833,
+        1
+      ],
+      [
+        "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+        131.99707590010803,
+        12
+      ],
+      [
+        "fused_matmul_add2",
+        123.99831850052578,
+        12
+      ],
+      [
+        "fused_matmul5_add4",
+        107.4122122996414,
+        12
+      ],
+      [
+        "fused_matmul4_add5",
+        101.86813514937967,
+        12
+      ],
+      [
+        "fused_matmul3_add4",
+        25.048585951481073,
+        12
+      ],
+      [
+        "fused_softmax_broadcast_to4",
+        11.367428248740907,
+        12
+      ],
+      [
+        "matmul1",
+        5.794303700895398,
+        12
+      ],
+      [
+        "layer_norm",
+        4.999825749837328,
+        25
+      ],
+      [
+        "fused_reshape4_split",
+        4.490669900405919,
+        12
+      ],
+      [
+        "matmul2",
+        4.042468300031032,
+        12
+      ],
+      [
+        "fused_reshape5_transpose_broadcast_to2_reshape6",
+        2.498547200411849,
+        24
+      ],
+      [
+        "fused_reshape8_multiply_add3",
+        2.215678802713228,
+        12
+      ],
+      [
+        "fused_reshape2_add11",
+        1.8185723021815647,
+        12
+      ],
+      [
+        "vm.builtin.alloc_tensor",
+        1.6814947008242598,
+        255
+      ],
+      [
+        "fused_reshape5_transpose_transpose1_broadcast_to3_reshape7",
+        1.4516298007947626,
+        12
+      ],
+      [
+        "fused_reshape10_transpose2_reshape11_reshape3",
+        1.2231769502250245,
+        12
+      ],
+      [
+        "fused_reshape2_add1",
+        1.1430053991716704,
+        12
+      ],
+      [
+        "vm.builtin.null_value",
+        0.5803535586892394,
+        306
+      ],
+      [
+        "vm.builtin.reshape",
+        0.24886280043574516,
+        37
+      ],
+      [
+        "fused_reshape2_reshape2_add1",
+        0.23845874984544935,
+        1
+      ],
+      [
+        "vm.builtin.alloc_storage",
+        0.14156375109450892,
+        14
+      ],
+      [
+        "take1",
+        0.09603020043869037,
+        1
+      ],
+      [
+        "fused_reshape14_reshape3",
+        0.0944529003390926,
+        1
+      ],
+      [
+        "take",
+        0.09341940021840855,
+        1
+      ],
+      [
+        "vm.builtin.make_tuple",
+        0.08427480042882962,
+        13
+      ],
+      [
+        "fused_less_equal_bitwise_and_cast3_cast4_equal_bitwise_and1_broadcast_to1_where",
+        0.0413392996051698,
+        1
+      ],
+      [
+        "vm.builtin.check_tensor_info",
+        0.008369699753529858,
+        1
+      ],
+      [
+        "index_tensor",
+        0.006794399996579159,
+        1
+      ],
+      [
+        "cast2",
+        0.0066018996221828274,
+        1
+      ],
+      [
+        "fused_reshape_cast_reshape1",
+        0.006132449743745383,
+        1
+      ],
+      [
+        "vm.builtin.match_shape",
+        0.005750949821958784,
+        1
+      ],
+      [
+        "index_tensor1",
+        0.005279450124362484,
+        1
+      ],
+      [
+        "index_tensor3",
+        0.004837499545828905,
+        1
+      ],
+      [
+        "cumsum",
+        0.004307099152356386,
+        1
+      ],
+      [
+        "index_tensor2",
+        0.004306250048102811,
+        1
+      ]
+    ],
+    "top5": [
+      [
+        "transpose3",
+        400.3789845997744,
+        1
+      ],
+      [
+        "matmul6",
+        150.99897675008833,
+        1
+      ],
+      [
+        "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+        131.99707590010803,
+        12
+      ],
+      [
+        "fused_matmul_add2",
+        123.99831850052578,
+        12
+      ],
+      [
+        "fused_matmul5_add4",
+        107.4122122996414,
+        12
+      ]
+    ],
+    "kernel_total_ms": 1083.3495551050873,
+    "conv_matmul_ms": 519.1630006520427,
+    "conv_matmul_fraction": 0.47922020940109467,
+    "builtin_ms": 2.7506702610480716,
+    "n_kernel_calls_per_run": 231,
+    "n_distinct_kernels": 30,
+    "schedule": {
+      "scheduled": 9,
+      "unscheduled": 23
+    },
+    "exported_library_mb": 0.455416,
+    "num_threads": 2,
+    "schedule_applied": "MetaSchedule (conv2d/matmul tasks, fixed budget) + DLight for the remaining kernels"
+  }
+}

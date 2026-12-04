@@ -1,0 +1,54 @@
+{
+  "C1 environment report": {
+    "pass": true,
+    "detail": "kaggle, 4 vCPUs, GPU present: False"
+  },
+  "C2 evaluation data": {
+    "pass": true,
+    "detail": "images (200, 3, 224, 224), windows (50, 128)"
+  },
+  "C3 ResNet-18 export": {
+    "pass": true,
+    "detail": "max abs diff 0.00e+00"
+  },
+  "C4 GPT-2 export": {
+    "pass": true,
+    "detail": "max abs diff 0.00e+00"
+  },
+  "C5 Model Explorer": {
+    "pass": null,
+    "detail": "manual check: did both graphs render?"
+  },
+  "T1 import and build info": {
+    "pass": true,
+    "detail": "{'apache-tvm': '0.25.0', 'apache-tvm-ffi': '0.1.12'}, USE_LLVM=ON, LLVM 22"
+  },
+  "T2 host target": {
+    "pass": true,
+    "detail": "{\"kind\":\"llvm\",\"tag\":\"\",\"keys\":[\"cpu\"],\"num-cores\":2,\"mcpu\":\"broadwell\"}"
+  },
+  "T4 pass pipeline": {
+    "pass": true,
+    "detail": "{'import': {'relax_ops': 9, 'call_tir': 0, 'fused_fn_calls': 0, 'primfuncs': 0}, 'LegalizeOps': {'relax_ops': 0, 'call_tir': 9, 'fused_fn_calls': 0, 'primfuncs': 9}, 'AnnotateTIROpPattern': {'relax_ops': 0, 'call_tir': 9, 'fused_fn_calls': 0, 'primfuncs': 9}, 'FuseOps': {'relax_ops': 0, 'call_tir': 3, 'fused_fn_calls': 0, 'primfuncs': 9}, 'FuseTIR': {'relax_ops': 0, 'call_tir': 5, 'fused_fn_calls': 0, 'primfuncs': 5}, 'DeadCodeElimination': {'relax_ops': 0, 'call_tir': 5, 'fused_fn_calls': 0, 'primfuncs': 5}}"
+  },
+  "T3 tiny model end to end": {
+    "pass": true,
+    "detail": "max abs diff 3.73e-08"
+  },
+  "T5 generated code": {
+    "pass": true,
+    "detail": "6 source dumps written to ir/"
+  },
+  "T6 VM profiler": {
+    "pass": true,
+    "detail": "instrumentation produced 11 rows"
+  },
+  "T8 MetaSchedule": {
+    "pass": true,
+    "detail": "tuned in 471s, reused in 0.4s"
+  },
+  "T7 full models": {
+    "pass": true,
+    "detail": "ResNet-18 and GPT-2 import and compile"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tvm_a": {
+    "state": "finished",
+    "note": "all tasks done in an earlier run"
+  },
+  "litert": {
+    "state": "finished",
+    "minutes": 2.7
+  },
+  "llama_a": {
+    "state": "finished",
+    "note": "all tasks done in an earlier run"
+  },
+  "llama_b": {
+    "state": "finished",
+    "note": "all tasks done in an earlier run"
+  },
+  "llama_c": {
+    "state": "finished",
+    "note": "all tasks done in an earlier run"
+  },
+  "llama_d": {
+    "state": "finished",
+    "minutes": 35.9
+  },
+  "tvm_b": {
+    "state": "finished",
+    "note": "all tasks done in an earlier run"
+  }
+}

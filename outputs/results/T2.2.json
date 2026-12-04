@@ -1,0 +1,1174 @@
+{
+  "resnet18": {
+    "rows": [
+      [
+        "import",
+        {
+          "relax_ops": 72,
+          "call_tir": 0,
+          "fused_fn_calls": 0,
+          "primfuncs": 0
+        }
+      ],
+      [
+        "LegalizeOps",
+        {
+          "relax_ops": 1,
+          "call_tir": 72,
+          "fused_fn_calls": 0,
+          "primfuncs": 32
+        }
+      ],
+      [
+        "AnnotateTIROpPattern",
+        {
+          "relax_ops": 1,
+          "call_tir": 72,
+          "fused_fn_calls": 0,
+          "primfuncs": 32
+        }
+      ],
+      [
+        "FuseOps",
+        {
+          "relax_ops": 1,
+          "call_tir": 25,
+          "fused_fn_calls": 0,
+          "primfuncs": 32
+        }
+      ],
+      [
+        "FuseTIR",
+        {
+          "relax_ops": 0,
+          "call_tir": 42,
+          "fused_fn_calls": 0,
+          "primfuncs": 28
+        }
+      ],
+      [
+        "DeadCodeElimination",
+        {
+          "relax_ops": 0,
+          "call_tir": 42,
+          "fused_fn_calls": 0,
+          "primfuncs": 28
+        }
+      ]
+    ],
+    "patterns": {
+      "conv2d": "OutEWiseFusable",
+      "batch_norm": "Injective",
+      "relu": "ElemWise",
+      "max_pool2d": "OutEWiseFusable",
+      "zeros": "ElemWise",
+      "conv2d1": "OutEWiseFusable",
+      "batch_norm1": "Injective",
+      "relu1": "ElemWise",
+      "add": "ElemWise",
+      "conv2d2": "OutEWiseFusable",
+      "batch_norm2": "Injective",
+      "relu2": "ElemWise",
+      "conv2d3": "OutEWiseFusable",
+      "conv2d4": "OutEWiseFusable",
+      "add1": "ElemWise",
+      "conv2d5": "OutEWiseFusable",
+      "batch_norm3": "Injective",
+      "relu3": "ElemWise",
+      "conv2d6": "OutEWiseFusable",
+      "conv2d7": "OutEWiseFusable",
+      "add2": "ElemWise",
+      "conv2d8": "OutEWiseFusable",
+      "batch_norm4": "Injective",
+      "relu4": "ElemWise",
+      "conv2d9": "OutEWiseFusable",
+      "conv2d10": "OutEWiseFusable",
+      "add3": "ElemWise",
+      "mean": "OutEWiseFusable",
+      "reshape": "Injective",
+      "transpose": "Injective",
+      "matmul": "OutEWiseFusable",
+      "add4": "ElemWise"
+    },
+    "fused_groups": {
+      "fused_batch_norm_relu": [
+        [
+          "batch_norm",
+          "Injective"
+        ],
+        [
+          "relu",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm1_relu1": [
+        [
+          "batch_norm1",
+          "Injective"
+        ],
+        [
+          "relu1",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm1_add_relu1": [
+        [
+          "batch_norm1",
+          "Injective"
+        ],
+        [
+          "add",
+          "ElemWise"
+        ],
+        [
+          "relu1",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm2_relu2": [
+        [
+          "batch_norm2",
+          "Injective"
+        ],
+        [
+          "relu2",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm2_batch_norm2_add1_relu2": [
+        [
+          "batch_norm2",
+          "Injective"
+        ],
+        [
+          "batch_norm2",
+          "Injective"
+        ],
+        [
+          "add1",
+          "ElemWise"
+        ],
+        [
+          "relu2",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm2_add1_relu2": [
+        [
+          "batch_norm2",
+          "Injective"
+        ],
+        [
+          "add1",
+          "ElemWise"
+        ],
+        [
+          "relu2",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm3_relu3": [
+        [
+          "batch_norm3",
+          "Injective"
+        ],
+        [
+          "relu3",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm3_batch_norm3_add2_relu3": [
+        [
+          "batch_norm3",
+          "Injective"
+        ],
+        [
+          "batch_norm3",
+          "Injective"
+        ],
+        [
+          "add2",
+          "ElemWise"
+        ],
+        [
+          "relu3",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm3_add2_relu3": [
+        [
+          "batch_norm3",
+          "Injective"
+        ],
+        [
+          "add2",
+          "ElemWise"
+        ],
+        [
+          "relu3",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm4_relu4": [
+        [
+          "batch_norm4",
+          "Injective"
+        ],
+        [
+          "relu4",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm4_batch_norm4_add3_relu4": [
+        [
+          "batch_norm4",
+          "Injective"
+        ],
+        [
+          "batch_norm4",
+          "Injective"
+        ],
+        [
+          "add3",
+          "ElemWise"
+        ],
+        [
+          "relu4",
+          "ElemWise"
+        ]
+      ],
+      "fused_batch_norm4_add3_relu4": [
+        [
+          "batch_norm4",
+          "Injective"
+        ],
+        [
+          "add3",
+          "ElemWise"
+        ],
+        [
+          "relu4",
+          "ElemWise"
+        ]
+      ],
+      "fused_matmul_add4": [
+        [
+          "matmul",
+          "OutEWiseFusable"
+        ],
+        [
+          "add4",
+          "ElemWise"
+        ]
+      ]
+    },
+    "final_call_counts": {
+      "conv2d": 1,
+      "fused_batch_norm_relu": 1,
+      "max_pool2d": 1,
+      "conv2d1": 4,
+      "fused_batch_norm1_relu1": 2,
+      "fused_batch_norm1_add_relu1": 2,
+      "conv2d2": 1,
+      "fused_batch_norm2_relu2": 2,
+      "conv2d3": 3,
+      "conv2d4": 1,
+      "fused_batch_norm2_batch_norm2_add1_relu2": 1,
+      "fused_batch_norm2_add1_relu2": 1,
+      "conv2d5": 1,
+      "fused_batch_norm3_relu3": 2,
+      "conv2d6": 3,
+      "conv2d7": 1,
+      "fused_batch_norm3_batch_norm3_add2_relu3": 1,
+      "fused_batch_norm3_add2_relu3": 1,
+      "conv2d8": 1,
+      "fused_batch_norm4_relu4": 2,
+      "conv2d9": 3,
+      "conv2d10": 1,
+      "fused_batch_norm4_batch_norm4_add3_relu4": 1,
+      "fused_batch_norm4_add3_relu4": 1,
+      "mean": 1,
+      "reshape": 1,
+      "transpose": 1,
+      "fused_matmul_add4": 1
+    },
+    "unfused": {
+      "conv2d": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "max_pool2d": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d1": {
+        "calls": 4,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d2": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d3": {
+        "calls": 3,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d4": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d5": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d6": {
+        "calls": 3,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d7": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d8": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d9": {
+        "calls": 3,
+        "pattern": "OutEWiseFusable"
+      },
+      "conv2d10": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "mean": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "reshape": {
+        "calls": 1,
+        "pattern": "Injective"
+      },
+      "transpose": {
+        "calls": 1,
+        "pattern": "Injective"
+      }
+    },
+    "pattern_hist": {
+      "OutEWiseFusable": 14,
+      "Injective": 7,
+      "ElemWise": 11
+    },
+    "n_final_primfuncs": 28,
+    "n_call_sites": 42,
+    "examples": [
+      {
+        "fused": "fused_matmul_add4",
+        "ops": [
+          [
+            "matmul",
+            "OutEWiseFusable"
+          ],
+          [
+            "add4",
+            "ElemWise"
+          ]
+        ]
+      },
+      {
+        "fused": "fused_batch_norm2_batch_norm2_add1_relu2",
+        "ops": [
+          [
+            "batch_norm2",
+            "Injective"
+          ],
+          [
+            "batch_norm2",
+            "Injective"
+          ],
+          [
+            "add1",
+            "ElemWise"
+          ],
+          [
+            "relu2",
+            "ElemWise"
+          ]
+        ]
+      },
+      {
+        "fused": "fused_batch_norm3_batch_norm3_add2_relu3",
+        "ops": [
+          [
+            "batch_norm3",
+            "Injective"
+          ],
+          [
+            "batch_norm3",
+            "Injective"
+          ],
+          [
+            "add2",
+            "ElemWise"
+          ],
+          [
+            "relu3",
+            "ElemWise"
+          ]
+        ]
+      }
+    ]
+  },
+  "gpt2": {
+    "rows": [
+      [
+        "import",
+        {
+          "relax_ops": 694,
+          "call_tir": 0,
+          "fused_fn_calls": 0,
+          "primfuncs": 0
+        }
+      ],
+      [
+        "LegalizeOps",
+        {
+          "relax_ops": 3,
+          "call_tir": 689,
+          "fused_fn_calls": 0,
+          "primfuncs": 82
+        }
+      ],
+      [
+        "AnnotateTIROpPattern",
+        {
+          "relax_ops": 3,
+          "call_tir": 689,
+          "fused_fn_calls": 0,
+          "primfuncs": 82
+        }
+      ],
+      [
+        "FuseOps",
+        {
+          "relax_ops": 1,
+          "call_tir": 96,
+          "fused_fn_calls": 0,
+          "primfuncs": 82
+        }
+      ],
+      [
+        "FuseTIR",
+        {
+          "relax_ops": 1,
+          "call_tir": 274,
+          "fused_fn_calls": 0,
+          "primfuncs": 39
+        }
+      ],
+      [
+        "DeadCodeElimination",
+        {
+          "relax_ops": 1,
+          "call_tir": 274,
+          "fused_fn_calls": 0,
+          "primfuncs": 39
+        }
+      ]
+    ],
+    "patterns": {
+      "reshape": "Injective",
+      "cast": "ElemWise",
+      "reshape1": "Injective",
+      "take": "Opaque",
+      "reshape2": "Injective",
+      "add": "ElemWise",
+      "expand_dims": "Broadcast",
+      "take1": "Opaque",
+      "add1": "ElemWise",
+      "strided_slice": "ElemWise",
+      "subtract": "ElemWise",
+      "concatenate": "Injective",
+      "strided_slice1": "ElemWise",
+      "strided_slice2": "Injective",
+      "subtract1": "ElemWise",
+      "not_equal": "ElemWise",
+      "cast1": "ElemWise",
+      "cast2": "ElemWise",
+      "broadcast_to": "ElemWise",
+      "expand_dims1": "Broadcast",
+      "expand_dims2": "Broadcast",
+      "expand_dims3": "Broadcast",
+      "expand_dims4": "Broadcast",
+      "expand_dims5": "Broadcast",
+      "expand_dims6": "Broadcast",
+      "full": "ElemWise",
+      "index_tensor": "Opaque",
+      "index_tensor1": "Opaque",
+      "less_equal": "Broadcast",
+      "bitwise_and": "ElemWise",
+      "index_tensor2": "Opaque",
+      "index_tensor3": "Opaque",
+      "cast3": "ElemWise",
+      "cast4": "ElemWise",
+      "equal": "Broadcast",
+      "bitwise_and1": "ElemWise",
+      "broadcast_to1": "ElemWise",
+      "full1": "ElemWise",
+      "where": "ElemWise",
+      "layer_norm": "OutEWiseFusable",
+      "reshape3": "Injective",
+      "matmul": "OutEWiseFusable",
+      "add2": "ElemWise",
+      "reshape4": "Injective",
+      "split": "Injective",
+      "reshape5": "Injective",
+      "transpose": "Injective",
+      "transpose1": "Injective",
+      "broadcast_to2": "ElemWise",
+      "reshape6": "Injective",
+      "broadcast_to3": "ElemWise",
+      "reshape7": "Injective",
+      "matmul1": "OutEWiseFusable",
+      "reshape8": "Injective",
+      "multiply": "ElemWise",
+      "add3": "ElemWise",
+      "softmax": "OutEWiseFusable",
+      "broadcast_to4": "ElemWise",
+      "reshape9": "Injective",
+      "matmul2": "OutEWiseFusable",
+      "reshape10": "Injective",
+      "transpose2": "Injective",
+      "reshape11": "Injective",
+      "matmul3": "OutEWiseFusable",
+      "add4": "ElemWise",
+      "matmul4": "OutEWiseFusable",
+      "add5": "ElemWise",
+      "reshape12": "Injective",
+      "multiply1": "ElemWise",
+      "power": "ElemWise",
+      "multiply2": "ElemWise",
+      "add6": "ElemWise",
+      "multiply3": "ElemWise",
+      "tir_tanh": "ElemWise",
+      "add7": "ElemWise",
+      "multiply4": "ElemWise",
+      "reshape13": "Injective",
+      "matmul5": "OutEWiseFusable",
+      "reshape14": "Injective",
+      "transpose3": "Injective",
+      "matmul6": "OutEWiseFusable",
+      "reshape15": "Injective"
+    },
+    "fused_groups": {
+      "fused_reshape_cast_reshape1": [
+        [
+          "reshape",
+          "Injective"
+        ],
+        [
+          "cast",
+          "ElemWise"
+        ],
+        [
+          "reshape1",
+          "Injective"
+        ]
+      ],
+      "fused_add_expand_dims": [
+        [
+          "add",
+          "ElemWise"
+        ],
+        [
+          "expand_dims",
+          "Broadcast"
+        ]
+      ],
+      "fused_cast_reshape1": [
+        [
+          "cast",
+          "ElemWise"
+        ],
+        [
+          "reshape1",
+          "Injective"
+        ]
+      ],
+      "fused_reshape2_reshape2_add1": [
+        [
+          "reshape2",
+          "Injective"
+        ],
+        [
+          "reshape2",
+          "Injective"
+        ],
+        [
+          "add1",
+          "ElemWise"
+        ]
+      ],
+      "fused_strided_slice_subtract_concatenate_strided_slice1_strided_slice2_subtract1_not_equal_cast1": [
+        [
+          "strided_slice",
+          "ElemWise"
+        ],
+        [
+          "subtract",
+          "ElemWise"
+        ],
+        [
+          "concatenate",
+          "Injective"
+        ],
+        [
+          "strided_slice1",
+          "ElemWise"
+        ],
+        [
+          "strided_slice2",
+          "Injective"
+        ],
+        [
+          "subtract1",
+          "ElemWise"
+        ],
+        [
+          "not_equal",
+          "ElemWise"
+        ],
+        [
+          "cast1",
+          "ElemWise"
+        ]
+      ],
+      "fused_add_expand_dims_expand_dims4_expand_dims5": [
+        [
+          "add",
+          "ElemWise"
+        ],
+        [
+          "expand_dims",
+          "Broadcast"
+        ],
+        [
+          "expand_dims4",
+          "Broadcast"
+        ],
+        [
+          "expand_dims5",
+          "Broadcast"
+        ]
+      ],
+      "fused_add_expand_dims_expand_dims4_expand_dims6": [
+        [
+          "add",
+          "ElemWise"
+        ],
+        [
+          "expand_dims",
+          "Broadcast"
+        ],
+        [
+          "expand_dims4",
+          "Broadcast"
+        ],
+        [
+          "expand_dims6",
+          "Broadcast"
+        ]
+      ],
+      "fused_expand_dims1_expand_dims2_expand_dims3": [
+        [
+          "expand_dims1",
+          "Broadcast"
+        ],
+        [
+          "expand_dims2",
+          "Broadcast"
+        ],
+        [
+          "expand_dims3",
+          "Broadcast"
+        ]
+      ],
+      "fused_full_less_equal_bitwise_and_cast3_cast4_equal_bitwise_and1_broadcast_to1_full1_where": [
+        [
+          "full",
+          "ElemWise"
+        ],
+        [
+          "less_equal",
+          "Broadcast"
+        ],
+        [
+          "bitwise_and",
+          "ElemWise"
+        ],
+        [
+          "cast3",
+          "ElemWise"
+        ],
+        [
+          "cast4",
+          "ElemWise"
+        ],
+        [
+          "equal",
+          "Broadcast"
+        ],
+        [
+          "bitwise_and1",
+          "ElemWise"
+        ],
+        [
+          "broadcast_to1",
+          "ElemWise"
+        ],
+        [
+          "full1",
+          "ElemWise"
+        ],
+        [
+          "where",
+          "ElemWise"
+        ]
+      ],
+      "fused_matmul_add2": [
+        [
+          "matmul",
+          "OutEWiseFusable"
+        ],
+        [
+          "add2",
+          "ElemWise"
+        ]
+      ],
+      "fused_reshape4_split": [
+        [
+          "reshape4",
+          "Injective"
+        ],
+        [
+          "split",
+          "Injective"
+        ]
+      ],
+      "fused_reshape5_transpose_broadcast_to2_reshape6": [
+        [
+          "reshape5",
+          "Injective"
+        ],
+        [
+          "transpose",
+          "Injective"
+        ],
+        [
+          "broadcast_to2",
+          "ElemWise"
+        ],
+        [
+          "reshape6",
+          "Injective"
+        ]
+      ],
+      "fused_reshape5_transpose_transpose1_broadcast_to3_reshape7": [
+        [
+          "reshape5",
+          "Injective"
+        ],
+        [
+          "transpose",
+          "Injective"
+        ],
+        [
+          "transpose1",
+          "Injective"
+        ],
+        [
+          "broadcast_to3",
+          "ElemWise"
+        ],
+        [
+          "reshape7",
+          "Injective"
+        ]
+      ],
+      "fused_reshape8_multiply_add3": [
+        [
+          "reshape8",
+          "Injective"
+        ],
+        [
+          "multiply",
+          "ElemWise"
+        ],
+        [
+          "add3",
+          "ElemWise"
+        ]
+      ],
+      "fused_softmax_broadcast_to4": [
+        [
+          "softmax",
+          "OutEWiseFusable"
+        ],
+        [
+          "broadcast_to4",
+          "ElemWise"
+        ]
+      ],
+      "fused_reshape10_transpose2_reshape11_reshape3": [
+        [
+          "reshape10",
+          "Injective"
+        ],
+        [
+          "transpose2",
+          "Injective"
+        ],
+        [
+          "reshape11",
+          "Injective"
+        ],
+        [
+          "reshape3",
+          "Injective"
+        ]
+      ],
+      "fused_matmul3_add4": [
+        [
+          "matmul3",
+          "OutEWiseFusable"
+        ],
+        [
+          "add4",
+          "ElemWise"
+        ]
+      ],
+      "fused_reshape2_add1": [
+        [
+          "reshape2",
+          "Injective"
+        ],
+        [
+          "add1",
+          "ElemWise"
+        ]
+      ],
+      "fused_matmul4_add5": [
+        [
+          "matmul4",
+          "OutEWiseFusable"
+        ],
+        [
+          "add5",
+          "ElemWise"
+        ]
+      ],
+      "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13": [
+        [
+          "reshape12",
+          "Injective"
+        ],
+        [
+          "multiply1",
+          "ElemWise"
+        ],
+        [
+          "power",
+          "ElemWise"
+        ],
+        [
+          "multiply2",
+          "ElemWise"
+        ],
+        [
+          "add6",
+          "ElemWise"
+        ],
+        [
+          "multiply3",
+          "ElemWise"
+        ],
+        [
+          "tir_tanh",
+          "ElemWise"
+        ],
+        [
+          "add7",
+          "ElemWise"
+        ],
+        [
+          "multiply4",
+          "ElemWise"
+        ],
+        [
+          "reshape13",
+          "Injective"
+        ]
+      ],
+      "fused_matmul5_add4": [
+        [
+          "matmul5",
+          "OutEWiseFusable"
+        ],
+        [
+          "add4",
+          "ElemWise"
+        ]
+      ],
+      "fused_reshape2_add11": [
+        [
+          "reshape2",
+          "Injective"
+        ],
+        [
+          "add1",
+          "ElemWise"
+        ]
+      ],
+      "fused_reshape14_reshape3": [
+        [
+          "reshape14",
+          "Injective"
+        ],
+        [
+          "reshape3",
+          "Injective"
+        ]
+      ]
+    },
+    "final_call_counts": {
+      "fused_reshape_cast_reshape1": 1,
+      "take": 1,
+      "fused_add_expand_dims": 1,
+      "fused_cast_reshape1": 1,
+      "take1": 1,
+      "fused_reshape2_reshape2_add1": 1,
+      "fused_strided_slice_subtract_concatenate_strided_slice1_strided_slice2_subtract1_not_equal_cast1": 1,
+      "cast2": 1,
+      "broadcast_to": 1,
+      "fused_add_expand_dims_expand_dims4_expand_dims5": 1,
+      "fused_add_expand_dims_expand_dims4_expand_dims6": 1,
+      "fused_expand_dims1_expand_dims2_expand_dims3": 1,
+      "index_tensor1": 1,
+      "index_tensor": 1,
+      "index_tensor2": 1,
+      "index_tensor3": 1,
+      "fused_full_less_equal_bitwise_and_cast3_cast4_equal_bitwise_and1_broadcast_to1_full1_where": 1,
+      "layer_norm": 25,
+      "reshape3": 24,
+      "fused_matmul_add2": 12,
+      "fused_reshape4_split": 12,
+      "fused_reshape5_transpose_broadcast_to2_reshape6": 24,
+      "fused_reshape5_transpose_transpose1_broadcast_to3_reshape7": 12,
+      "matmul1": 12,
+      "fused_reshape8_multiply_add3": 12,
+      "fused_softmax_broadcast_to4": 12,
+      "reshape9": 12,
+      "matmul2": 12,
+      "fused_reshape10_transpose2_reshape11_reshape3": 12,
+      "fused_matmul3_add4": 12,
+      "fused_reshape2_add1": 12,
+      "fused_matmul4_add5": 12,
+      "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13": 12,
+      "fused_matmul5_add4": 12,
+      "fused_reshape2_add11": 12,
+      "fused_reshape14_reshape3": 1,
+      "transpose3": 1,
+      "matmul6": 1,
+      "reshape15": 1
+    },
+    "unfused": {
+      "take": {
+        "calls": 1,
+        "pattern": "Opaque"
+      },
+      "take1": {
+        "calls": 1,
+        "pattern": "Opaque"
+      },
+      "cast2": {
+        "calls": 1,
+        "pattern": "ElemWise"
+      },
+      "broadcast_to": {
+        "calls": 1,
+        "pattern": "ElemWise"
+      },
+      "index_tensor1": {
+        "calls": 1,
+        "pattern": "Opaque"
+      },
+      "index_tensor": {
+        "calls": 1,
+        "pattern": "Opaque"
+      },
+      "index_tensor2": {
+        "calls": 1,
+        "pattern": "Opaque"
+      },
+      "index_tensor3": {
+        "calls": 1,
+        "pattern": "Opaque"
+      },
+      "layer_norm": {
+        "calls": 25,
+        "pattern": "OutEWiseFusable"
+      },
+      "reshape3": {
+        "calls": 24,
+        "pattern": "Injective"
+      },
+      "matmul1": {
+        "calls": 12,
+        "pattern": "OutEWiseFusable"
+      },
+      "reshape9": {
+        "calls": 12,
+        "pattern": "Injective"
+      },
+      "matmul2": {
+        "calls": 12,
+        "pattern": "OutEWiseFusable"
+      },
+      "transpose3": {
+        "calls": 1,
+        "pattern": "Injective"
+      },
+      "matmul6": {
+        "calls": 1,
+        "pattern": "OutEWiseFusable"
+      },
+      "reshape15": {
+        "calls": 1,
+        "pattern": "Injective"
+      }
+    },
+    "pattern_hist": {
+      "Injective": 23,
+      "ElemWise": 35,
+      "Opaque": 6,
+      "Broadcast": 9,
+      "OutEWiseFusable": 9
+    },
+    "n_final_primfuncs": 39,
+    "n_call_sites": 274,
+    "examples": [
+      {
+        "fused": "fused_matmul_add2",
+        "ops": [
+          [
+            "matmul",
+            "OutEWiseFusable"
+          ],
+          [
+            "add2",
+            "ElemWise"
+          ]
+        ]
+      },
+      {
+        "fused": "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+        "ops": [
+          [
+            "reshape12",
+            "Injective"
+          ],
+          [
+            "multiply1",
+            "ElemWise"
+          ],
+          [
+            "power",
+            "ElemWise"
+          ],
+          [
+            "multiply2",
+            "ElemWise"
+          ],
+          [
+            "add6",
+            "ElemWise"
+          ],
+          [
+            "multiply3",
+            "ElemWise"
+          ],
+          [
+            "tir_tanh",
+            "ElemWise"
+          ],
+          [
+            "add7",
+            "ElemWise"
+          ],
+          [
+            "multiply4",
+            "ElemWise"
+          ],
+          [
+            "reshape13",
+            "Injective"
+          ]
+        ]
+      },
+      {
+        "fused": "fused_softmax_broadcast_to4",
+        "ops": [
+          [
+            "softmax",
+            "OutEWiseFusable"
+          ],
+          [
+            "broadcast_to4",
+            "ElemWise"
+          ]
+        ]
+      }
+    ],
+    "block0_calls": [
+      "layer_norm",
+      "reshape3",
+      "fused_matmul_add2",
+      "fused_reshape4_split",
+      "fused_reshape5_transpose_broadcast_to2_reshape6",
+      "fused_reshape5_transpose_transpose1_broadcast_to3_reshape7",
+      "fused_reshape5_transpose_broadcast_to2_reshape6",
+      "matmul1",
+      "fused_reshape8_multiply_add3",
+      "fused_softmax_broadcast_to4",
+      "reshape9",
+      "matmul2",
+      "fused_reshape10_transpose2_reshape11_reshape3",
+      "fused_matmul3_add4",
+      "fused_reshape2_add1",
+      "layer_norm",
+      "reshape3",
+      "fused_matmul4_add5",
+      "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+      "fused_matmul5_add4",
+      "fused_reshape2_add11"
+    ],
+    "block0_hist": {
+      "layer_norm": 2,
+      "reshape": 3,
+      "fused_matmul_add": 1,
+      "fused_reshape4_split": 1,
+      "fused_reshape5_transpose_broadcast_to2_reshape": 2,
+      "fused_reshape5_transpose_transpose1_broadcast_to3_reshape": 1,
+      "matmul": 2,
+      "fused_reshape8_multiply_add": 1,
+      "fused_softmax_broadcast_to": 1,
+      "fused_reshape10_transpose2_reshape11_reshape": 1,
+      "fused_matmul3_add": 1,
+      "fused_reshape2_add": 2,
+      "fused_matmul4_add": 1,
+      "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape": 1,
+      "fused_matmul5_add": 1
+    },
+    "block0_n_kernels": 21
+  }
+}

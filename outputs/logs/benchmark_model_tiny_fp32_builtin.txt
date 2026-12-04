@@ -1,0 +1,12 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [2]
+INFO: Graph: [/kaggle/working/ai624_a5/models/tiny_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [0]
+ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.
+ERROR: The model allocation is null/empty
+ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite
+ERROR: Benchmarking failed.

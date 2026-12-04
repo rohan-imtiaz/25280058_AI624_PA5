@@ -1,0 +1,864 @@
+{
+  "target": "{\"kind\":\"llvm\",\"tag\":\"\",\"keys\":[\"cpu\"],\"num-cores\":2,\"mcpu\":\"broadwell\"}",
+  "target_config": {
+    "kind": "llvm",
+    "mcpu": "broadwell",
+    "num-cores": 2
+  },
+  "resnet18": {
+    "kernel": "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+    "kernels_in_module": 20,
+    "unscheduled": {
+      "compile_s": 7.728701975999911,
+      "latency": {
+        "median_ms": 2647.3990544999424,
+        "min_ms": 2631.246822999856,
+        "max_ms": 2666.406179999967
+      },
+      "max_abs_err": 9.5367431640625e-06,
+      "argmax_agreement": 1.0,
+      "kernel_ms": 333.99262600009934,
+      "kernel_calls": 2,
+      "profile_top10": [
+        [
+          "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3",
+          351.3351910000438,
+          2
+        ],
+        [
+          "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4",
+          349.42963140006214,
+          2
+        ],
+        [
+          "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2",
+          345.09057339996616,
+          2
+        ],
+        [
+          "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1",
+          334.4482687999516,
+          2
+        ],
+        [
+          "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+          333.99262600009934,
+          2
+        ],
+        [
+          "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3",
+          177.4350179999601,
+          1
+        ],
+        [
+          "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4",
+          176.05598840000312,
+          1
+        ],
+        [
+          "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2",
+          172.39716520007278,
+          1
+        ],
+        [
+          "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu",
+          145.1251800001046,
+          1
+        ],
+        [
+          "fused_conv2d5_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3",
+          88.74523899999076,
+          1
+        ]
+      ],
+      "schedule": {
+        "scheduled": 0,
+        "unscheduled": 20
+      },
+      "tir_summary": {
+        "blocks": [
+          "root",
+          "pad_temp",
+          "conv2d_nchw",
+          "T_subtract",
+          "T_divide",
+          "expand_dims",
+          "T_multiply",
+          "expand_dims1",
+          "T_add",
+          "compute"
+        ],
+        "axis_kinds": [
+          "SSSS",
+          "SSSSRRR",
+          "SSSS",
+          "SSSS",
+          "SSSS",
+          "SSSS",
+          "SSSS",
+          "SSSS",
+          "SSSS"
+        ],
+        "n_loops": 9,
+        "parallel": 0,
+        "vectorized": 0,
+        "unroll": 0,
+        "buffers": [
+          "T.int64(1",
+          "T.int64(64",
+          "T.int64(1",
+          "T.int64(1",
+          "T.int64(64",
+          "T.int64(64",
+          "T.int64(1"
+        ],
+        "alloc_buffers": 0
+      },
+      "codegen": {
+        "kernel_asm_lines": 561,
+        "markers_kernel": {
+          "xmm": 68,
+          "ymm": 206,
+          "zmm": 0,
+          "vfmadd": 18,
+          "ParallelLaunch": 0
+        },
+        "markers_module": {
+          "xmm": 11051,
+          "ymm": 3657,
+          "zmm": 0,
+          "vfmadd": 316,
+          "ParallelLaunch": 0
+        },
+        "vector_mnemonics_top": [
+          [
+            "vmovups",
+            101
+          ],
+          [
+            "vmovss",
+            22
+          ],
+          [
+            "vfmadd132ss",
+            9
+          ],
+          [
+            "vfmadd231ss",
+            9
+          ],
+          [
+            "vmovaps",
+            8
+          ],
+          [
+            "vsubps",
+            7
+          ],
+          [
+            "vdivps",
+            7
+          ],
+          [
+            "vmulps",
+            7
+          ],
+          [
+            "vaddps",
+            7
+          ],
+          [
+            "vmaxps",
+            7
+          ],
+          [
+            "vbroadcastss",
+            4
+          ],
+          [
+            "vxorps",
+            3
+          ],
+          [
+            "vmaskmovps",
+            1
+          ],
+          [
+            "vzeroupper",
+            1
+          ]
+        ],
+        "llvm_vector_types": {
+          "<8 x float>": 158
+        },
+        "parallel_launch_refs": 0,
+        "asm_excerpt": "\tvmovaps\t.LCPI24_0(%rip), %ymm0\n\tvmaskmovps\t-224(%rdi), %ymm0, %ymm2\n\tvmovups\t-192(%rdi), %ymm3\n\tvmovups\t%ymm2, (%rdx,%r8)\n\tvmovups\t%ymm3, 32(%rdx,%r8)\n\tvmovups\t-160(%rdi), %ymm2\n\tvmovups\t-128(%rdi), %ymm3\n\tvmovups\t%ymm2, 64(%rdx,%r8)\n\tvmovups\t%ymm3, 96(%rdx,%r8)\n\tvmovups\t-96(%rdi), %ymm2\n\tvmovups\t-64(%rdi), %ymm3\n\tvmovups\t%ymm2, 128(%rdx,%r8)"
+      },
+      "tir_excerpt": "# from tvm.script import tirx as T\n# from tvm.tirx.layout import Axis\n\n@T.prim_func(private=True, s_tir=True)\ndef main(lv4: T.Buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)), \"float32\"), p_layer1_0_conv1_weight: T.Buffer((T.int64(64), T.int64(64), T.int64(3), T.int64(3)), \"float32\"), param_0: T.Buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)), \"float32\"), param_1: T.Buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)), \"float32\"), p_layer1_0_bn1_weight: T.Buffer((T.int64(64),), \"float32\"), p_layer1_0_bn1_bias: T.Buffer((T.int64(64),), \"float32\"), compute_intermediate: T.Buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)), \"float32\")):    # <-- kernel (PrimFunc): its arguments are the input/output buffers\n    T.func_attr({\"tirx.noalias\": True})\n    # with T.sblock(\"root\"):    # <-- block: one unit of computation\n    pad_temp = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(58), T.int64(58)))\n    conv2d_nchw_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    T_subtract_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    T_divide_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    expand_dims_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)))\n    T_multiply_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    expand_dims_intermediate_1 = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)))\n    T_add_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(64), T.int64(58), T.int64(58)):    # <-- serial loop nest\n        with T.sblock(\"pad_temp\"):    # <-- block: one unit of computation\n            v_i0, v_i1, v_i2, v_i3 = T.axis.remap(\"SSSS\", [i0, i1, i2, i3])    # <-- axes: 4 spatial (S), 0 reduction (R)\n            T.reads(lv4[v_i0, v_i1, v_i2 - T.int64(1), v_i3 - T.int64(1)])    # <-- buffer regions read\n            T.writes(pad_temp[v_i0, v_i1, v_i2, v_i3])    # <-- buffer region written\n            pad_temp[v_i0, v_i1, v_i2, v_i3] = T.if_then_else(T.int64(1) <= v_i2 and v_i2 < T.int64(57) and T.int64(1) <= v_i3 and v_i3 < T.int64(57), lv4[v_i0, v_i1, v_i2 - T.int64(1), v_i3 - T.int64(1)], T.float32(0.0))\n    for nn, ff, yy, xx, rc, ry, rx in T.grid(T.int64(1), T.int64(64), T.int64(56), T.int64(56), T.int64(64), T.int64(3), T.int64(3)):    # <-- serial loop nest\n        with T.sblock(\"conv2d_nchw\"):    # <-- block: one unit of computation\n            v_nn, v_ff, v_yy, v_xx, v_rc, v_ry, v_rx = T.axis.remap(\"SSSSRRR\", [nn, ff, yy, xx, rc, ry, rx])    # <-- axes: 4 spatial (S), 3 reduction (R)\n            T.reads(pad_temp[v_nn, v_rc, v_yy + v_ry, v_xx + v_rx], p_layer1_0_conv1_weight[v_ff, v_rc, v_ry, v_rx])    # <-- buffer regions read\n            T.writes(conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx])    # <-- buffer region written\n            with T.init():    # <-- reduction init: accumulator set to 0 before the R loops\n                conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] = T.float32(0.0)\n            conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] = conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] + pad_temp[v_nn, v_rc, v_yy + v_ry, v_xx + v_rx] * p_layer1_0_conv1_weight[v_ff, v_rc, v_ry, v_rx]\n    for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(64), T.int64(56), T.int64(56)):    # <-- serial loop nest\n        with T.sblock(\"T_subtract\"):    # <-- block: one unit of computation\n            v_ax0, v_ax1, v_ax2, v_ax3 = T.axis.remap(\"SSSS\", [ax0, ax1, ax2, ax3])    # <-- axes: 4 spatial (S), 0 reduction (R)\n            T.reads(conv2d_nchw_intermediate[v_ax0, v_ax1, v_ax2, v_ax3], param_0[v_ax0, v_ax1, T.int64(0), T.int64(0)])    # <-- buffer regions read\n            T.writes(T_subtract_intermediate[v_ax0, v_ax1, v_ax2, v_ax3])    # <-- buffer region written\n            T_subtract_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] = conv2d_nchw_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] - param_0[v_ax0, v_ax1, T.int64(0), T.int64(0)]\n    for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(64), T.int64(56), T.int64(56)):    # <-- serial loop nest\n        with T.sblock(\"T_divide\"):    # <-- block: one unit of computation\n            v_ax0, v_ax1, v_ax2, v_ax3 = T.axis.remap(\"SSSS\", [ax0, ax1, ax2, ax3])    # <-- axes: 4 spatial (S), 0 reduction (R)\n            T.reads(T_subtract_intermediate[v_ax0, v_ax1, v_ax2, v_ax3], param_1[v_ax0, v_ax1, T.int64(0), T.int64(0)])    # <-- buffer regions read\n            T.writes(T_divide_intermediate[v_ax0, v_ax1, v_ax2, v_ax3])    # <-- buffer region written\n            T_divide_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] = T_subtract_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] / param_1[v_ax0, v_ax1, T.int64(0), T.int64(0)]\n    for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(64), T.int64(1), T.int64(1)):    # <-- serial loo"
+    },
+    "dlight": {
+      "compile_s": 9.862756581999975,
+      "latency": {
+        "median_ms": 1442.114505500058,
+        "min_ms": 1435.8992700001636,
+        "max_ms": 1471.9855010000629
+      },
+      "max_abs_err": 9.059906005859375e-06,
+      "argmax_agreement": 1.0,
+      "kernel_ms": 303.19689739999376,
+      "kernel_calls": 2,
+      "profile_top10": [
+        [
+          "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4",
+          310.95438319994173,
+          2
+        ],
+        [
+          "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_add9_relu3",
+          306.24722300008216,
+          2
+        ],
+        [
+          "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+          303.19689739999376,
+          2
+        ],
+        [
+          "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_add3_relu1",
+          302.405533000001,
+          2
+        ],
+        [
+          "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2",
+          295.1447243999155,
+          2
+        ],
+        [
+          "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4",
+          167.2381038000367,
+          1
+        ],
+        [
+          "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu",
+          149.02001840000594,
+          1
+        ],
+        [
+          "fused_conv2d6_subtract3_divide3_expand_dims2_multiply3_expand_dims2_add8_relu3",
+          140.69515099990895,
+          1
+        ],
+        [
+          "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2",
+          136.00144520000867,
+          1
+        ],
+        [
+          "fused_conv2d8_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4",
+          85.24487099998623,
+          1
+        ]
+      ],
+      "schedule": {
+        "scheduled": 17,
+        "unscheduled": 3
+      },
+      "tir_summary": {
+        "blocks": [
+          "root",
+          "expand_dims1",
+          "expand_dims",
+          "pad_temp",
+          "conv2d_nchw",
+          "T_subtract",
+          "T_divide",
+          "T_multiply",
+          "T_add",
+          "compute"
+        ],
+        "axis_kinds": [
+          "SS",
+          "SSRRR",
+          "SS"
+        ],
+        "n_loops": 16,
+        "parallel": 1,
+        "vectorized": 6,
+        "unroll": 0,
+        "buffers": [
+          "T.int64(1",
+          "T.int64(64",
+          "T.int64(1",
+          "T.int64(1",
+          "T.int64(64",
+          "T.int64(64",
+          "T.int64(1"
+        ],
+        "alloc_buffers": 0
+      },
+      "codegen": {
+        "kernel_asm_lines": 1042,
+        "markers_kernel": {
+          "xmm": 1231,
+          "ymm": 122,
+          "zmm": 0,
+          "vfmadd": 18,
+          "ParallelLaunch": 1
+        },
+        "markers_module": {
+          "xmm": 8326,
+          "ymm": 4543,
+          "zmm": 0,
+          "vfmadd": 512,
+          "ParallelLaunch": 21
+        },
+        "vector_mnemonics_top": [
+          [
+            "vmovss",
+            242
+          ],
+          [
+            "vinsertps",
+            210
+          ],
+          [
+            "vmovups",
+            92
+          ],
+          [
+            "vdivps",
+            56
+          ],
+          [
+            "vshufps",
+            43
+          ],
+          [
+            "vblendps",
+            28
+          ],
+          [
+            "vunpckhps",
+            14
+          ],
+          [
+            "vbroadcastss",
+            10
+          ],
+          [
+            "vfmadd132ss",
+            9
+          ],
+          [
+            "vfmadd231ss",
+            9
+          ],
+          [
+            "vsubps",
+            7
+          ],
+          [
+            "vmulps",
+            7
+          ],
+          [
+            "vaddps",
+            7
+          ],
+          [
+            "vmaxps",
+            7
+          ],
+          [
+            "vxorps",
+            3
+          ]
+        ],
+        "llvm_vector_types": {},
+        "parallel_launch_refs": 2,
+        "asm_excerpt": "\tvmovups\t%ymm3, 192(%r8)\n\tvmovups\t%ymm3, 160(%r8)\n\tvmovups\t%ymm3, 128(%r8)\n\tvmovups\t%ymm3, 96(%r8)\n\tvmovups\t%ymm3, 64(%r8)\n\tvmovups\t%ymm3, 32(%r8)\n\tvmovups\t%ymm3, (%r8)\n\tvmovups\t-192(%rax,%rcx), %ymm3\n\tvmovups\t-160(%rax,%rcx), %ymm4\n\tvmovups\t-128(%rax,%rcx), %ymm5\n\tvmovups\t-96(%rax,%rcx), %ymm6\n\tvsubps\t%ymm2, %ymm3, %ymm3"
+      },
+      "tir_excerpt": "# from tvm.script import tirx as T\n# from tvm.tirx.layout import Axis\n\n@T.prim_func(private=True, s_tir=True)\ndef main(lv4: T.Buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)), \"float32\"), p_layer1_0_conv1_weight: T.Buffer((T.int64(64), T.int64(64), T.int64(3), T.int64(3)), \"float32\"), param_0: T.Buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)), \"float32\"), param_1: T.Buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)), \"float32\"), p_layer1_0_bn1_weight: T.Buffer((T.int64(64),), \"float32\"), p_layer1_0_bn1_bias: T.Buffer((T.int64(64),), \"float32\"), compute_intermediate: T.Buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)), \"float32\")):    # <-- kernel (PrimFunc): its arguments are the input/output buffers\n    T.func_attr({\"tirx.is_scheduled\": True, \"tirx.noalias\": True})\n    # with T.sblock(\"root\"):    # <-- block: one unit of computation\n    pad_temp = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(58), T.int64(58)))\n    conv2d_nchw_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    T_subtract_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    T_divide_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    expand_dims_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)))\n    T_multiply_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    expand_dims_intermediate_1 = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)))\n    T_add_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    for ax0 in T.parallel(T.int64(64)):    # <-- parallel loop -> TVMBackendParallelLaunch (multi-core)\n        for ax0_1 in range(T.int64(1)):    # <-- loop\n            with T.sblock(\"expand_dims1\"):    # <-- block: one unit of computation\n                v0 = T.axis.spatial(T.int64(64), ax0 + ax0_1)    # <-- spatial axis\n                T.reads(p_layer1_0_bn1_bias[v0])    # <-- buffer regions read\n                T.writes(expand_dims_intermediate_1[T.int64(0), v0, T.int64(0), T.int64(0)])    # <-- buffer region written\n                expand_dims_intermediate_1[T.int64(0), v0, T.int64(0), T.int64(0)] = p_layer1_0_bn1_bias[v0]\n        for ax0_1 in range(T.int64(1)):    # <-- loop\n            with T.sblock(\"expand_dims\"):    # <-- block: one unit of computation\n                v0 = T.axis.spatial(T.int64(64), ax0 + ax0_1)    # <-- spatial axis\n                T.reads(p_layer1_0_bn1_weight[v0])    # <-- buffer regions read\n                T.writes(expand_dims_intermediate[T.int64(0), v0, T.int64(0), T.int64(0)])    # <-- buffer region written\n                expand_dims_intermediate[T.int64(0), v0, T.int64(0), T.int64(0)] = p_layer1_0_bn1_weight[v0]\n        for ax0_1, ax1, ax2_0 in T.grid(T.int64(64), T.int64(58), T.int64(4)):    # <-- serial loop nest\n            for ax2_1 in T.vectorized(T.int64(16)):    # <-- vectorized loop -> SIMD instructions\n                with T.sblock(\"pad_temp\"):    # <-- block: one unit of computation\n                    v0, v1 = T.axis.remap(\"SS\", [ax0_1, ax1])    # <-- axes: 2 spatial (S), 0 reduction (R)\n                    v2 = T.axis.spatial(T.int64(58), ax2_0 * T.int64(16) + ax2_1)    # <-- spatial axis\n                    T.where(ax2_0 * T.int64(16) + ax2_1 < T.int64(58))\n                    T.reads(lv4[T.int64(0), v0, v1 + T.int64(-1), v2 + T.int64(-1)])    # <-- buffer regions read\n                    T.writes(pad_temp[T.int64(0), v0, v1, v2])    # <-- buffer region written\n                    pad_temp[T.int64(0), v0, v1, v2] = T.if_then_else(T.int64(1) <= v1 and v1 < T.int64(57) and T.int64(1) <= v2 and v2 < T.int64(57), lv4[T.int64(0), v0, v1 - T.int64(1), v2 - T.int64(1)], T.float32(0.0))\n        for ax0_1, ax1, ax2, ax3, ax4, ax5 in T.grid(T.int64(1), T.int64(56), T.int64(56), T.int64(64), T.int64(3), T.int64(3)):    # <-- serial loop nest\n            with T.sblock(\"conv2d_nchw\"):    # <-- block: one unit of computation\n                v0 = T.axis.spatial(T.int64(64), ax0 + ax0_1)    # <-- spatial axis\n                v1, v2, v3, v4, v5 = T.axis.remap(\"SSRRR\", [ax1, ax2, ax3, ax4, ax5])    # <-- axes: 2 spatial (S), 3 reduction (R)\n                T.reads(pad_temp[T.int64(0), v3, v1 + v4, v2 + v5], p_layer1_0_conv1_weight[v0, v3, v4, v5])    # <-- buffer regions read\n                T.writes(conv2d_nchw_intermediate[T.int64(0), v0, v1, v2])    # <-- buffer region written\n                with T.init():    # <-- reduction init: accumulator set to 0 before the R loops\n                    conv2d_nchw_intermediate[T.int64(0), v0, v1, v2] = T.float32(0.0)\n                conv2d_nchw_intermediate[T.int64(0), v0, v1, v2] = conv2d_nchw_intermediate[T.int64(0), v0, v1, v2] + pad_temp[T.int64(0), v3, v1 + v4, v2 + v5] * p_layer1_0_conv1_weight[v0, v3, v4, v5]\n        for ax0_1, ax1, ax2_0 in T.grid(T.int64(1), T"
+    },
+    "tuned": {
+      "kernel_ms": 11.070537799605518,
+      "kernel_calls": 2,
+      "tir_summary": {
+        "blocks": [
+          "root",
+          "pad_temp",
+          "conv2d_nchw_init",
+          "conv2d_nchw_update",
+          "compute"
+        ],
+        "axis_kinds": [
+          "SSS"
+        ],
+        "n_loops": 11,
+        "parallel": 2,
+        "vectorized": 4,
+        "unroll": 0,
+        "buffers": [
+          "T.int64(1",
+          "T.int64(64",
+          "T.int64(1",
+          "T.int64(1",
+          "T.int64(64",
+          "T.int64(64",
+          "T.int64(1"
+        ],
+        "alloc_buffers": 0
+      },
+      "codegen": {
+        "kernel_asm_lines": 1544,
+        "markers_kernel": {
+          "xmm": 1076,
+          "ymm": 1050,
+          "zmm": 0,
+          "vfmadd": 120,
+          "ParallelLaunch": 1
+        },
+        "markers_module": {
+          "xmm": 10345,
+          "ymm": 53944,
+          "zmm": 0,
+          "vfmadd": 3721,
+          "ParallelLaunch": 21
+        },
+        "vector_mnemonics_top": [
+          [
+            "vmovups",
+            250
+          ],
+          [
+            "vinsertps",
+            168
+          ],
+          [
+            "vmovaps",
+            80
+          ],
+          [
+            "vfmadd213ps",
+            66
+          ],
+          [
+            "vsubps",
+            64
+          ],
+          [
+            "vdivps",
+            64
+          ],
+          [
+            "vcmpltps",
+            64
+          ],
+          [
+            "vandps",
+            64
+          ],
+          [
+            "vfmadd231ps",
+            49
+          ],
+          [
+            "vxorps",
+            42
+          ],
+          [
+            "vmovss",
+            26
+          ],
+          [
+            "vinsertf128",
+            24
+          ],
+          [
+            "vbroadcastss",
+            8
+          ],
+          [
+            "vfmadd132ps",
+            5
+          ],
+          [
+            "vzeroupper",
+            3
+          ]
+        ],
+        "llvm_vector_types": {},
+        "parallel_launch_refs": 3,
+        "asm_excerpt": "\tvmovaps\t.LCPI27_0(%rip), %ymm0\n\tvmovups\t%ymm1, 192(%rsi,%rax,4)\n\tvmovups\t%ymm1, 160(%rsi,%rax,4)\n\tvmovups\t%ymm1, 128(%rsi,%rax,4)\n\tvmovups\t%ymm1, 96(%rsi,%rax,4)\n\tvmovups\t%ymm1, 64(%rsi,%rax,4)\n\tvmovups\t%ymm1, 32(%rsi,%rax,4)\n\tvmovups\t%ymm1, (%rsi,%rax,4)\n\tvmaskmovps\t-228(%rax), %ymm0, %ymm2\n\tvmovups\t-196(%rax), %ymm3\n\tvmovups\t%ymm2, (%r13,%rcx,4)\n\tvmovups\t%ymm3, 32(%r13,%rcx,4)"
+      },
+      "tir_excerpt": "# from tvm.script import tirx as T\n# from tvm.tirx.layout import Axis\n\n@T.prim_func(private=True, s_tir=True)\ndef main(lv4: T.Buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)), \"float32\"), p_layer1_0_conv1_weight: T.Buffer((T.int64(64), T.int64(64), T.int64(3), T.int64(3)), \"float32\"), param_0: T.Buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)), \"float32\"), param_1: T.Buffer((T.int64(1), T.int64(64), T.int64(1), T.int64(1)), \"float32\"), p_layer1_0_bn1_weight: T.Buffer((T.int64(64),), \"float32\"), p_layer1_0_bn1_bias: T.Buffer((T.int64(64),), \"float32\"), compute_intermediate: T.Buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)), \"float32\")):    # <-- kernel (PrimFunc): its arguments are the input/output buffers\n    T.func_attr({\"tirx.is_scheduled\": True, \"tirx.noalias\": True})\n    # with T.sblock(\"root\"):    # <-- block: one unit of computation\n    pad_temp = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(58), T.int64(58)))\n    conv2d_nchw_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(64), T.int64(56), T.int64(56)))\n    for i0_i1_fused in T.parallel(T.int64(64)):    # <-- parallel loop -> TVMBackendParallelLaunch (multi-core)\n        for i2 in range(T.int64(58)):    # <-- loop\n            for i3_fused in T.vectorized(T.int64(58)):    # <-- vectorized loop -> SIMD instructions\n                with T.sblock(\"pad_temp\"):    # <-- block: one unit of computation\n                    v_i0 = T.axis.spatial(T.int64(1), T.int64(0))    # <-- spatial axis\n                    v_i1, v_i2, v_i3 = T.axis.remap(\"SSS\", [i0_i1_fused, i2, i3_fused])    # <-- axes: 3 spatial (S), 0 reduction (R)\n                    T.reads(lv4[v_i0, v_i1, v_i2 - T.int64(1), v_i3 - T.int64(1)])    # <-- buffer regions read\n                    T.writes(pad_temp[v_i0, v_i1, v_i2, v_i3])    # <-- buffer region written\n                    pad_temp[v_i0, v_i1, v_i2, v_i3] = T.if_then_else(T.int64(1) <= v_i2 and v_i2 < T.int64(57) and T.int64(1) <= v_i3 and v_i3 < T.int64(57), lv4[v_i0, v_i1, v_i2 - T.int64(1), v_i3 - T.int64(1)], T.float32(0.0))\n    for nn_0_ff_0_yy_0_fused in T.parallel(T.int64(56), annotations={\"pragma_auto_unroll_max_step\": 16, \"pragma_unroll_explicit\": 1}):    # <-- parallel loop -> TVMBackendParallelLaunch (multi-core)\n        for xx_0, nn_1, ff_1, yy_1, xx_1 in T.grid(T.int64(1), T.int64(1), T.int64(4), T.int64(1), T.int64(2)):    # <-- serial loop nest\n            for nn_2_init, ff_2_init, yy_2_init, xx_2_init, nn_3_init, ff_3_init, yy_3_init in T.grid(T.int64(1), T.int64(2), T.int64(8), T.int64(7), T.int64(1), T.int64(1), T.int64(1)):    # <-- serial loop nest\n                for xx_3_fused_init in T.vectorized(T.int64(4)):    # <-- vectorized loop -> SIMD instructions\n                    with T.sblock(\"conv2d_nchw_init\"):    # <-- block: one unit of computation\n                        v_nn = T.axis.spatial(T.int64(1), nn_1 + nn_2_init + nn_3_init)    # <-- spatial axis\n                        v_ff = T.axis.spatial(T.int64(64), nn_0_ff_0_yy_0_fused // T.int64(7) * T.int64(8) + ff_1 * T.int64(2) + ff_2_init + ff_3_init)    # <-- spatial axis\n                        v_yy = T.axis.spatial(T.int64(56), nn_0_ff_0_yy_0_fused % T.int64(7) * T.int64(8) + yy_1 * T.int64(8) + yy_2_init + yy_3_init)    # <-- spatial axis\n                        v_xx = T.axis.spatial(T.int64(56), xx_0 * T.int64(56) + xx_1 * T.int64(28) + xx_2_init * T.int64(4) + xx_3_fused_init)    # <-- spatial axis\n                        T.reads()    # <-- buffer regions read\n                        T.writes(conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx])    # <-- buffer region written\n                        T.sblock_attr({\"meta_schedule.tiling_structure\": \"SSRSRS\"})\n                        conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] = T.float32(0.0)\n            for rc_0, ry_0, rx_0, nn_2, ff_2, yy_2, xx_2, rc_1, ry_1, rx_1, nn_3, ff_3, yy_3 in T.grid(T.int64(8), T.int64(3), T.int64(3), T.int64(1), T.int64(2), T.int64(8), T.int64(7), T.int64(8), T.int64(1), T.int64(1), T.int64(1), T.int64(1), T.int64(1)):    # <-- serial loop nest\n                for xx_3_fused in T.vectorized(T.int64(4)):    # <-- vectorized loop -> SIMD instructions\n                    with T.sblock(\"conv2d_nchw_update\"):    # <-- block: one unit of computation\n                        v_nn = T.axis.spatial(T.int64(1), nn_1 + nn_2 + nn_3)    # <-- spatial axis\n                        v_ff = T.axis.spatial(T.int64(64), nn_0_ff_0_yy_0_fused // T.int64(7) * T.int64(8) + ff_1 * T.int64(2) + ff_2 + ff_3)    # <-- spatial axis\n                        v_yy = T.axis.spatial(T.int64(56), nn_0_ff_0_yy_0_fused % T.int64(7) * T.int64(8) + yy_1 * T.int64(8) + yy_2 + yy_3)    # <-- spatial axis\n                        v_xx = T.axis.spatial(T.int64(56), xx_0 * T.int64(56) + xx_1 * T.int64(28) + xx_2 * T.int64(4) + xx_3_fused)    # <-- spatial axis\n                        v_rc = T.axis.reduce(T.int64(64), rc_0 * T.int64(8) + rc_1)    # <-- reduction axis\n          "
+    }
+  },
+  "gpt2": {
+    "kernel": "fused_matmul4_add5",
+    "kernels_in_module": 32,
+    "unscheduled": {
+      "compile_s": 2.9031252929999027,
+      "latency": {
+        "median_ms": 58720.93131200029,
+        "note": "sum of profiled calls"
+      },
+      "max_abs_err": 0.00128173828125,
+      "argmax_agreement": 1.0,
+      "kernel_ms": 12784.021459500196,
+      "kernel_calls": 12,
+      "profile_top10": [
+        [
+          "fused_matmul5_add4",
+          23922.608676500204,
+          12
+        ],
+        [
+          "matmul6",
+          15098.930055500092,
+          1
+        ],
+        [
+          "fused_matmul4_add5",
+          12784.021459500196,
+          12
+        ],
+        [
+          "fused_matmul_add2",
+          4549.529357500205,
+          12
+        ],
+        [
+          "fused_matmul3_add4",
+          1472.4131215001535,
+          12
+        ],
+        [
+          "transpose3",
+          385.8484070000259,
+          1
+        ],
+        [
+          "matmul2",
+          185.87189699996998,
+          12
+        ],
+        [
+          "matmul1",
+          139.92595299987443,
+          12
+        ],
+        [
+          "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+          130.1777289995698,
+          12
+        ],
+        [
+          "fused_softmax_broadcast_to4",
+          20.20761000017046,
+          12
+        ]
+      ],
+      "schedule": {
+        "scheduled": 0,
+        "unscheduled": 32
+      },
+      "tir_summary": {
+        "blocks": [
+          "root",
+          "matmul",
+          "T_add"
+        ],
+        "axis_kinds": [
+          "SSR",
+          "SS"
+        ],
+        "n_loops": 2,
+        "parallel": 0,
+        "vectorized": 0,
+        "unroll": 0,
+        "buffers": [
+          "T.int64(128",
+          "T.int64(768",
+          "T.int64(3072",
+          "T.int64(128"
+        ],
+        "alloc_buffers": 0
+      },
+      "codegen": {
+        "kernel_asm_lines": 200,
+        "markers_kernel": {
+          "xmm": 33,
+          "ymm": 32,
+          "zmm": 0,
+          "vfmadd": 9,
+          "ParallelLaunch": 0
+        },
+        "markers_module": {
+          "xmm": 2157,
+          "ymm": 5107,
+          "zmm": 0,
+          "vfmadd": 77,
+          "ParallelLaunch": 0
+        },
+        "vector_mnemonics_top": [
+          [
+            "vmovss",
+            11
+          ],
+          [
+            "vmovups",
+            8
+          ],
+          [
+            "vaddps",
+            8
+          ],
+          [
+            "vmovaps",
+            8
+          ],
+          [
+            "vfmadd132ss",
+            6
+          ],
+          [
+            "vfmadd231ss",
+            2
+          ],
+          [
+            "vxorps",
+            1
+          ],
+          [
+            "vfmadd213ss",
+            1
+          ],
+          [
+            "vzeroupper",
+            1
+          ]
+        ],
+        "llvm_vector_types": {
+          "<8 x float>": 32
+        },
+        "parallel_launch_refs": 0,
+        "asm_excerpt": "\tvmovups\t-224(%rdx,%rsi,4), %ymm0\n\tvmovups\t-192(%rdx,%rsi,4), %ymm1\n\tvmovups\t-160(%rdx,%rsi,4), %ymm2\n\tvmovups\t-128(%rdx,%rsi,4), %ymm3\n\tvaddps\t-224(%r15,%rsi,4), %ymm0, %ymm0\n\tvaddps\t-192(%r15,%rsi,4), %ymm1, %ymm1\n\tvaddps\t-160(%r15,%rsi,4), %ymm2, %ymm2\n\tvaddps\t-128(%r15,%rsi,4), %ymm3, %ymm3\n\tvmovaps\t%ymm0, -224(%r14,%rsi,4)\n\tvmovaps\t%ymm1, -192(%r14,%rsi,4)\n\tvmovaps\t%ymm2, -160(%r14,%rsi,4)\n\tvmovaps\t%ymm3, -128(%r14,%rsi,4)"
+      },
+      "tir_excerpt": "# from tvm.script import tirx as T\n# from tvm.tirx.layout import Axis\n\n@T.prim_func(private=True, s_tir=True)\ndef main(lv88: T.Buffer((T.int64(128), T.int64(768)), \"float32\"), p_m_transformer_h_0_mlp_c_fc_weight: T.Buffer((T.int64(768), T.int64(3072)), \"float32\"), p_m_transformer_h_0_mlp_c_fc_bias: T.Buffer((T.int64(3072),), \"float32\"), T_add_intermediate: T.Buffer((T.int64(128), T.int64(3072)), \"float32\")):    # <-- kernel (PrimFunc): its arguments are the input/output buffers\n    T.func_attr({\"tirx.noalias\": True})\n    # with T.sblock(\"root\"):    # <-- block: one unit of computation\n    matmul_intermediate = T.sblock_alloc_buffer((T.int64(128), T.int64(3072)))\n    for i0, i1, k in T.grid(T.int64(128), T.int64(3072), T.int64(768)):    # <-- serial loop nest\n        with T.sblock(\"matmul\"):    # <-- block: one unit of computation\n            v_i0, v_i1, v_k = T.axis.remap(\"SSR\", [i0, i1, k])    # <-- axes: 2 spatial (S), 1 reduction (R)\n            T.reads(lv88[v_i0, v_k], p_m_transformer_h_0_mlp_c_fc_weight[v_k, v_i1])    # <-- buffer regions read\n            T.writes(matmul_intermediate[v_i0, v_i1])    # <-- buffer region written\n            with T.init():    # <-- reduction init: accumulator set to 0 before the R loops\n                matmul_intermediate[v_i0, v_i1] = T.float32(0.0)\n            matmul_intermediate[v_i0, v_i1] = matmul_intermediate[v_i0, v_i1] + lv88[v_i0, v_k] * p_m_transformer_h_0_mlp_c_fc_weight[v_k, v_i1]\n    for ax0, ax1 in T.grid(T.int64(128), T.int64(3072)):    # <-- serial loop nest\n        with T.sblock(\"T_add\"):    # <-- block: one unit of computation\n            v_ax0, v_ax1 = T.axis.remap(\"SS\", [ax0, ax1])    # <-- axes: 2 spatial (S), 0 reduction (R)\n            T.reads(p_m_transformer_h_0_mlp_c_fc_bias[v_ax1], matmul_intermediate[v_ax0, v_ax1])    # <-- buffer regions read\n            T.writes(T_add_intermediate[v_ax0, v_ax1])    # <-- buffer region written\n            T_add_intermediate[v_ax0, v_ax1] = p_m_transformer_h_0_mlp_c_fc_bias[v_ax1] + matmul_intermediate[v_ax0, v_ax1]"
+    },
+    "dlight": {
+      "compile_s": 3.125345075000041,
+      "latency": {
+        "median_ms": 36452.57477400014,
+        "min_ms": 35993.64244700018,
+        "max_ms": 37044.525527000136
+      },
+      "max_abs_err": 0.00128173828125,
+      "argmax_agreement": 1.0,
+      "kernel_ms": 4761.365976999855,
+      "kernel_calls": 12,
+      "profile_top10": [
+        [
+          "matmul6",
+          14956.668100499995,
+          1
+        ],
+        [
+          "fused_matmul5_add4",
+          12287.07835749981,
+          12
+        ],
+        [
+          "fused_matmul4_add5",
+          4761.365976999855,
+          12
+        ],
+        [
+          "fused_matmul_add2",
+          2193.450345499855,
+          12
+        ],
+        [
+          "fused_matmul3_add4",
+          726.3370220001661,
+          12
+        ],
+        [
+          "transpose3",
+          385.59542899997723,
+          1
+        ],
+        [
+          "matmul2",
+          190.24331499997515,
+          12
+        ],
+        [
+          "matmul1",
+          144.35701099989728,
+          12
+        ],
+        [
+          "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+          132.54270899983567,
+          12
+        ],
+        [
+          "fused_softmax_broadcast_to4",
+          11.904404999768303,
+          12
+        ]
+      ],
+      "schedule": {
+        "scheduled": 6,
+        "unscheduled": 26
+      },
+      "tir_summary": {
+        "blocks": [
+          "root",
+          "matmul",
+          "T_add"
+        ],
+        "axis_kinds": [],
+        "n_loops": 3,
+        "parallel": 1,
+        "vectorized": 0,
+        "unroll": 0,
+        "buffers": [
+          "T.int64(128",
+          "T.int64(768",
+          "T.int64(3072",
+          "T.int64(128"
+        ],
+        "alloc_buffers": 0
+      },
+      "codegen": {
+        "kernel_asm_lines": 168,
+        "markers_kernel": {
+          "xmm": 102,
+          "ymm": 0,
+          "zmm": 0,
+          "vfmadd": 32,
+          "ParallelLaunch": 1
+        },
+        "markers_module": {
+          "xmm": 2505,
+          "ymm": 3969,
+          "zmm": 0,
+          "vfmadd": 194,
+          "ParallelLaunch": 10
+        },
+        "vector_mnemonics_top": [
+          [
+            "vmovss",
+            33
+          ],
+          [
+            "vfmadd132ss",
+            16
+          ],
+          [
+            "vfmadd231ss",
+            16
+          ],
+          [
+            "vxorps",
+            1
+          ],
+          [
+            "vaddss",
+            1
+          ]
+        ],
+        "llvm_vector_types": {},
+        "parallel_launch_refs": 2,
+        "asm_excerpt": ""
+      },
+      "tir_excerpt": "# from tvm.script import tirx as T\n# from tvm.tirx.layout import Axis\n\n@T.prim_func(private=True, s_tir=True)\ndef main(lv88: T.Buffer((T.int64(128), T.int64(768)), \"float32\"), p_m_transformer_h_0_mlp_c_fc_weight: T.Buffer((T.int64(768), T.int64(3072)), \"float32\"), p_m_transformer_h_0_mlp_c_fc_bias: T.Buffer((T.int64(3072),), \"float32\"), T_add_intermediate: T.Buffer((T.int64(128), T.int64(3072)), \"float32\")):    # <-- kernel (PrimFunc): its arguments are the input/output buffers\n    T.func_attr({\"tirx.is_scheduled\": True, \"tirx.noalias\": True})\n    # with T.sblock(\"root\"):    # <-- block: one unit of computation\n    matmul_intermediate = T.sblock_alloc_buffer((T.int64(128), T.int64(3072)))\n    for ax0_ax1_fused in T.parallel(T.int64(393216)):    # <-- parallel loop -> TVMBackendParallelLaunch (multi-core)\n        for ax0, ax1, ax2_0 in T.grid(T.int64(1), T.int64(1), T.int64(48)):    # <-- serial loop nest\n            for ax2_1 in T.serial(T.int64(16), annotations={\"pragma_auto_unroll_max_step\": 16, \"pragma_unroll_explicit\": 1}):    # <-- loop\n                with T.sblock(\"matmul\"):    # <-- block: one unit of computation\n                    v0 = T.axis.spatial(T.int64(128), ax0_ax1_fused // T.int64(3072) + ax0)    # <-- spatial axis\n                    v1 = T.axis.spatial(T.int64(3072), ax0_ax1_fused % T.int64(3072) + ax1)    # <-- spatial axis\n                    v2 = T.axis.reduce(T.int64(768), ax2_0 * T.int64(16) + ax2_1)    # <-- reduction axis\n                    T.reads(lv88[v0, v2], p_m_transformer_h_0_mlp_c_fc_weight[v2, v1])    # <-- buffer regions read\n                    T.writes(matmul_intermediate[v0, v1])    # <-- buffer region written\n                    with T.init():    # <-- reduction init: accumulator set to 0 before the R loops\n                        matmul_intermediate[v0, v1] = T.float32(0.0)\n                    matmul_intermediate[v0, v1] = matmul_intermediate[v0, v1] + lv88[v0, v2] * p_m_transformer_h_0_mlp_c_fc_weight[v2, v1]\n        with T.sblock(\"T_add\"):    # <-- block: one unit of computation\n            v0 = T.axis.spatial(T.int64(128), ax0_ax1_fused // T.int64(3072))    # <-- spatial axis\n            v1 = T.axis.spatial(T.int64(3072), ax0_ax1_fused % T.int64(3072))    # <-- spatial axis\n            T.reads(p_m_transformer_h_0_mlp_c_fc_bias[v1], matmul_intermediate[v0, v1])    # <-- buffer regions read\n            T.writes(T_add_intermediate[v0, v1])    # <-- buffer region written\n            T_add_intermediate[v0, v1] = p_m_transformer_h_0_mlp_c_fc_bias[v1] + matmul_intermediate[v0, v1]"
+    },
+    "tuned": {
+      "kernel_ms": 100.43909719752264,
+      "kernel_calls": 12,
+      "tir_summary": {
+        "blocks": [
+          "root",
+          "matmul_init",
+          "matmul_update",
+          "T_add"
+        ],
+        "axis_kinds": [],
+        "n_loops": 8,
+        "parallel": 1,
+        "vectorized": 3,
+        "unroll": 0,
+        "buffers": [
+          "T.int64(128",
+          "T.int64(768",
+          "T.int64(3072",
+          "T.int64(128"
+        ],
+        "alloc_buffers": 0
+      },
+      "codegen": {
+        "kernel_asm_lines": 615,
+        "markers_kernel": {
+          "xmm": 324,
+          "ymm": 194,
+          "zmm": 0,
+          "vfmadd": 16,
+          "ParallelLaunch": 1
+        },
+        "markers_module": {
+          "xmm": 2699,
+          "ymm": 8278,
+          "zmm": 0,
+          "vfmadd": 478,
+          "ParallelLaunch": 13
+        },
+        "vector_mnemonics_top": [
+          [
+            "vmovss",
+            96
+          ],
+          [
+            "vinsertps",
+            72
+          ],
+          [
+            "vmovups",
+            32
+          ],
+          [
+            "vmovaps",
+            26
+          ],
+          [
+            "vaddps",
+            24
+          ],
+          [
+            "vbroadcastss",
+            16
+          ],
+          [
+            "vfmadd231ps",
+            16
+          ],
+          [
+            "vinsertf128",
+            12
+          ],
+          [
+            "vzeroupper",
+            2
+          ]
+        ],
+        "llvm_vector_types": {},
+        "parallel_launch_refs": 2,
+        "asm_excerpt": "\tvmovups\t(%r15,%r10,4), %ymm7\n\tvmovups\t192(%r15,%r10,4), %ymm6\n\tvmovups\t384(%r15,%r10,4), %ymm5\n\tvmovups\t576(%r15,%r10,4), %ymm4\n\tvmovups\t768(%r15,%r10,4), %ymm3\n\tvmovups\t960(%r15,%r10,4), %ymm2\n\tvmovups\t1152(%r15,%r10,4), %ymm1\n\tvmovups\t1344(%r15,%r10,4), %ymm0\n\tvmovaps\t(%r13,%r11,4), %ymm8\n\tvfmadd231ps\t%ymm9, %ymm8, %ymm7\n\tvfmadd231ps\t%ymm9, %ymm8, %ymm6\n\tvfmadd231ps\t%ymm9, %ymm8, %ymm5"
+      },
+      "tir_excerpt": "# from tvm.script import tirx as T\n# from tvm.tirx.layout import Axis\n\n@T.prim_func(private=True, s_tir=True)\ndef main(lv88: T.Buffer((T.int64(128), T.int64(768)), \"float32\"), p_m_transformer_h_0_mlp_c_fc_weight: T.Buffer((T.int64(768), T.int64(3072)), \"float32\"), p_m_transformer_h_0_mlp_c_fc_bias: T.Buffer((T.int64(3072),), \"float32\"), T_add_intermediate: T.Buffer((T.int64(128), T.int64(3072)), \"float32\")):    # <-- kernel (PrimFunc): its arguments are the input/output buffers\n    T.func_attr({\"tirx.is_scheduled\": True, \"tirx.noalias\": True})\n    # with T.sblock(\"root\"):    # <-- block: one unit of computation\n    matmul_intermediate = T.sblock_alloc_buffer((T.int64(128), T.int64(3072)))\n    for i0_0_i1_0_i0_1_fused_fused in T.parallel(T.int64(64)):    # <-- parallel loop -> TVMBackendParallelLaunch (multi-core)\n        for i1_1 in range(T.int64(2)):    # <-- loop\n            for i0_2_init, i1_2_init, i0_3_init in T.grid(T.int64(8), T.int64(6), T.int64(8)):    # <-- serial loop nest\n                for i1_3_fused_init in T.vectorized(T.int64(8)):    # <-- vectorized loop -> SIMD instructions\n                    with T.sblock(\"matmul_init\"):    # <-- block: one unit of computation\n                        v_i0 = T.axis.spatial(T.int64(128), i0_0_i1_0_i0_1_fused_fused % T.int64(2) * T.int64(64) + i0_2_init * T.int64(8) + i0_3_init)    # <-- spatial axis\n                        v_i1 = T.axis.spatial(T.int64(3072), i0_0_i1_0_i0_1_fused_fused // T.int64(2) * T.int64(96) + i1_1 * T.int64(48) + i1_2_init * T.int64(8) + i1_3_fused_init)    # <-- spatial axis\n                        T.reads()    # <-- buffer regions read\n                        T.writes(matmul_intermediate[v_i0, v_i1])    # <-- buffer region written\n                        T.sblock_attr({\"meta_schedule.tiling_structure\": \"SSRSRS\"})\n                        matmul_intermediate[v_i0, v_i1] = T.float32(0.0)\n            for k_0, i0_2, i1_2, k_1, i0_3 in T.grid(T.int64(48), T.int64(8), T.int64(6), T.int64(16), T.int64(8)):    # <-- serial loop nest\n                for i1_3_fused in T.vectorized(T.int64(8)):    # <-- vectorized loop -> SIMD instructions\n                    with T.sblock(\"matmul_update\"):    # <-- block: one unit of computation\n                        v_i0 = T.axis.spatial(T.int64(128), i0_0_i1_0_i0_1_fused_fused % T.int64(2) * T.int64(64) + i0_2 * T.int64(8) + i0_3)    # <-- spatial axis\n                        v_i1 = T.axis.spatial(T.int64(3072), i0_0_i1_0_i0_1_fused_fused // T.int64(2) * T.int64(96) + i1_1 * T.int64(48) + i1_2 * T.int64(8) + i1_3_fused)    # <-- spatial axis\n                        v_k = T.axis.reduce(T.int64(768), k_0 * T.int64(16) + k_1)    # <-- reduction axis\n                        T.reads(matmul_intermediate[v_i0, v_i1], lv88[v_i0, v_k], p_m_transformer_h_0_mlp_c_fc_weight[v_k, v_i1])    # <-- buffer regions read\n                        T.writes(matmul_intermediate[v_i0, v_i1])    # <-- buffer region written\n                        T.sblock_attr({\"meta_schedule.tiling_structure\": \"SSRSRS\"})\n                        matmul_intermediate[v_i0, v_i1] = matmul_intermediate[v_i0, v_i1] + lv88[v_i0, v_k] * p_m_transformer_h_0_mlp_c_fc_weight[v_k, v_i1]\n            for ax0 in range(T.int64(64)):    # <-- loop\n                for ax1_fused in T.vectorized(T.int64(48)):    # <-- vectorized loop -> SIMD instructions\n                    with T.sblock(\"T_add\"):    # <-- block: one unit of computation\n                        v_ax0 = T.axis.spatial(T.int64(128), i0_0_i1_0_i0_1_fused_fused % T.int64(2) * T.int64(64) + ax0)    # <-- spatial axis\n                        v_ax1 = T.axis.spatial(T.int64(3072), i0_0_i1_0_i0_1_fused_fused // T.int64(2) * T.int64(96) + i1_1 * T.int64(48) + ax1_fused)    # <-- spatial axis\n                        T.reads(p_m_transformer_h_0_mlp_c_fc_bias[v_ax1], matmul_intermediate[v_ax0, v_ax1])    # <-- buffer regions read\n                        T.writes(T_add_intermediate[v_ax0, v_ax1])    # <-- buffer region written\n                        T_add_intermediate[v_ax0, v_ax1] = p_m_transformer_h_0_mlp_c_fc_bias[v_ax1] + matmul_intermediate[v_ax0, v_ax1]"
+    }
+  }
+}

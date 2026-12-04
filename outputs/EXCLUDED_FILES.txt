@@ -1,0 +1,13 @@
+Files over 50 MB, not included (rebuilt by README commands):
+data/images_200.npy (120 MB)
+models/gpt2-f16.gguf (252 MB)
+models/gpt2-f32.gguf (500 MB)
+models/gpt2-q4_0-pure.gguf (75 MB)
+models/gpt2-q4_0.gguf (85 MB)
+models/gpt2-q4_k_m-imat.gguf (91 MB)
+models/gpt2-q4_k_m.gguf (91 MB)
+models/gpt2-q8_0-pure.gguf (137 MB)
+models/gpt2-q8_0.gguf (137 MB)
+models/gpt2.pt2 (499 MB)
+models/gpt2_fp32.tflite (495 MB)
+models/gpt2_int8.tflite (126 MB)

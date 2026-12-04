@@ -1,0 +1,32 @@
+# 2026-12-01 15:01:28
+/tmp/ai624_venvs/tvm/bin/python -m pip install -q 'torch<2.14' torchvision --index-url https://download.pytorch.org/whl/cpu
+# 2026-12-01 15:02:05
+/tmp/ai624_venvs/tvm/bin/python -m pip install -q transformers
+# 2026-12-01 15:02:31
+/tmp/ai624_venvs/tvm/bin/python -m pip install -q apache-tvm==0.25.0 apache-tvm-ffi==0.1.12 datasets xgboost psutil cloudpickle
+# 2026-12-01 15:03:07
+/tmp/ai624_venvs/tvm/bin/python -c "import tvm, tvm_ffi; print(tvm.__version__, tvm_ffi.__version__)"
+# 2026-12-01 15:03:10
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 15:03:10
+lscpu
+# 2026-12-01 15:03:10
+free -h
+# 2026-12-01 15:03:10
+/tmp/ai624_venvs/tvm/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 15:03:11
+nvidia-smi -L
+# 2026-12-01 18:45:38
+/tmp/ai624_venvs/tvm/bin/python -m pip install -q apache-tvm==0.25.0 apache-tvm-ffi==0.1.12 datasets xgboost psutil cloudpickle
+# 2026-12-01 18:45:39
+/tmp/ai624_venvs/tvm/bin/python -c "import tvm, tvm_ffi; print(tvm.__version__, tvm_ffi.__version__)"
+# 2026-12-01 18:45:47
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 18:45:47
+lscpu
+# 2026-12-01 18:45:47
+free -h
+# 2026-12-01 18:45:47
+/tmp/ai624_venvs/tvm/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 18:45:47
+nvidia-smi -L

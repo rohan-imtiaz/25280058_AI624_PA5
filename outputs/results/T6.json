@@ -1,0 +1,144 @@
+{
+  "prompt": "The capital of France is",
+  "n_nodes_total_printed": 276,
+  "n_nodes_first_graph": 276,
+  "first_graph_hist": {
+    "GET_ROWS": 5,
+    "DUP": 1,
+    "SET_ROWS": 1,
+    "ADD": 98,
+    "NORM": 25,
+    "MUL": 25,
+    "MUL_MAT": 49,
+    "VIEW": 36,
+    "FLASH_ATTN_EXT": 12,
+    "RESHAPE": 12,
+    "GELU": 12
+  },
+  "block0_hist": {
+    "NORM": 2,
+    "MUL": 2,
+    "ADD": 8,
+    "MUL_MAT": 4,
+    "VIEW": 3,
+    "FLASH_ATTN_EXT": 1,
+    "RESHAPE": 1,
+    "GELU": 1
+  },
+  "block0_nodes": [
+    [
+      "norm-0",
+      "NORM",
+      "768, 5, 1, 1"
+    ],
+    [
+      "norm_w-0",
+      "MUL",
+      "768, 5, 1, 1"
+    ],
+    [
+      "attn_norm-0",
+      "ADD",
+      "768, 5, 1, 1"
+    ],
+    [
+      "wqkv-0",
+      "MUL_MAT",
+      "2304, 5, 1, 1"
+    ],
+    [
+      "wqkv_b-0",
+      "ADD",
+      "2304, 5, 1, 1"
+    ],
+    [
+      "Qcur-0",
+      "VIEW",
+      "64, 12, 5, 1"
+    ],
+    [
+      "Vcur-0",
+      "VIEW",
+      "64, 12, 5, 1"
+    ],
+    [
+      "Kcur-0",
+      "VIEW",
+      "64, 12, 5, 1"
+    ],
+    [
+      "node_24",
+      "FLASH_ATTN_EXT",
+      "64, 12, 5, 1"
+    ],
+    [
+      "kqv_out-0",
+      "RESHAPE",
+      "768, 5, 1, 1"
+    ],
+    [
+      "node_26",
+      "MUL_MAT",
+      "768, 5, 1, 1"
+    ],
+    [
+      "node_27",
+      "ADD",
+      "768, 5, 1, 1"
+    ],
+    [
+      "ffn_inp-0",
+      "ADD",
+      "768, 5, 1, 1"
+    ],
+    [
+      "norm-0",
+      "NORM",
+      "768, 5, 1, 1"
+    ],
+    [
+      "norm_w-0",
+      "MUL",
+      "768, 5, 1, 1"
+    ],
+    [
+      "ffn_norm-0",
+      "ADD",
+      "768, 5, 1, 1"
+    ],
+    [
+      "ffn_up-0",
+      "MUL_MAT",
+      "3072, 5, 1, 1"
+    ],
+    [
+      "ffn_up_b-0",
+      "ADD",
+      "3072, 5, 1, 1"
+    ],
+    [
+      "ffn_gelu-0",
+      "GELU",
+      "3072, 5, 1, 1"
+    ],
+    [
+      "ffn_down-0",
+      "MUL_MAT",
+      "768, 5, 1, 1"
+    ],
+    [
+      "ffn_out-0",
+      "ADD",
+      "768, 5, 1, 1"
+    ],
+    [
+      "l_out-0",
+      "ADD",
+      "768, 5, 1, 1"
+    ]
+  ],
+  "block0_n_nodes": 22,
+  "block0_compute_nodes": 18,
+  "flash_attention_used": true,
+  "softmax_with_mask": []
+}

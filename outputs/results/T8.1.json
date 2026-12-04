@@ -1,0 +1,201 @@
+{
+  "ppl_F16": {
+    "ppl": 9.1549,
+    "pm": 0.23963,
+    "seconds": 611.5842446019997,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_F16": {
+    "mb": 3560.416288,
+    "bpw": 16.028092195771958,
+    "type_hist": {
+      "F16": {
+        "tensors": 198,
+        "elements": 1776943104,
+        "bytes": 3553886208
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      }
+    }
+  },
+  "ppl_Q8_0": {
+    "ppl": 9.163,
+    "pm": 0.23988,
+    "seconds": 724.1797285520006,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q8_0": {
+    "mb": 1894.532128,
+    "bpw": 8.52870371304066,
+    "type_hist": {
+      "Q8_0": {
+        "tensors": 198,
+        "elements": 1776943104,
+        "bytes": 1888002048
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      }
+    }
+  },
+  "ppl_Q6_K": {
+    "ppl": 9.224,
+    "pm": 0.24165,
+    "seconds": 499.5509378839997,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q6_K": {
+    "mb": 1464.17872,
+    "bpw": 6.591361688335074,
+    "type_hist": {
+      "Q6_K": {
+        "tensors": 198,
+        "elements": 1776943104,
+        "bytes": 1457648640
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      }
+    }
+  },
+  "ppl_Q4_K_M": {
+    "ppl": 9.5798,
+    "pm": 0.25215,
+    "seconds": 550.9251790749995,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q4_K_M": {
+    "mb": 1117.320736,
+    "bpw": 5.029894911225555,
+    "type_hist": {
+      "Q6_K": {
+        "tensors": 29,
+        "elements": 431554560,
+        "bytes": 354009600
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      },
+      "Q4_K": {
+        "tensors": 169,
+        "elements": 1345388544,
+        "bytes": 756781056
+      }
+    }
+  },
+  "ppl_Q3_K_M": {
+    "ppl": 10.2655,
+    "pm": 0.27239,
+    "seconds": 514.3427685270008,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q3_K_M": {
+    "mb": 924.455968,
+    "bpw": 4.161666582634062,
+    "type_hist": {
+      "Q6_K": {
+        "tensors": 1,
+        "elements": 233373696,
+        "bytes": 191439360
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      },
+      "Q3_K": {
+        "tensors": 113,
+        "elements": 1081147392,
+        "bytes": 464555520
+      },
+      "Q4_K": {
+        "tensors": 81,
+        "elements": 447873024,
+        "bytes": 251928576
+      },
+      "Q5_K": {
+        "tensors": 3,
+        "elements": 14548992,
+        "bytes": 10002432
+      }
+    }
+  },
+  "ppl_Q2_K": {
+    "ppl": 15.237,
+    "pm": 0.41059,
+    "seconds": 520.6205761250003,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q2_K": {
+    "mb": 752.88016,
+    "bpw": 3.38927575899449,
+    "type_hist": {
+      "Q6_K": {
+        "tensors": 1,
+        "elements": 233373696,
+        "bytes": 191439360
+      },
+      "F32": {
+        "tensors": 141,
+        "elements": 144896,
+        "bytes": 579584
+      },
+      "Q2_K": {
+        "tensors": 113,
+        "elements": 1081147392,
+        "bytes": 354751488
+      },
+      "Q3_K": {
+        "tensors": 56,
+        "elements": 451411968,
+        "bytes": 193966080
+      },
+      "Q4_K": {
+        "tensors": 28,
+        "elements": 11010048,
+        "bytes": 6193152
+      }
+    }
+  },
+  "tg_Q6_K": [
+    {
+      "test": "tg128",
+      "threads": 2,
+      "tps": 9.268629,
+      "std": 1.226432,
+      "model_size": 1458228224,
+      "n_params": 1777088000,
+      "type_k": "f16",
+      "type_v": "f16",
+      "flash_attn": -1
+    }
+  ],
+  "tg_Q3_K_M": [
+    {
+      "test": "tg128",
+      "threads": 2,
+      "tps": 11.256265,
+      "std": 0.029102,
+      "model_size": 918505472,
+      "n_params": 1777088000,
+      "type_k": "f16",
+      "type_v": "f16",
+      "flash_attn": -1
+    }
+  ]
+}

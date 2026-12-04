@@ -1,0 +1,47 @@
+{
+  "imatrix": {
+    "seconds": 699.0494839999992,
+    "chunks": 40,
+    "calibration": "/kaggle/working/ai624_a5/data/calib.train.txt",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf"
+  },
+  "ppl_Q3_K_M_imat": {
+    "ppl": 10.132,
+    "pm": 0.26847,
+    "seconds": 518.750994774,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q3_K_M_imat": 924.456256,
+  "ppl_Q2_K_imat": {
+    "ppl": 12.9995,
+    "pm": 0.34637,
+    "seconds": 521.9561725570002,
+    "extra_flags": "",
+    "chunks": 40
+  },
+  "size_Q2_K_imat": 752.880448,
+  "without_imatrix": {
+    "Q3_K_M": {
+      "ppl": 10.2655,
+      "pm": 0.27239,
+      "seconds": 514.3427685270008,
+      "extra_flags": "",
+      "chunks": 40
+    },
+    "Q2_K": {
+      "ppl": 15.237,
+      "pm": 0.41059,
+      "seconds": 520.6205761250003,
+      "extra_flags": "",
+      "chunks": 40
+    },
+    "F16": {
+      "ppl": 9.1549,
+      "pm": 0.23963,
+      "seconds": 611.5842446019997,
+      "extra_flags": "",
+      "chunks": 40
+    }
+  }
+}

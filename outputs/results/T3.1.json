@@ -1,0 +1,116 @@
+{
+  "gpt2": {
+    "convert_seconds": 28.265738104999855,
+    "size_mb": 495.22614,
+    "stages": [
+      "LiteRT-Torch Convert",
+      "LiteRT-Torch Convert > Torch Export: serving_default",
+      "LiteRT-Torch Convert > Torch Export: serving_default >",
+      "LiteRT-Torch Convert > Run FX Passes",
+      "LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run",
+      "LiteRT-Torch Convert > Lower to MLIR: serving_default",
+      "LiteRT-Torch Convert > Lower to MLIR: serving_default >",
+      "LiteRT-Torch Convert > Lower to MLIR: serving_default > Create",
+      "LiteRT-Torch Convert > Merge MLIR Modules",
+      "LiteRT-Torch Convert > Run LiteRT Converter Passes",
+      "Write Model to /kaggle/working/ai624_a5/models/gpt2_fp32.tflite"
+    ],
+    "verify": {
+      "max_abs_logit_err": 0.0013275146484375,
+      "argmax_agreement": 1.0,
+      "positions": 128
+    },
+    "hist": {
+      "CAST": 1,
+      "RESHAPE": 185,
+      "EMBEDDING_LOOKUP": 1,
+      "ADD": 88,
+      "SELECT_V2": 1,
+      "MEAN": 50,
+      "SQUARED_DIFFERENCE": 25,
+      "RSQRT": 25,
+      "MUL": 63,
+      "SUB": 25,
+      "FULLY_CONNECTED": 49,
+      "SLICE": 36,
+      "TRANSPOSE": 48,
+      "BATCH_MATMUL": 24,
+      "SOFTMAX": 12,
+      "GELU": 12
+    },
+    "total_ops": 645,
+    "tensor_dtypes": {
+      "int64": 1,
+      "float32": 845,
+      "int32": 117,
+      "bool": 1
+    },
+    "tensor_elements_by_dtype": {
+      "int64": 128,
+      "float32": 192327428,
+      "int32": 551,
+      "bool": 16384
+    },
+    "n_transpose": 48,
+    "block0_hist": {
+      "MEAN": 4,
+      "RESHAPE": 15,
+      "SQUARED_DIFFERENCE": 2,
+      "ADD": 7,
+      "RSQRT": 2,
+      "MUL": 5,
+      "SUB": 2,
+      "FULLY_CONNECTED": 4,
+      "SLICE": 3,
+      "TRANSPOSE": 4,
+      "BATCH_MATMUL": 2,
+      "SOFTMAX": 1,
+      "GELU": 1
+    },
+    "block0_method": "tensor names matching GPT2Block_N(?!\\d) (per-block totals [96, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52]); block 0 also holds shared ops, so block 1 is reported"
+  },
+  "resnet18": {
+    "convert_seconds": 7.22660955099991,
+    "size_mb": 46.77672,
+    "stages": [
+      "LiteRT-Torch Convert",
+      "LiteRT-Torch Convert > Torch Export: serving_default",
+      "LiteRT-Torch Convert > Torch Export: serving_default >",
+      "LiteRT-Torch Convert > Run FX Passes",
+      "LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run",
+      "LiteRT-Torch Convert > Lower to MLIR: serving_default",
+      "LiteRT-Torch Convert > Lower to MLIR: serving_default >",
+      "LiteRT-Torch Convert > Lower to MLIR: serving_default > Create",
+      "LiteRT-Torch Convert > Merge MLIR Modules",
+      "LiteRT-Torch Convert > Run LiteRT Converter Passes",
+      "Write Model to"
+    ],
+    "verify": {
+      "max_abs_logit_err": 2.09808349609375e-05,
+      "top1_agreement": 1.0,
+      "n_images": 20
+    },
+    "hist": {
+      "TRANSPOSE": 1,
+      "PAD": 4,
+      "CONV_2D": 20,
+      "PADV2": 1,
+      "MAX_POOL_2D": 1,
+      "ADD": 8,
+      "SUM": 1,
+      "FULLY_CONNECTED": 1
+    },
+    "total_ops": 37,
+    "tensor_dtypes": {
+      "float32": 102,
+      "int32": 6,
+      "int64": 1
+    },
+    "tensor_elements_by_dtype": {
+      "float32": 27978237,
+      "int32": 28,
+      "int64": 8
+    },
+    "n_transpose": 1
+  }
+}

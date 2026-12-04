@@ -1,0 +1,128 @@
+{
+  "tvm_a:T1": {
+    "state": "done",
+    "seconds": 10.3,
+    "error": "",
+    "finished": "2026-12-01 15:12:09"
+  },
+  "tvm_a:T2.1": {
+    "state": "done",
+    "seconds": 4.6,
+    "error": "",
+    "finished": "2026-12-01 15:12:14"
+  },
+  "tvm_a:T2.2": {
+    "state": "done",
+    "seconds": 5.1,
+    "error": "",
+    "finished": "2026-12-01 15:12:19"
+  },
+  "tvm_a:T2.3a": {
+    "state": "done",
+    "seconds": 840.3,
+    "error": "",
+    "finished": "2026-12-01 15:26:19"
+  },
+  "litert:tutorial_checks": {
+    "state": "done",
+    "seconds": 4.4,
+    "error": "",
+    "finished": "2026-12-02 03:45:43"
+  },
+  "litert:T3.1": {
+    "state": "done",
+    "seconds": 38.4,
+    "error": "",
+    "finished": "2026-12-01 15:29:29"
+  },
+  "litert:T3.2": {
+    "state": "done",
+    "seconds": 128.6,
+    "error": "",
+    "finished": "2026-12-01 15:31:37"
+  },
+  "litert:T3.3": {
+    "state": "done",
+    "seconds": 122.4,
+    "error": "",
+    "finished": "2026-12-01 15:33:40"
+  },
+  "llama_a:prep_gpt2": {
+    "state": "done",
+    "seconds": 16.5,
+    "error": "",
+    "finished": "2026-12-01 15:42:39"
+  },
+  "llama_a:T5.1": {
+    "state": "done",
+    "seconds": 11.8,
+    "error": "",
+    "finished": "2026-12-01 15:42:51"
+  },
+  "llama_a:T5.2": {
+    "state": "done",
+    "seconds": 20.5,
+    "error": "",
+    "finished": "2026-12-01 15:43:12"
+  },
+  "llama_a:T5.3": {
+    "state": "done",
+    "seconds": 14.3,
+    "error": "",
+    "finished": "2026-12-01 15:43:26"
+  },
+  "llama_a:T6": {
+    "state": "done",
+    "seconds": 0.6,
+    "error": "",
+    "finished": "2026-12-01 15:43:27"
+  },
+  "llama_a:prep_qwen": {
+    "state": "done",
+    "seconds": 324.7,
+    "error": "",
+    "finished": "2026-12-01 15:48:51"
+  },
+  "llama_b:T7.1": {
+    "state": "done",
+    "seconds": 69.7,
+    "error": "",
+    "finished": "2026-12-01 15:51:05"
+  },
+  "llama_b:T7.2": {
+    "state": "done",
+    "seconds": 2043.7,
+    "error": "",
+    "finished": "2026-12-01 16:25:09"
+  },
+  "llama_c:T8.1": {
+    "state": "done",
+    "seconds": 3623.9,
+    "error": "",
+    "finished": "2026-12-01 17:26:44"
+  },
+  "llama_c:T8.2": {
+    "state": "done",
+    "seconds": 1964.0,
+    "error": "",
+    "finished": "2026-12-01 17:59:28"
+  },
+  "tvm_b:T2.4": {
+    "state": "done",
+    "seconds": 3195.8,
+    "error": "",
+    "finished": "2026-12-01 19:39:52"
+  },
+  "tvm_b:T2.3b": {
+    "state": "done",
+    "seconds": 38.0,
+    "error": "",
+    "finished": "2026-12-01 19:40:30"
+  },
+  "llama_d:T9": {
+    "state": "done",
+    "seconds": 1633.6,
+    "error": "",
+    "finished": "2026-12-02 04:21:33"
+  }
+}

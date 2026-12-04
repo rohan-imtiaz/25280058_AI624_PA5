@@ -1,0 +1,56 @@
+# 2026-12-01 15:26:22
+/tmp/ai624_venvs/litert/bin/python -m pip install -q 'torch<2.14' torchvision --index-url https://download.pytorch.org/whl/cpu
+# 2026-12-01 15:26:58
+/tmp/ai624_venvs/litert/bin/python -m pip install -q transformers
+# 2026-12-01 15:27:20
+/tmp/ai624_venvs/litert/bin/python -m pip install -q ai-edge-litert==2.2.0 litert-torch==0.9.4 ai-edge-quantizer==0.9.0 datasets
+# 2026-12-01 15:28:19
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 15:28:19
+lscpu
+# 2026-12-01 15:28:19
+free -h
+# 2026-12-01 15:28:19
+/tmp/ai624_venvs/litert/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 15:28:19
+nvidia-smi -L
+# 2026-12-01 15:28:40
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/tiny_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true 
+# 2026-12-01 15:28:40
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/tiny_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=false 
+# 2026-12-01 15:29:37
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/gpt2_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true --warmup_runs=10 --num_runs=20
+# 2026-12-01 15:30:51
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/gpt2_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=false --warmup_runs=10 --num_runs=20
+# 2026-12-01 15:31:29
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/resnet18_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true --warmup_runs=10 --num_runs=20
+# 2026-12-01 15:31:34
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/resnet18_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=false --warmup_runs=10 --num_runs=20
+# 2026-12-01 15:31:56
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/gpt2_int8.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true --warmup_runs=10 --num_runs=20
+# 2026-12-01 15:33:12
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/resnet18_int8.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true --warmup_runs=10 --num_runs=20
+# 2026-12-02 03:43:06
+/tmp/ai624_venvs/litert/bin/python -m pip install -q 'torch<2.14' torchvision --index-url https://download.pytorch.org/whl/cpu
+# 2026-12-02 03:43:49
+/tmp/ai624_venvs/litert/bin/python -m pip install -q transformers
+# 2026-12-02 03:44:18
+/tmp/ai624_venvs/litert/bin/python -m pip install -q ai-edge-litert==2.2.0 litert-torch==0.9.4 ai-edge-quantizer==0.9.0 datasets
+# 2026-12-02 03:45:14
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-02 03:45:14
+lscpu
+# 2026-12-02 03:45:14
+free -h
+# 2026-12-02 03:45:15
+/tmp/ai624_venvs/litert/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-02 03:45:15
+nvidia-smi -L
+# 2026-12-02 03:45:37
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/tiny_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true 
+# 2026-12-02 03:45:38
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/tiny_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=false 
+# 2026-12-02 03:45:40
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=true 
+# 2026-12-02 03:45:41
+/tmp/ai624_scratch/benchmark_model --graph=/kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite --num_threads=2 --enable_op_profiling=true --use_xnnpack=false 

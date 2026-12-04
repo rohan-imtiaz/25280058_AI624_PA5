@@ -1,0 +1,316 @@
+2026-12-01 15:03:58 [INFO] Logging directory: /kaggle/working/ai624_a5/tuning/tiny/logs
+2026-12-01 15:05:27 [INFO] LocalRunner: max_workers = 1
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #1: "transpose"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #2: "mean"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #4: "reshape"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  1 |              transpose |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  2 |                   mean |   2056 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 0
+Total latency (us): 0
+
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:05:35 [INFO] [task_scheduler.cc:206] Sending 4 sample(s) to builder
+2026-12-01 15:07:05 [INFO] [task_scheduler.cc:216] Sending 4 valid sample(s) to runner
+2026-12-01 15:07:06 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:07:06 [INFO] [task_scheduler.cc:206] Sending 1 sample(s) to builder
+2026-12-01 15:07:45 [INFO] [task_scheduler.cc:216] Sending 1 valid sample(s) to runner
+2026-12-01 15:07:46 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #2: "mean"
+2026-12-01 15:07:50 [INFO] [task_scheduler.cc:206] Sending 4 sample(s) to builder
+2026-12-01 15:09:14 [INFO] [task_scheduler.cc:216] Sending 4 valid sample(s) to runner
+2026-12-01 15:09:15 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:09:35 [INFO] [task_scheduler.cc:206] Sending 4 sample(s) to builder
+2026-12-01 15:11:00 [INFO] [task_scheduler.cc:216] Sending 4 valid sample(s) to runner
+2026-12-01 15:11:02 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:02 [INFO] [task_scheduler.cc:206] Sending 1 sample(s) to builder
+2026-12-01 15:11:40 [INFO] [task_scheduler.cc:216] Sending 1 valid sample(s) to runner
+2026-12-01 15:11:40 [DEBUG] XGB iter   0: tr-p-rmse: 0.901082	tr-a-peak@32: 0.753853	tr-rmse: 0.492516	tr-rmse: 0.492516
+2026-12-01 15:11:40 [DEBUG] XGB iter  25: tr-p-rmse: 0.183141	tr-a-peak@32: 0.996605	tr-rmse: 0.490063	tr-rmse: 0.490063
+2026-12-01 15:11:40 [DEBUG] XGB iter  50: tr-p-rmse: 0.153697	tr-a-peak@32: 0.996605	tr-rmse: 0.491561	tr-rmse: 0.491561
+2026-12-01 15:11:41 [DEBUG] XGB iter  75: tr-p-rmse: 0.153695	tr-a-peak@32: 0.996605	tr-rmse: 0.491562	tr-rmse: 0.491562
+2026-12-01 15:11:41 [DEBUG] XGB iter 100: tr-p-rmse: 0.153695	tr-a-peak@32: 0.996605	tr-rmse: 0.491562	tr-rmse: 0.491562
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [58] tr-p-rmse:0.15369	tr-a-peak@32:0.99660	tr-rmse:0.49156	tr-rmse:0.49156 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  2 |                   mean |   2056 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 4
+Total latency (us): 0.0591914
+
+2026-12-01 15:11:41 [DEBUG] XGB iter   0: tr-p-rmse: 0.866605	tr-a-peak@32: 0.805798	tr-rmse: 0.484503	tr-rmse: 0.484503
+2026-12-01 15:11:41 [DEBUG] XGB iter  25: tr-p-rmse: 0.174011	tr-a-peak@32: 1.000000	tr-rmse: 0.438369	tr-rmse: 0.438369
+2026-12-01 15:11:41 [DEBUG] XGB iter  50: tr-p-rmse: 0.174851	tr-a-peak@32: 1.000000	tr-rmse: 0.437963	tr-rmse: 0.437963
+2026-12-01 15:11:41 [DEBUG] XGB iter  75: tr-p-rmse: 0.174851	tr-a-peak@32: 1.000000	tr-rmse: 0.437963	tr-rmse: 0.437963
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [25] tr-p-rmse:0.17401	tr-a-peak@32:1.00000	tr-rmse:0.43837	tr-rmse:0.43837 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 5
+Total latency (us): 2.00082
+
+2026-12-01 15:11:41 [DEBUG] XGB iter   0: tr-p-rmse: 0.578020	tr-a-peak@32: 0.892110	tr-rmse: 0.515106	tr-rmse: 0.515106
+2026-12-01 15:11:41 [DEBUG] XGB iter  25: tr-p-rmse: 0.209297	tr-a-peak@32: 1.000000	tr-rmse: 0.564169	tr-rmse: 0.564169
+2026-12-01 15:11:41 [DEBUG] XGB iter  50: tr-p-rmse: 0.209506	tr-a-peak@32: 1.000000	tr-rmse: 0.564009	tr-rmse: 0.564009
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [24] tr-p-rmse:0.20910	tr-a-peak@32:1.00000	tr-rmse:0.56432	tr-rmse:0.56432 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #2: "mean"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 9
+Total latency (us): 4.22693
+
+2026-12-01 15:11:41 [DEBUG] XGB iter   0: tr-p-rmse: 0.468402	tr-a-peak@32: 1.000000	tr-rmse: 0.506385	tr-rmse: 0.506385
+2026-12-01 15:11:41 [DEBUG] XGB iter  25: tr-p-rmse: 0.191089	tr-a-peak@32: 1.000000	tr-rmse: 0.563260	tr-rmse: 0.563260
+2026-12-01 15:11:41 [DEBUG] XGB iter  50: tr-p-rmse: 0.191192	tr-a-peak@32: 1.000000	tr-rmse: 0.563164	tr-rmse: 0.563164
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [23] tr-p-rmse:0.19075	tr-a-peak@32:1.00000	tr-rmse:0.56358	tr-rmse:0.56358 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 13
+Total latency (us): 12.6551
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |      
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:282] Task #3 has finished. Remaining task(s): 4
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #2: "mean"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:282] Task #2 has finished. Remaining task(s): 3
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:282] Task #1 has finished. Remaining task(s): 2
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:282] Task #0 has finished. Remaining task(s): 1
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:46 [INFO] [task_scheduler.cc:282] Task #4 has finished. Remaining task(s): 0
+2026-12-01 15:11:46 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |    Y 
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+

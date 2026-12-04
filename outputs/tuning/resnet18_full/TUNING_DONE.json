@@ -1,0 +1,1 @@
+{"tune_seconds": 2159.9605612369996, "tune_trials": 512, "trials_per_task": 32, "tune_ops": ["conv2d", "matmul"]}

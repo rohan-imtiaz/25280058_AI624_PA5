@@ -1,0 +1,82 @@
+{
+  "resnet18": {
+    "counts": {
+      "relax_ops": 72,
+      "call_tir": 0,
+      "fused_fn_calls": 0,
+      "primfuncs": 0
+    },
+    "relax_op_hist": {
+      "R.nn.conv2d": 20,
+      "R.nn.batch_norm": 20,
+      "R.nn.relu": 17,
+      "R.nn.max_pool2d": 1,
+      "R.zeros_like": 1,
+      "R.add": 9,
+      "R.mean": 1,
+      "R.reshape": 1,
+      "R.permute_dims": 1,
+      "R.matmul": 1
+    },
+    "relax_ops_total": 72,
+    "n_params": 62,
+    "n_param_elements": 11689512,
+    "excerpt": "        lv5: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = R.zeros_like(lv4, dtype=\"void\")\n        lv6: R.Tuple(R.Tensor((1, 64, 56, 56), dtype=\"float32\"), R.Tensor((1, 64, 56, 56), dtype=\"float32\")) = lv4, lv5\n        lv7: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = lv6[0]\n        lv8: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = R.nn.conv2d(lv7, p_layer1_0_conv1_weight, strides=[1, 1], padding=[1, 1, 1, 1], dilation=[1, 1], groups=1, data_layout=\"NCHW\", kernel_layout=\"OIHW\", out_layout=\"NCHW\", out_dtype=\"float32\")\n        lv9: R.Tuple(R.Tensor((1, 64, 56, 56), dtype=\"float32\"), R.Tensor((64,), dtype=\"float32\"), R.Tensor((64,), dtype=\"float32\")) = R.nn.batch_norm(lv8, p_layer1_0_bn1_weight, p_layer1_0_bn1_bias, metadata[\"relax.expr.Constant\"][2], metadata[\"relax.expr.Constant\"][3], axis=1, epsilon=1.0000000000000001e-05, center=True, scale=True, momentum=0.10000000000000001, training=False)\n        lv10: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = lv9[0]\n        lv11: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = R.nn.relu(lv10)\n        lv12: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = R.nn.conv2d(lv11, p_layer1_0_conv2_weight, strides=[1, 1], padding=[1, 1, 1, 1], dilation=[1, 1], groups=1, data_layout=\"NCHW\", kernel_layout=\"OIHW\", out_layout=\"NCHW\", out_dtype=\"float32\")\n        lv13: R.Tuple(R.Tensor((1, 64, 56, 56), dtype=\"float32\"), R.Tensor((64,), dtype=\"float32\"), R.Tensor((64,), dtype=\"float32\")) = R.nn.batch_norm(lv12, p_layer1_0_bn2_weight, p_layer1_0_bn2_bias, metadata[\"relax.expr.Constant\"][4], metadata[\"relax.expr.Constant\"][5], axis=1, epsilon=1.0000000000000001e-05, center=True, scale=True, momentum=0.10000000000000001, training=False)\n        lv14: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = lv13[0]\n        lv15: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = R.add(lv14, lv7)\n        lv16: R.Tensor((1, 64, 56, 56), dtype=\"float32\") = R.nn.relu(lv15)",
+    "annotation_examples": [
+      "R.Tensor((1, 3, 224, 224), dtype=\"float32\")",
+      "R.Tensor((64, 3, 7, 7), dtype=\"float32\")",
+      "R.Tensor((64,), dtype=\"float32\")",
+      "R.Tensor((64,), dtype=\"float32\")",
+      "R.Tensor((64, 64, 3, 3), dtype=\"float32\")",
+      "R.Tensor((64,), dtype=\"float32\")"
+    ]
+  },
+  "gpt2": {
+    "counts": {
+      "relax_ops": 690,
+      "call_tir": 0,
+      "fused_fn_calls": 0,
+      "primfuncs": 0
+    },
+    "relax_op_hist": {
+      "R.reshape": 224,
+      "R.astype": 2,
+      "R.take": 2,
+      "R.arange": 4,
+      "R.add": 112,
+      "R.expand_dims": 10,
+      "R.strided_slice": 3,
+      "R.subtract": 2,
+      "R.concat": 1,
+      "R.not_equal": 1,
+      "R.cumsum": 1,
+      "R.broadcast_to": 50,
+      "R.full": 2,
+      "R.index_tensor": 4,
+      "R.less_equal": 1,
+      "R.bitwise_and": 2,
+      "R.equal": 1,
+      "R.where": 1,
+      "R.nn.layer_norm": 25,
+      "R.matmul": 73,
+      "R.split": 12,
+      "R.permute_dims": 61,
+      "R.multiply": 60,
+      "R.nn.softmax": 12,
+      "R.power": 12,
+      "R.tanh": 12
+    },
+    "relax_ops_total": 690,
+    "n_params": 149,
+    "n_param_elements": 163037184,
+    "excerpt": "        lv49: R.Tensor((1, 128, 768), dtype=\"float32\") = R.nn.layer_norm(lv12, p_m_transformer_h_0_ln_1_weight, p_m_transformer_h_0_ln_1_bias, axes=[-1], epsilon=1.0000000000000001e-05, center=True, scale=True)\n        lv50: R.Tensor((128, 768), dtype=\"float32\") = R.reshape(lv49, R.shape([128, 768]))\n        lv51: R.Tensor((128, 2304), dtype=\"float32\") = R.matmul(lv50, p_m_transformer_h_0_attn_c_attn_weight, out_dtype=\"float32\")\n        lv52: R.Tensor((128, 2304), dtype=\"float32\") = R.add(p_m_transformer_h_0_attn_c_attn_bias, lv51)\n        lv53: R.Tensor((1, 128, 2304), dtype=\"float32\") = R.reshape(lv52, R.shape([1, 128, 2304]))\n        lv54: R.Tuple(R.Tensor((1, 128, 768), dtype=\"float32\"), R.Tensor((1, 128, 768), dtype=\"float32\"), R.Tensor((1, 128, 768), dtype=\"float32\")) = R.split(lv53, indices_or_sections=[768, 1536], axis=2)\n        lv55: R.Tensor((1, 128, 768), dtype=\"float32\") = lv54[0]\n        lv56: R.Tensor((1, 128, 768), dtype=\"float32\") = lv54[1]\n        lv57: R.Tensor((1, 128, 768), dtype=\"float32\") = lv54[2]\n        lv58: R.Tensor((1, 128, 12, 64), dtype=\"float32\") = R.reshape(lv56, R.shape([1, 128, 12, 64]))\n        lv59: R.Tensor((1, 12, 128, 64), dtype=\"float32\") = R.permute_dims(lv58, axes=[0, 2, 1, 3])\n        lv60: R.Tensor((1, 128, 12, 64), dtype=\"float32\") = R.reshape(lv57, R.shape([1, 128, 12, 64]))\n        lv61: R.Tensor((1, 12, 128, 64), dtype=\"float32\") = R.permute_dims(lv60, axes=[0, 2, 1, 3])\n        lv62: R.Tensor((1, 128, 12, 64), dtype=\"float32\") = R.reshape(lv55, R.shape([1, 128, 12, 64]))\n        lv63: R.Tensor((1, 12, 128, 64), dtype=\"float32\") = R.permute_dims(lv62, axes=[0, 2, 1, 3])\n        lv64: R.Tensor((1, 12, 64, 128), dtype=\"float32\") = R.permute_dims(lv59, axes=[0, 1, 3, 2])\n        lv65: R.Tensor((1, 12, 128, 64), dtype=\"float32\") = R.broadcast_to(lv63, R.shape([1, 12, 128, 64]))\n        lv66: R.Tensor((12, 128, 64), dtype=\"float32\") = R.reshape(lv65, R.shape([12, 128, 64]))\n        lv67: R.Tensor((1, 12, 64, 128), dtype=\"float32\") = R.broadcast_to(lv64, R.shape([1, 12, 64, 128]))\n        lv68: R.Tensor((12, 64, 128), dtype=\"float32\") = R.reshape(lv67, R.shape([12, 64, 128]))\n        lv69: R.Tensor((12, 128, 128), dtype=\"float32\") = R.matmul(lv66, lv68, out_dtype=\"float32\")\n        lv70: R.Tensor((1, 12, 128, 128), dtype=\"float32\") = R.reshape(lv69, R.shape([1, 12, 128, 128]))\n        lv71: R.Tensor((1, 12, 128, 128), dtype=\"float32\") = R.multiply(lv70, R.const(0.125, \"float32\"))\n        lv72: R.Tensor((1, 12, 128, 128), dtype=\"float32\") = R.add(lv71, lv48)\n        lv73: R.Tensor((1, 12, 128, 128), dtype=\"float32\") = R.nn.softmax(lv72, axis=-1)\n        lv74: R.Tensor((1, 12, 128, 128), dtype=\"float32\") = R.broadcast_to(lv73, R.shape([1, 12, 128, 128]))\n        lv75: R.Tensor((12, 128, 128), dtype=\"float32\") = R.reshape(lv74, R.shape([12, 128, 128]))\n        lv76: R.Tensor((1, 12, 128, 64), dtype=\"float32\") = R.broadcast_to(lv61, R.shape([1, 12, 128, 64]))\n        lv77: R.Tensor((12, 128, 64), dtype=\"float32\") = R.reshape(lv76, R.shape([12, 128, 64]))\n        lv78: R.Tensor((12, 128, 64), dtype=\"float32\") = R.matmul(lv75, lv77, out_dtype=\"float32\")\n        lv79: R.Tensor((1, 12, 128, 64), dtype=\"float32\") = R.reshape(lv78, R.shape([1, 12, 128, 64]))\n        lv80: R.Tensor((1, 128, 12, 64), dtype=\"float32\") = R.permute_dims(lv79, axes=[0, 2, 1, 3])\n        lv81: R.Tensor((1, 128, 768), dtype=\"float32\") = R.reshape(lv80, R.shape([1, 128, 768]))\n        lv82: R.Tensor((128, 768), dtype=\"float32\") = R.reshape(lv81, R.shape([128, 768]))\n        lv83: R.Tensor((128, 768), dtype=\"float32\") = R.matmul(lv82, p_m_transformer_h_0_attn_c_proj_weight, out_dtype=\"float32\")\n        lv84: R.Tensor((128, 768), dtype=\"float32\") = R.add(p_m_transformer_h_0_attn_c_proj_bias, lv83)\n        lv85: R.Tensor((1, 128, 768), dtype=\"float32\") = R.reshape(lv84, R.shape([1, 128, 768]))\n        lv86: R.Tensor((1, 128, 768), dtype=\"float32\") = R.add(lv85, lv12)\n        lv87: R.Tensor((1, 128, 768), dtype=\"float32\") = R.nn.layer_norm(lv86, p_m_transformer_h_0_ln_2_weight, p_m_transformer_h_0_ln_2_bias, axes=[-1], epsilon=1.0000000000000001e-05, center=True, scale=True)\n        lv88: R.Tensor((128, 768), dtype=\"float32\") = R.reshape(lv87, R.shape([128, 768]))\n        lv89: R.Tensor((128, 3072), dtype=\"float32\") = R.matmul(lv88, p_m_transformer_h_0_mlp_c_fc_weight, out_dtype=\"float32\")\n        lv90: R.Tensor((128, 3072), dtype=\"float32\") = R.add(p_m_transformer_h_0_mlp_c_fc_bias, lv89)\n        lv91: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.reshape(lv90, R.shape([1, 128, 3072]))\n        lv92: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.multiply(lv91, R.const(0.5, \"float32\"))\n        lv93: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.power(lv91, R.const(3.0, \"float32\"))\n        lv94: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.multiply(lv93, R.const(0.044714998453855515, \"float32\"))\n        lv95: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.add(lv91, lv94)\n        lv96: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.multiply(lv95, R.const(0.79788458347320557, \"float32\"))\n        lv97: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.tanh(lv96)\n        lv98: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.add(lv97, R.const(1.0, \"float32\"))\n        lv99: R.Tensor((1, 128, 3072), dtype=\"float32\") = R.multiply(lv92, lv98)\n        lv100: R.Tensor((128, 3072), dtype=\"float32\") = R.reshape(lv99, R.shape([128, 3072]))\n        lv101: R.Tensor((128, 768), dtype=\"float32\") = R.matmul(lv100, p_m_transformer_h_0_mlp_c_proj_weight, out_dtype=\"float32\")\n        lv102: R.Tensor((128, 768), dtype=\"float32\") = R.add(p_m_transformer_h_0_mlp_c_proj_bias, lv101)\n        lv103: R.Tensor((1, 128, 768), dtype=\"float32\") = R.reshape(lv102, R.shape([1, 128, 768]))\n        lv104: R.Tensor((1, 128, 768), dtype=\"float32\") = R.add(lv86, lv103)",
+    "annotation_examples": [
+      "R.Tensor((1, 128), dtype=\"int64\")",
+      "R.Tensor((50257, 768), dtype=\"float32\")",
+      "R.Tensor((1024, 768), dtype=\"float32\")",
+      "R.Tensor((768,), dtype=\"float32\")",
+      "R.Tensor((768,), dtype=\"float32\")",
+      "R.Tensor((768, 2304), dtype=\"float32\")"
+    ]
+  }
+}

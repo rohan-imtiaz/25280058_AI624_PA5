@@ -1,0 +1,1750 @@
+{
+  "gpt2": {
+    "quantize_seconds": 1.0829229900000428,
+    "recipe": "dynamic_wi8_afp32",
+    "fp32": {
+      "size_mb": 495.22614,
+      "latency_xnnpack": {
+        "median_ms": 278.1969274999483,
+        "min_ms": 273.99690399988685,
+        "max_ms": 290.2285969998957
+      },
+      "hist": {
+        "CAST": 1,
+        "RESHAPE": 185,
+        "EMBEDDING_LOOKUP": 1,
+        "ADD": 88,
+        "SELECT_V2": 1,
+        "MEAN": 50,
+        "SQUARED_DIFFERENCE": 25,
+        "RSQRT": 25,
+        "MUL": 63,
+        "SUB": 25,
+        "FULLY_CONNECTED": 49,
+        "SLICE": 36,
+        "TRANSPOSE": 48,
+        "BATCH_MATMUL": 24,
+        "SOFTMAX": 12,
+        "GELU": 12
+      },
+      "total_ops": 645,
+      "tensor_dtypes": {
+        "int64": 1,
+        "float32": 845,
+        "int32": 117,
+        "bool": 1
+      },
+      "tensor_elements_by_dtype": {
+        "int64": 128,
+        "float32": 192327428,
+        "int32": 551,
+        "bool": 16384
+      }
+    },
+    "int8": {
+      "size_mb": 126.225728,
+      "latency_xnnpack": {
+        "median_ms": 294.3255610000506,
+        "min_ms": 290.57905900026526,
+        "max_ms": 320.5064260000654
+      },
+      "hist": {
+        "CAST": 1,
+        "RESHAPE": 185,
+        "EMBEDDING_LOOKUP": 1,
+        "ADD": 88,
+        "SELECT_V2": 1,
+        "MEAN": 50,
+        "SQUARED_DIFFERENCE": 25,
+        "RSQRT": 25,
+        "MUL": 63,
+        "SUB": 25,
+        "FULLY_CONNECTED": 49,
+        "SLICE": 36,
+        "TRANSPOSE": 48,
+        "BATCH_MATMUL": 24,
+        "SOFTMAX": 12,
+        "GELU": 12
+      },
+      "total_ops": 645,
+      "tensor_dtypes": {
+        "int64": 1,
+        "float32": 845,
+        "int8": 98,
+        "int32": 264,
+        "bool": 1
+      },
+      "tensor_elements_by_dtype": {
+        "int64": 128,
+        "float32": 68801668,
+        "int8": 131887872,
+        "int32": 17189752,
+        "bool": 16384
+      },
+      "benchmark_model": {
+        "delegation": "Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 13 delegate kernels.",
+        "partitions": 13,
+        "avg_inference_us": 311557.0,
+        "run_order": [
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 90.338,
+            "pct": 29.066,
+            "times": 1.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:18"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.018,
+            "pct": 0.006,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):17"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.009,
+            "pct": 0.003,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):16"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.008,
+            "pct": 0.003,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):15"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.23,
+            "pct": 0.396,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_11/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:627"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.211,
+            "pct": 0.39,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_10/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:575"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.195,
+            "pct": 0.384,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_9/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:523"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.198,
+            "pct": 0.385,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_8/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:471"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.222,
+            "pct": 0.393,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_7/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:419"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.184,
+            "pct": 0.381,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_6/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:367"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.203,
+            "pct": 0.387,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_5/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:315"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.266,
+            "pct": 0.407,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_4/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:263"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.247,
+            "pct": 0.401,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_3/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:211"
+          },
+          {
+            "type": "CAST",
+            "avg_ms": 0.002,
+            "pct": 0.001,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/torch.nn.modules.sparse.Embedding_wte;1]:0"
+          },
+          {
+            "type": "RESHAPE",
+            "avg_ms": 0.001,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/torch.nn.modules.sparse.Embedding_wte;2]:1"
+          },
+          {
+            "type": "EMBEDDING_LOOKUP",
+            "avg_ms": 0.088,
+            "pct": 0.028,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/torch.nn.modules.sparse.Embedding_wte;3]:2"
+          },
+          {
+            "type": "SELECT_V2",
+            "avg_ms": 0.036,
+            "pct": 0.012,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer;3]:5"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.074,
+            "pct": 0.024,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):0"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.057,
+            "pct": 0.018,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):1"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.014,
+            "pct": 0.004,
+            "times": 1.0,
+            "name": "Delegate/Mean (ND) Mean:2"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):3"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.028,
+            "pct": 0.009,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):4"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.008,
+            "pct": 0.003,
+            "times": 1.0,
+            "name": "Delegate/Mean (ND) Mean:5"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.003,
+            "pct": 0.001,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):6"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):7"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):8"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.005,
+            "times": 13.0,
+            "name": "Delegate/Binary Elementwise (ND):9"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):10"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.01,
+            "pct": 0.003,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):11"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.001,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):12"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.013,
+            "pct": 0.004,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):13"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.018,
+            "pct": 0.006,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):14"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 4.159,
+            "pct": 1.338,
+            "times": 1.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:15"
+          },
+          {
+            "type": "Slice (ND, X32)",
+            "avg_ms": 0.038,
+            "pct": 0.012,
+            "times": 1.0,
+            "name": "Delegate/Slice (ND, X32):16"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.202,
+            "pct": 0.387,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_2/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:159"
+          },
+          {
+            "type": "Slice (ND, X32)",
+            "avg_ms": 0.035,
+            "pct": 0.135,
+            "times": 12.0,
+            "name": "Delegate/Slice (ND, X32):17"
+          },
+          {
+            "type": "Slice (ND, X32)",
+            "avg_ms": 0.031,
+            "pct": 0.119,
+            "times": 12.0,
+            "name": "Delegate/Slice (ND, X32):18"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):19"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 12.0,
+            "name": "Delegate/Copy (NC, X32):20"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.039,
+            "pct": 0.013,
+            "times": 1.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:21"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):22"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.024,
+            "pct": 0.008,
+            "times": 1.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:23"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.025,
+            "pct": 0.098,
+            "times": 12.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:24"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):25"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 12.0,
+            "name": "Delegate/Copy (NC, X32):26"
+          },
+          {
+            "type": "Batch Matrix Multiply (NC, F32) GEMM",
+            "avg_ms": 0.256,
+            "pct": 0.082,
+            "times": 1.0,
+            "name": "Delegate/Batch Matrix Multiply (NC, F32) GEMM:27"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.016,
+            "pct": 0.005,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):28"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.013,
+            "pct": 0.052,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):29"
+          },
+          {
+            "type": "Softmax (NC, F32)",
+            "avg_ms": 0.1,
+            "pct": 0.032,
+            "times": 1.0,
+            "name": "Delegate/Softmax (NC, F32):30"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):31"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 12.0,
+            "name": "Delegate/Copy (NC, X32):32"
+          },
+          {
+            "type": "Batch Matrix Multiply (NC, F32) GEMM",
+            "avg_ms": 0.25,
+            "pct": 0.081,
+            "times": 1.0,
+            "name": "Delegate/Batch Matrix Multiply (NC, F32) GEMM:33"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):34"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.027,
+            "pct": 0.009,
+            "times": 1.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:35"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):36"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.018,
+            "pct": 0.006,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):37"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 1.371,
+            "pct": 0.441,
+            "times": 1.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:38"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.044,
+            "pct": 0.014,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):39"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.008,
+            "pct": 0.003,
+            "times": 1.0,
+            "name": "Delegate/Mean (ND) Mean:40"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):41"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.013,
+            "pct": 0.004,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):42"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.007,
+            "pct": 0.002,
+            "times": 1.0,
+            "name": "Delegate/Mean (ND) Mean:43"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.002,
+            "pct": 0.001,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):44"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):45"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):46"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.005,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):47"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):48"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.009,
+            "pct": 0.003,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):49"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Copy (NC, X32):50"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.007,
+            "pct": 0.002,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):51"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.015,
+            "pct": 0.005,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):52"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 5.443,
+            "pct": 1.751,
+            "times": 1.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:53"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.212,
+            "pct": 0.39,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:55"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.141,
+            "pct": 0.546,
+            "times": 12.0,
+            "name": "Delegate/Convert (NC, F32, QD8):0"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 5.204,
+            "pct": 20.094,
+            "times": 12.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:1"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.043,
+            "pct": 0.166,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):2"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.009,
+            "pct": 0.035,
+            "times": 12.0,
+            "name": "Delegate/Mean (ND) Mean:3"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.001,
+            "times": 12.0,
+            "name": "Delegate/Copy (NC, X32):4"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.025,
+            "pct": 0.096,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):5"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.007,
+            "pct": 0.027,
+            "times": 12.0,
+            "name": "Delegate/Mean (ND) Mean:6"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.002,
+            "pct": 0.007,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):7"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.0,
+            "pct": 0.001,
+            "times": 12.0,
+            "name": "Delegate/Unary Elementwise (NC):8"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.005,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):10"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 12.0,
+            "name": "Delegate/Copy (NC, X32):11"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.01,
+            "pct": 0.037,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):12"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 12.0,
+            "name": "Delegate/Copy (NC, X32):13"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.008,
+            "pct": 0.032,
+            "times": 12.0,
+            "name": "Delegate/Binary Elementwise (ND):14"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.016,
+            "pct": 0.055,
+            "times": 11.0,
+            "name": "Delegate/Convert (NC, F32, QD8):15"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 3.993,
+            "pct": 14.134,
+            "times": 11.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:16"
+          },
+          {
+            "type": "Slice (ND, X32)",
+            "avg_ms": 0.039,
+            "pct": 0.138,
+            "times": 11.0,
+            "name": "Delegate/Slice (ND, X32):19"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):21"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.037,
+            "pct": 0.132,
+            "times": 11.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:22"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):23"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.027,
+            "pct": 0.095,
+            "times": 11.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:25"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):27"
+          },
+          {
+            "type": "Batch Matrix Multiply (NC, F32) GEMM",
+            "avg_ms": 0.242,
+            "pct": 0.858,
+            "times": 11.0,
+            "name": "Delegate/Batch Matrix Multiply (NC, F32) GEMM:28"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.019,
+            "pct": 0.069,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):30"
+          },
+          {
+            "type": "Softmax (NC, F32)",
+            "avg_ms": 0.1,
+            "pct": 0.354,
+            "times": 11.0,
+            "name": "Delegate/Softmax (NC, F32):31"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):33"
+          },
+          {
+            "type": "Batch Matrix Multiply (NC, F32) GEMM",
+            "avg_ms": 0.244,
+            "pct": 0.863,
+            "times": 11.0,
+            "name": "Delegate/Batch Matrix Multiply (NC, F32) GEMM:34"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):35"
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.023,
+            "pct": 0.081,
+            "times": 11.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:36"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):37"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.016,
+            "pct": 0.055,
+            "times": 11.0,
+            "name": "Delegate/Convert (NC, F32, QD8):38"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 1.334,
+            "pct": 4.722,
+            "times": 11.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:39"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.042,
+            "pct": 0.149,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):40"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.008,
+            "pct": 0.03,
+            "times": 11.0,
+            "name": "Delegate/Mean (ND) Mean:41"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.001,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):42"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.011,
+            "pct": 0.04,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):43"
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "avg_ms": 0.007,
+            "pct": 0.026,
+            "times": 11.0,
+            "name": "Delegate/Mean (ND) Mean:44"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.004,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):45"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Unary Elementwise (NC):46"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.001,
+            "pct": 0.004,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):48"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):49"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.009,
+            "pct": 0.033,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):50"
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 11.0,
+            "name": "Delegate/Copy (NC, X32):51"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.008,
+            "pct": 0.028,
+            "times": 11.0,
+            "name": "Delegate/Binary Elementwise (ND):52"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.014,
+            "pct": 0.05,
+            "times": 11.0,
+            "name": "Delegate/Convert (NC, F32, QD8):53"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 5.348,
+            "pct": 18.927,
+            "times": 11.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:54"
+          },
+          {
+            "type": "GELU",
+            "avg_ms": 1.197,
+            "pct": 0.385,
+            "times": 1.0,
+            "name": "[__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_0/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;;__main__.GPT2Logits/transformers.models.gpt2.modeling_gpt2.GPT2LMHeadModel_m/transformers.models.gpt2.modeling_gpt2.GPT2Model_transformer/transformers.models.gpt2.modeling_gpt2.GPT2Block_1/transformers.models.gpt2.modeling_gpt2.GPT2MLP_mlp/transformers.activations.NewGELUActivation_act;]:107"
+          }
+        ],
+        "by_type": [
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "count": 8.0,
+            "avg_ms": 281.192,
+            "pct": 90.486,
+            "times": 49.0
+          },
+          {
+            "type": "GELU",
+            "count": 12.0,
+            "avg_ms": 14.562,
+            "pct": 4.686,
+            "times": 12.0
+          },
+          {
+            "type": "Batch Matrix Multiply (NC, F32) GEMM",
+            "count": 4.0,
+            "avg_ms": 5.854,
+            "pct": 1.884,
+            "times": 24.0
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "count": 31.0,
+            "avg_ms": 2.484,
+            "pct": 0.799,
+            "times": 201.0
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "count": 8.0,
+            "avg_ms": 2.26,
+            "pct": 0.727,
+            "times": 49.0
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "count": 7.0,
+            "avg_ms": 1.349,
+            "pct": 0.434,
+            "times": 48.0
+          },
+          {
+            "type": "Slice (ND, X32)",
+            "count": 4.0,
+            "avg_ms": 1.253,
+            "pct": 0.403,
+            "times": 36.0
+          },
+          {
+            "type": "Softmax (NC, F32)",
+            "count": 2.0,
+            "avg_ms": 1.199,
+            "pct": 0.386,
+            "times": 12.0
+          },
+          {
+            "type": "Mean (ND) Mean",
+            "count": 8.0,
+            "avg_ms": 0.401,
+            "pct": 0.129,
+            "times": 50.0
+          },
+          {
+            "type": "EMBEDDING_LOOKUP",
+            "count": 1.0,
+            "avg_ms": 0.087,
+            "pct": 0.028,
+            "times": 1.0
+          },
+          {
+            "type": "Copy (NC, X32)",
+            "count": 28.0,
+            "avg_ms": 0.076,
+            "pct": 0.024,
+            "times": 184.0
+          },
+          {
+            "type": "SELECT_V2",
+            "count": 1.0,
+            "avg_ms": 0.036,
+            "pct": 0.012,
+            "times": 1.0
+          },
+          {
+            "type": "CAST",
+            "count": 1.0,
+            "avg_ms": 0.002,
+            "pct": 0.001,
+            "times": 1.0
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "count": 4.0,
+            "avg_ms": 0.001,
+            "pct": 0.0,
+            "times": 25.0
+          },
+          {
+            "type": "RESHAPE",
+            "count": 1.0,
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0
+          }
+        ],
+        "top5_by_type": [
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "count": 8.0,
+            "avg_ms": 281.192,
+            "pct": 90.486,
+            "times": 49.0
+          },
+          {
+            "type": "GELU",
+            "count": 12.0,
+            "avg_ms": 14.562,
+            "pct": 4.686,
+            "times": 12.0
+          },
+          {
+            "type": "Batch Matrix Multiply (NC, F32) GEMM",
+            "count": 4.0,
+            "avg_ms": 5.854,
+            "pct": 1.884,
+            "times": 24.0
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "count": 31.0,
+            "avg_ms": 2.484,
+            "pct": 0.799,
+            "times": 201.0
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "count": 8.0,
+            "avg_ms": 2.26,
+            "pct": 0.727,
+            "times": 49.0
+          }
+        ],
+        "fallback_ops": {
+          "GELU": 12,
+          "CAST": 1,
+          "RESHAPE": 1,
+          "EMBEDDING_LOOKUP": 1,
+          "SELECT_V2": 1
+        },
+        "delegate_nodes_in_run_order": 0,
+        "problems": [],
+        "extra_flags": "--warmup_runs=10 --num_runs=20"
+      }
+    },
+    "perplexity": {
+      "pytorch": 64.77207406667739,
+      "fp32": 64.77204733706671,
+      "int8": 99.54524783774009,
+      "n_windows": 50,
+      "n_tokens_scored": 6350
+    }
+  },
+  "resnet18": {
+    "quantize_seconds": 0.09615499800020189,
+    "recipe": "dynamic_wi8_afp32",
+    "fp32": {
+      "size_mb": 46.77672,
+      "latency_xnnpack": {
+        "median_ms": 35.440805500229544,
+        "min_ms": 34.325021999848104,
+        "max_ms": 69.37519799976144
+      },
+      "hist": {
+        "TRANSPOSE": 1,
+        "PAD": 4,
+        "CONV_2D": 20,
+        "PADV2": 1,
+        "MAX_POOL_2D": 1,
+        "ADD": 8,
+        "SUM": 1,
+        "FULLY_CONNECTED": 1
+      },
+      "total_ops": 37,
+      "tensor_dtypes": {
+        "float32": 102,
+        "int32": 6,
+        "int64": 1
+      },
+      "tensor_elements_by_dtype": {
+        "float32": 27978237,
+        "int32": 28,
+        "int64": 8
+      }
+    },
+    "int8": {
+      "size_mb": 11.810208,
+      "latency_xnnpack": {
+        "median_ms": 43.27994050026973,
+        "min_ms": 42.55748499963374,
+        "max_ms": 45.38813399994979
+      },
+      "hist": {
+        "TRANSPOSE": 1,
+        "PAD": 4,
+        "CONV_2D": 20,
+        "PADV2": 1,
+        "MAX_POOL_2D": 1,
+        "ADD": 8,
+        "SUM": 1,
+        "FULLY_CONNECTED": 1
+      },
+      "total_ops": 37,
+      "tensor_dtypes": {
+        "float32": 82,
+        "int8": 62,
+        "int32": 69,
+        "int64": 1
+      },
+      "tensor_elements_by_dtype": {
+        "float32": 5209581,
+        "int8": 28604076,
+        "int32": 2567708,
+        "int64": 8
+      },
+      "benchmark_model": {
+        "delegation": "Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 2 delegate kernels.",
+        "partitions": 2,
+        "avg_inference_us": 41824.8,
+        "run_order": [
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "avg_ms": 0.122,
+            "pct": 0.292,
+            "times": 1.0,
+            "name": "Delegate/Transpose (ND, X32) Transpose:0"
+          },
+          {
+            "type": "Constant Pad (ND, X32)",
+            "avg_ms": 0.754,
+            "pct": 1.807,
+            "times": 1.0,
+            "name": "Delegate/Constant Pad (ND, X32):1"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.078,
+            "pct": 0.187,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):2"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 7.913,
+            "pct": 18.964,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:3"
+          },
+          {
+            "type": "PADV2",
+            "avg_ms": 0.644,
+            "pct": 1.544,
+            "times": 1.0,
+            "name": "[torchvision.models.resnet.ResNet/torch.nn.modules.pooling.MaxPool2d_maxpool;1]:3"
+          },
+          {
+            "type": "Max Pooling (NHWC, F32)",
+            "avg_ms": 0.202,
+            "pct": 0.485,
+            "times": 1.0,
+            "name": "Delegate/Max Pooling (NHWC, F32):0"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.096,
+            "pct": 0.231,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):1"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.136,
+            "pct": 5.119,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:2"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.067,
+            "pct": 0.16,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):3"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.113,
+            "pct": 5.064,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:4"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.031,
+            "pct": 0.074,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):5"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.049,
+            "pct": 0.118,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):6"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.072,
+            "pct": 0.173,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):7"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.115,
+            "pct": 5.07,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:8"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.072,
+            "pct": 0.172,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):9"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.053,
+            "pct": 4.919,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:10"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.037,
+            "pct": 0.088,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):11"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.036,
+            "pct": 0.087,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):12"
+          },
+          {
+            "type": "Constant Pad (ND, X32)",
+            "avg_ms": 0.073,
+            "pct": 0.175,
+            "times": 1.0,
+            "name": "Delegate/Constant Pad (ND, X32):13"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.068,
+            "pct": 0.162,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):14"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.046,
+            "pct": 2.507,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:15"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.028,
+            "pct": 0.068,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):16"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.009,
+            "pct": 4.815,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:17"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.068,
+            "pct": 0.163,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):18"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 0.153,
+            "pct": 0.366,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:19"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.019,
+            "pct": 0.045,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):20"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.011,
+            "pct": 0.027,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):21"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.03,
+            "pct": 0.071,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):22"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.978,
+            "pct": 4.741,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:23"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.028,
+            "pct": 0.068,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):24"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.975,
+            "pct": 4.734,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:25"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.015,
+            "pct": 0.037,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):26"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.022,
+            "pct": 0.052,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):27"
+          },
+          {
+            "type": "Constant Pad (ND, X32)",
+            "avg_ms": 0.028,
+            "pct": 0.067,
+            "times": 1.0,
+            "name": "Delegate/Constant Pad (ND, X32):28"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.034,
+            "pct": 0.082,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):29"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.006,
+            "pct": 2.412,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:30"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.015,
+            "pct": 0.036,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):31"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.99,
+            "pct": 4.768,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:32"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.036,
+            "pct": 0.086,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):33"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 0.134,
+            "pct": 0.32,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:34"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.006,
+            "pct": 0.013,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):35"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.005,
+            "pct": 0.013,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):36"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.015,
+            "pct": 0.037,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):37"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.992,
+            "pct": 4.774,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:38"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.016,
+            "pct": 0.038,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):39"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.999,
+            "pct": 4.79,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:40"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.009,
+            "pct": 0.022,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):41"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.013,
+            "pct": 0.032,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):42"
+          },
+          {
+            "type": "Constant Pad (ND, X32)",
+            "avg_ms": 0.013,
+            "pct": 0.032,
+            "times": 1.0,
+            "name": "Delegate/Constant Pad (ND, X32):43"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.02,
+            "pct": 0.048,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):44"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 1.153,
+            "pct": 2.764,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:45"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.008,
+            "pct": 0.019,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):46"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.305,
+            "pct": 5.524,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:47"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.018,
+            "pct": 0.044,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):48"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 0.147,
+            "pct": 0.351,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:49"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.004,
+            "pct": 0.01,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):50"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.004,
+            "pct": 0.01,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):51"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.009,
+            "pct": 0.022,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):52"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.294,
+            "pct": 5.498,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:53"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.009,
+            "pct": 0.021,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):54"
+          },
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "avg_ms": 2.279,
+            "pct": 5.463,
+            "times": 1.0,
+            "name": "Delegate/Convolution (NHWC, QD8, F32, QC8W) IGEMM:55"
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "avg_ms": 0.007,
+            "pct": 0.018,
+            "times": 1.0,
+            "name": "Delegate/Binary Elementwise (ND):56"
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "avg_ms": 0.004,
+            "pct": 0.009,
+            "times": 1.0,
+            "name": "Delegate/Unary Elementwise (NC):57"
+          },
+          {
+            "type": "Sum (ND) Mean",
+            "avg_ms": 0.007,
+            "pct": 0.016,
+            "times": 1.0,
+            "name": "Delegate/Sum (ND) Mean:58"
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "avg_ms": 0.0,
+            "pct": 0.0,
+            "times": 1.0,
+            "name": "Delegate/Convert (NC, F32, QD8):59"
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "avg_ms": 0.033,
+            "pct": 0.078,
+            "times": 1.0,
+            "name": "Delegate/Fully Connected (NC, QD8, F32, QC8W) GEMM:60"
+          }
+        ],
+        "by_type": [
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "count": 20.0,
+            "avg_ms": 38.781,
+            "pct": 93.013,
+            "times": 20.0
+          },
+          {
+            "type": "Constant Pad (ND, X32)",
+            "count": 4.0,
+            "avg_ms": 0.867,
+            "pct": 2.079,
+            "times": 4.0
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "count": 21.0,
+            "avg_ms": 0.775,
+            "pct": 1.859,
+            "times": 21.0
+          },
+          {
+            "type": "PADV2",
+            "count": 1.0,
+            "avg_ms": 0.644,
+            "pct": 1.545,
+            "times": 1.0
+          },
+          {
+            "type": "Max Pooling (NHWC, F32)",
+            "count": 1.0,
+            "avg_ms": 0.202,
+            "pct": 0.484,
+            "times": 1.0
+          },
+          {
+            "type": "Unary Elementwise (NC)",
+            "count": 8.0,
+            "avg_ms": 0.142,
+            "pct": 0.341,
+            "times": 8.0
+          },
+          {
+            "type": "Binary Elementwise (ND)",
+            "count": 8.0,
+            "avg_ms": 0.124,
+            "pct": 0.297,
+            "times": 8.0
+          },
+          {
+            "type": "Transpose (ND, X32) Transpose",
+            "count": 1.0,
+            "avg_ms": 0.121,
+            "pct": 0.29,
+            "times": 1.0
+          },
+          {
+            "type": "Fully Connected (NC, QD8, F32, QC8W) GEMM",
+            "count": 1.0,
+            "avg_ms": 0.032,
+            "pct": 0.077,
+            "times": 1.0
+          },
+          {
+            "type": "Sum (ND) Mean",
+            "count": 1.0,
+            "avg_ms": 0.006,
+            "pct": 0.014,
+            "times": 1.0
+          }
+        ],
+        "top5_by_type": [
+          {
+            "type": "Convolution (NHWC, QD8, F32, QC8W) IGEMM",
+            "count": 20.0,
+            "avg_ms": 38.781,
+            "pct": 93.013,
+            "times": 20.0
+          },
+          {
+            "type": "Constant Pad (ND, X32)",
+            "count": 4.0,
+            "avg_ms": 0.867,
+            "pct": 2.079,
+            "times": 4.0
+          },
+          {
+            "type": "Convert (NC, F32, QD8)",
+            "count": 21.0,
+            "avg_ms": 0.775,
+            "pct": 1.859,
+            "times": 21.0
+          },
+          {
+            "type": "PADV2",
+            "count": 1.0,
+            "avg_ms": 0.644,
+            "pct": 1.545,
+            "times": 1.0
+          },
+          {
+            "type": "Max Pooling (NHWC, F32)",
+            "count": 1.0,
+            "avg_ms": 0.202,
+            "pct": 0.484,
+            "times": 1.0
+          }
+        ],
+        "fallback_ops": {
+          "PADV2": 1
+        },
+        "delegate_nodes_in_run_order": 0,
+        "problems": [],
+        "extra_flags": "--warmup_runs=10 --num_runs=20"
+      }
+    },
+    "accuracy": {
+      "n_images": 200,
+      "top1_agreement_int8_vs_fp32": 0.985,
+      "top1_agreement_fp32_vs_pytorch": 1.0,
+      "max_abs_logit_diff_int8_vs_fp32": 0.7717399597167969,
+      "imagenette_top1_fp32": 0.72,
+      "imagenette_top1_int8": 0.72
+    }
+  }
+}

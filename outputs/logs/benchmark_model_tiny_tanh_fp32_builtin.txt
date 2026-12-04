@@ -1,0 +1,74 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [2]
+INFO: Graph: [/kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [0]
+INFO: Loaded model /kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite
+INFO: The input model file size (MB): 0.00404
+INFO: Initialized session in 0.715ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=23485 first=112 curr=20 min=20 max=191 avg=20.9857 std=3 p5=20 median=20 p95=25
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=32965 first=74 curr=25 min=23 max=241 avg=24.9812 std=4 p5=24 median=24 p95=30
+
+INFO: Inference timings in us: Init: 715, First inference: 112, Warmup (avg): 20.9857, Inference (avg): 24.9812
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=2.45312 overall=3.44922
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	    0.030	    0.030	100.000%	100.000%	     0.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	    0.030	    0.030	100.000%	100.000%	     0.000	        1	AllocateTensors/0
+
+Number of nodes executed: 1
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                         AllocateTensors	        1	     0.030	   100.000%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=1 curr=30
+Memory (bytes): count=0
+1 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                               TRANSPOSE	    0.005	    0.003	 13.913%	 13.913%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh/torch.nn.modules.conv.Conv2d_conv;1]:0
+	                                 CONV_2D	    0.042	    0.013	 59.784%	 73.697%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh;;pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh/torch.nn.modules.conv.Conv2d_conv;1]:1
+	                               TRANSPOSE	    0.003	    0.002	 10.244%	 83.941%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh;1]:2
+	                                     SUM	    0.006	    0.003	 13.948%	 97.889%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh;2]:3
+	                         FULLY_CONNECTED	    0.001	    0.000	  1.314%	 99.202%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh/torch.nn.modules.linear.Linear_fc;2]:4
+	                                    GELU	    0.000	    0.000	  0.798%	100.000%	     0.000	        1	[serving_default_output_0_output]:5
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                                 CONV_2D	    0.042	    0.013	 59.784%	 59.784%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh;;pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh/torch.nn.modules.conv.Conv2d_conv;1]:1
+	                                     SUM	    0.006	    0.003	 13.948%	 73.732%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh;2]:3
+	                               TRANSPOSE	    0.005	    0.003	 13.913%	 87.645%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh/torch.nn.modules.conv.Conv2d_conv;1]:0
+	                               TRANSPOSE	    0.003	    0.002	 10.244%	 97.889%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh;1]:2
+	                         FULLY_CONNECTED	    0.001	    0.000	  1.314%	 99.202%	     0.000	        1	[pa5_pipeline.tasks_litert.tutorial_checks.<locals>.TinyNetTanh/torch.nn.modules.linear.Linear_fc;2]:4
+	                                    GELU	    0.000	    0.000	  0.798%	100.000%	     0.000	        1	[serving_default_output_0_output]:5
+
+Number of nodes executed: 6
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                                 CONV_2D	        1	     0.012	    66.667%	    66.667%	     0.000	        1
+	                               TRANSPOSE	        2	     0.004	    22.222%	    88.889%	     0.000	        2
+	                                     SUM	        1	     0.002	    11.111%	   100.000%	     0.000	        1
+	                                    GELU	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+	                         FULLY_CONNECTED	        1	     0.000	     0.000%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=32965 first=57 curr=21 min=18 max=235 avg=21.3382 std=3
+Memory (bytes): count=0
+6 nodes observed
+
+
+

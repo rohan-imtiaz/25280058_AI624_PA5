@@ -1,0 +1,1171 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 15:26:22 job litert (session litert, mode full): executing the tutorial notebook
+[PROGRESS] 15:26:22 tutorial [litert] cell 2: Configuration
+[PROGRESS] 15:26:22 tutorial cell 2 took 0s
+[PROGRESS] 15:26:22 tutorial [litert] cell 4: Helpers (run in every session)
+Platform: kaggle, session: litert, python: /tmp/ai624_venvs/litert/bin/python, CPUs usable: [0, 1, 2, 3]
+[PROGRESS] 15:26:22 tutorial cell 4 took 0s
+[PROGRESS] 15:26:22 tutorial [litert] cell 6: Install (run before importing torch)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 15:28:19 tutorial cell 6 took 117s
+[PROGRESS] 15:28:19 tutorial [litert] cell 8: Working directory
+WORK:    /kaggle/working/ai624_a5
+SCRATCH: /tmp/ai624_scratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  1.2G   19G   6% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+
+[PROGRESS] 15:28:19 tutorial cell 8 took 0s
+[PROGRESS] 15:28:19 tutorial [litert] cell 10: def env_report():
+session: litert
+python: 3.13.18
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+vcpus: 4
+threads used: 2
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4399.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                     
+[PASS] C1 environment report: kaggle, 4 vCPUs, GPU present: False
+[PROGRESS] 15:28:19 tutorial cell 10 took 0s
+[PROGRESS] 15:28:19 tutorial [litert] cell 12: import numpy as np
+[PASS] C2 evaluation data: images (200, 3, 224, 224), windows (50, 128)
+[PROGRESS] 15:28:20 tutorial cell 12 took 1s
+[PROGRESS] 15:28:20 tutorial [litert] cell 14: if SESSION in ('tvm', 'litert'):
+Failed to load /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_cutlass_90a.abi3.so: Could not load this library: /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_cutlass_90a.abi3.so
+Failed to load /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so: Could not load this library: /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so
+W1201 15:28:25.455000 604 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1201 15:28:25.509000 604 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1624.58it/s]
+[PASS] C3 ResNet-18 export: max abs diff 0.00e+00
+[PASS] C4 GPT-2 export: max abs diff 0.00e+00
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+
+ResNet-18: 69 operator nodes as exported, 91 after run_decompositions()
+     20  aten.conv2d.default
+     20  aten.batch_norm.default
+     17  aten.relu_.default
+      8  aten.add_.Tensor
+      1  aten.max_pool2d.default
+      1  aten.adaptive_avg_pool2d.default
+      1  aten.flatten.using_ints
+      1  aten.linear.default
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+
+GPT-2: 618 operator nodes as exported, 763 after run_decompositions()
+    134  aten.view.default
+     64  aten.add.Tensor
+     60  aten.transpose.int
+     60  aten.mul.Tensor
+     48  aten.addmm.default
+     37  aten.dropout.default
+     36  <built-in function getitem>
+     25  aten.layer_norm.default
+     24  aten.matmul.default
+     15  aten._assert_tensor_metadata.default
+[PROGRESS] 15:28:34 tutorial cell 14 took 14s
+[PROGRESS] 15:28:34 tutorial [litert] cell 16: if SESSION in ('tvm', 'litert'):
+Saved:
+  /kaggle/working/ai624_a5/models/resnet18.pt2  (47.6 MB)
+  /kaggle/working/ai624_a5/models/gpt2.pt2  (499.1 MB)
+
+On your own computer:
+  pip install ai-edge-model-explorer==0.1.34 torch==2.13.0
+  model-explorer resnet18.pt2 gpt2.pt2
+[PROGRESS] 15:28:37 tutorial cell 16 took 4s
+[PROGRESS] 15:28:37 tutorial [litert] cell 18: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 15:28:37 tutorial cell 18 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 20: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 20 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 23: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 23 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 25: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 25 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 27: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 27 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 29: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 29 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 31: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 31 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 33: if SESSION == 'tvm' and RUN_TUNING:
+[PROGRESS] 15:28:37 tutorial cell 33 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 35: if SESSION == 'tvm':
+[PROGRESS] 15:28:37 tutorial cell 35 took 0s
+[PROGRESS] 15:28:37 tutorial [litert] cell 38: if SESSION == 'litert':
+[PASS] L1 imports and versions: {'ai-edge-litert': '2.2.0', 'litert-torch': '0.9.4', 'ai-edge-quantizer': '0.9.0'}
+[PROGRESS] 15:28:39 tutorial cell 38 took 1s
+[PROGRESS] 15:28:39 tutorial [litert] cell 40: if SESSION == 'litert':
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ FAIL] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ FAIL] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:01) [ FAIL] LiteRT-Torch Convert
+Traceback (most recent call last):
+  File "/kaggle/working/ai624_pa5_code/pa5_pipeline/common.py", line 299, in load_tutorial
+    exec(compile(src, filename, "exec"), g)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pa5_tutorial cell 40>", line 3, in <module>
+    litert_torch.convert(tiny, (x_tiny,)).export(str(tiny_path))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/interface.py", line 323, in convert
+    return Converter().convert(
+           ~~~~~~~~~~~~~~~~~~~^
+        module,
+        ^^^^^^^
+    ...<7 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/interface.py", line 208, in convert
+    converted_model = core.convert_signatures(
+        self._signatures,
+    ...<4 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+    )
+  File "/usr/lib/python3.13/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/core.py", line 158, in convert_signatures
+    exporter = litert_converter.exported_programs_to_flatbuffer(
+        exported_programs,
+    ...<4 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+    )
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/litert_converter.py", line 130, in exported_programs_to_flatbuffer
+    lowered = backend.export.exported_program_to_mlir(
+        exported_program,
+        ir_context=ir_context,
+        lowering_context_plugins=[cross_program_inline_consts_ctx],
+    )
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 410, in exported_program_to_mlir
+    interpreter.run(*temp_func.arguments, enable_io_processing=False)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+    self.env[node] = self.run_node(node)
+                     ~~~~~~~~~~~~~^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 128, in run_node
+    res = super().run_node(node)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+    return getattr(self, n.op)(n.target, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 152, in call_function
+    return lowering(self.lctx, *args, **kwargs)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/lowerings/_jax_lowerings/lowerings.py", line 45, in _jax_lowering
+    return bridged(lctx, *args, **kwargs)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/jax_bridge/_wrap.py", line 208, in wrapped
+    vhlo_bytecode = _stablehlo_to_vhlo(ir_text)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/jax_bridge/_wrap.py", line 170, in _stablehlo_to_vhlo
+    module_bytecode = serialize_portable_artifact(ir_text, target_version)
+jax.errors.JaxRuntimeError: INVALID_ARGUMENT: Failed to serialize StableHLO to plugin version 1.19.0;
+
+Detailed error from MLIR: -:32:11: error: failed to legalize operation 'vhlo.fma_v1' that was explicitly marked illegal: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+-:32:11: note: see current operation: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+-:1:1: error: failed to convert VHLO to v1.19.0
+-:1:1: note: see current operation: 
+"builtin.module"() <{sym_name = "jit_lower_wrapper"}> ({
+  "vhlo.func_v1"() <{arg_attrs = #vhlo.array_v1<[]>, function_type = #vhlo.type_v1<!vhlo.func_v1<(!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>>>, res_attrs = #vhlo.array_v1<[#vhlo.dict_v1<{#vhlo.string_v1<"jax.result_info"> = #vhlo.string_v1<"result">}>]>, sym_name = #vhlo.string_v1<"main">, sym_visibility = #vhlo.string_v1<"public">}> ({
+  ^bb0(%arg0: !vhlo.tensor_v1<1x4x!vhlo.f32_v1>):
+    %0 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %1 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-29.7377338> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %2 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<71.7574615> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %3 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-61.3700523> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %4 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<17.3069077> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %5 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-0.709048152> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %6 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<3.21784306> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %7 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.94741154> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %8 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.12936091> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %9 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.564175904> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %10 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<2.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %11 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.166673735> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %12 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.50005281> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %13 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %14 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<4.915200e+04> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %15 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.050000e+01> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %16 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.707106769> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %17 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<5.000000e-01> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %18 = "vhlo.broadcast_in_dim_v1"(%17) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %19 = "vhlo.multiply_v1"(%18, %arg0) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %20 = "vhlo.negate_v1"(%arg0) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %21 = "vhlo.broadcast_in_dim_v1"(%16) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %22 = "vhlo.multiply_v1"(%20, %21) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %23 = "vhlo.abs_v1"(%22) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %24 = "vhlo.broadcast_in_dim_v1"(%15) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %25 = "vhlo.minimum_v1"(%23, %24) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %26 = "vhlo.broadcast_in_dim_v1"(%14) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %27 = "vhlo.add_v1"(%25, %26) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %28 = "vhlo.broadcast_in_dim_v1"(%14) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %29 = "vhlo.subtract_v1"(%27, %28) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %30 = "vhlo.subtract_v1"(%25, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %31 = "vhlo.multiply_v1"(%29, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %32 = "vhlo.add_v1"(%25, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %33 = "vhlo.multiply_v1"(%30, %32) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %34 = "vhlo.negate_v1"(%31) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %35 = "vhlo.exponential_v2"(%34) <{result_accuracy = #vhlo.result_accuracy_v1<atol = 0.000000e+00, rtol = 0.000000e+00, ulps = 0, mode = #vhlo<result_accuracy_mode_v1 DEFAULT>>}> : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %36 = "vhlo.negate_v1"(%33) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %37 = "vhlo.broadcast_in_dim_v1"(%11) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %38 = "vhlo.broadcast_in_dim_v1"(%12) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %40 = "vhlo.broadcast_in_dim_v1"(%13) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %41 = "vhlo.fma_v1"(%39, %36, %40) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %42 = "vhlo.multiply_v1"(%36, %41) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %43 = "vhlo.broadcast_in_dim_v1"(%10) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %44 = "vhlo.add_v1"(%25, %43) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %45 = "vhlo.broadcast_in_dim_v1"(%13) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %46 = "vhlo.divide_v1"(%45, %44) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %47 = "vhlo.broadcast_in_dim_v1"(%1) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %48 = "vhlo.broadcast_in_dim_v1"(%2) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %49 = "vhlo.fma_v1"(%47, %46, %48) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %50 = "vhlo.broadcast_in_dim_v1"(%3) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %51 = "vhlo.fma_v1"(%49, %46, %50) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %52 = "vhlo.broadcast_in_dim_v1"(%4) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %53 = "vhlo.fma_v1"(%51, %46, %52) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %54 = "vhlo.broadcast_in_dim_v1"(%5) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %55 = "vhlo.fma_v1"(%53, %46, %54) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %56 = "vhlo.broadcast_in_dim_v1"(%6) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %57 = "vhlo.fma_v1"(%55, %46, %56) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %58 = "vhlo.broadcast_in_dim_v1"(%7) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %59 = "vhlo.fma_v1"(%57, %46, %58) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %60 = "vhlo.broadcast_in_dim_v1"(%8) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %61 = "vhlo.fma_v1"(%59, %46, %60) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %62 = "vhlo.broadcast_in_dim_v1"(%9) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %63 = "vhlo.fma_v1"(%61, %46, %62) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %64 = "vhlo.multiply_v1"(%46, %63) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %65 = "vhlo.multiply_v1"(%64, %42) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %66 = "vhlo.add_v1"(%64, %65) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %67 = "vhlo.multiply_v1"(%35, %66) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %68 = "vhlo.broadcast_in_dim_v1"(%0) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %69 = "vhlo.compare_v1"(%22, %68) <{compare_type = #vhlo<comparison_type_v1 FLOAT>, comparison_direction = #vhlo<comparison_direction_v1 LT>}> : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.bool_v1>
+    %70 = "vhlo.broadcast_in_dim_v1"(%10) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %71 = "vhlo.subtract_v1"(%70, %67) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %72 = "vhlo.select_v1"(%69, %71, %67) : (!vhlo.tensor_v1<1x4x!vhlo.bool_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %73 = "vhlo.multiply_v1"(%19, %72) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    "vhlo.return_v1"(%73) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> ()
+  }) : () -> ()
+}) {mhlo.num_partitions = 1 : i32, mhlo.num_replicas = 1 : i32} : () -> ()
+
+
+[PROGRESS] 15:28:40 tutorial cell 40 took 1s
+[PROGRESS] 15:28:40 tutorial [litert] cell 42: if SESSION == 'litert':
+Saved:
+  /kaggle/working/ai624_a5/models/tiny.pt2  (0.0 MB)
+Traceback (most recent call last):
+  File "/kaggle/working/ai624_pa5_code/pa5_pipeline/common.py", line 299, in load_tutorial
+    exec(compile(src, filename, "exec"), g)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pa5_tutorial cell 42>", line 2, in <module>
+    show_in_model_explorer({'tiny': ep_tiny, 'tiny_fp32': tiny_path})
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pa5_tutorial cell 16>", line 37, in show_in_model_explorer
+    print('  {}  ({:.1f} MB)'.format(p, p.stat().st_size / 1e6))
+                                        ~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'
+
+[PROGRESS] 15:28:40 tutorial cell 42 took 0s
+[PROGRESS] 15:28:40 tutorial [litert] cell 44: if SESSION == 'litert':
+[FAIL] L4 quantizer: FileNotFoundError(2, 'No such file or directory')
+[PROGRESS] 15:28:40 tutorial cell 44 took 0s
+[PROGRESS] 15:28:40 tutorial [litert] cell 46: if SESSION == 'litert':
+XNNPACK: no delegation line found
+
+######## with XNNPACK
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [2]
+INFO: Graph: [/kaggle/working/ai624_a5/models/tiny_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [1]
+ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.
+ERROR: The model allocation is null/empty
+ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite
+ERROR: Benchmarking failed.
+
+
+######## built-in kernels only
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [2]
+INFO: Graph: [/kaggle/working/ai624_a5/models/tiny_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [0]
+ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.
+ERROR: The model allocation is null/empty
+ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite
+ERROR: Benchmarking failed.
+
+[FAIL] L5 benchmark tool: ["ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.", 'ERROR: The model allocation is null/empty', 'ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite']
+[PROGRESS] 15:28:40 tutorial cell 46 took 0s
+[PROGRESS] 15:28:40 tutorial [litert] cell 48: if SESSION == 'litert':
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:01)
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:01)
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:01)
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:04) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:01)
+(00:04) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:04) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:04) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:05) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:01)
+(00:05) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:03)
+(00:05) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:05) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:05) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:07) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:01)
+(00:07) [ DONE] LiteRT-Torch Convert (+00:07)
+(00:00) [START] Write Model to 
+/kaggle/working/ai624_a5/models/resnet18_fp32.tflite
+(00:00) [ DONE] Write Model to 
+/kaggle/working/ai624_a5/models/resnet18_fp32.tflite (+00:00)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[PASS] L6 ResNet-18 conversion: max abs logit diff 9.54e-06
+Top operators: [('CONV_2D', 20), ('ADD', 8), ('PAD', 4), ('TRANSPOSE', 1), ('PADV2', 1), ('MAX_POOL_2D', 1), ('SUM', 1), ('FULLY_CONNECTED', 1)]
+[PROGRESS] 15:28:48 tutorial cell 48 took 8s
+[PROGRESS] 15:28:48 tutorial [litert] cell 51: if SESSION == 'llamacpp':
+[PROGRESS] 15:28:48 tutorial cell 51 took 0s
+[PROGRESS] 15:28:48 tutorial [litert] cell 53: if SESSION == 'llamacpp':
+[PROGRESS] 15:28:48 tutorial cell 53 took 0s
+[PROGRESS] 15:28:48 tutorial [litert] cell 55: if SESSION == 'llamacpp':
+[PROGRESS] 15:28:48 tutorial cell 55 took 0s
+[PROGRESS] 15:28:48 tutorial [litert] cell 57: if SESSION == 'llamacpp':
+[PROGRESS] 15:28:48 tutorial cell 57 took 0s
+[PROGRESS] 15:28:48 tutorial [litert] cell 59: if SESSION == 'llamacpp':
+[PROGRESS] 15:28:48 tutorial cell 59 took 0s
+[PROGRESS] 15:28:48 tutorial [litert] cell 61: for k, v in RESULTS.items():
+PASS   C1 environment report: kaggle, 4 vCPUs, GPU present: False
+PASS   C2 evaluation data: images (200, 3, 224, 224), windows (50, 128)
+PASS   C3 ResNet-18 export: max abs diff 0.00e+00
+PASS   C4 GPT-2 export: max abs diff 0.00e+00
+MANUAL C5 Model Explorer: manual check: did both graphs render?
+PASS   L1 imports and versions: {'ai-edge-litert': '2.2.0', 'litert-torch': '0.9.4', 'ai-edge-quantizer': '0.9.0'}
+FAIL   L4 quantizer: FileNotFoundError(2, 'No such file or directory')
+FAIL   L5 benchmark tool: ["ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.", 'ERROR: The model allocation is null/empty
+PASS   L6 ResNet-18 conversion: max abs logit diff 9.54e-06
+
+Failed: ['L4 quantizer', 'L5 benchmark tool']
+[PROGRESS] 15:28:48 tutorial cell 61 took 0s
+[PROGRESS] 15:28:48 tutorial finished with 2 failed cell(s): [40, 42]
+[PROGRESS] 15:28:49 START litert:tutorial_checks
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ FAIL] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ FAIL] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:01) [ FAIL] LiteRT-Torch Convert
+Traceback (most recent call last):
+  File "/kaggle/working/ai624_pa5_code/pa5_pipeline/common.py", line 140, in run_task
+    fn(*args, **kw)
+    ~~^^^^^^^^^^^^^
+  File "/kaggle/working/ai624_pa5_code/pa5_pipeline/tasks_litert.py", line 342, in tutorial_checks
+    g["litert_torch"].convert(tiny, (x,)).export(str(path))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/interface.py", line 323, in convert
+    return Converter().convert(
+           ~~~~~~~~~~~~~~~~~~~^
+        module,
+        ^^^^^^^
+    ...<7 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/interface.py", line 208, in convert
+    converted_model = core.convert_signatures(
+        self._signatures,
+    ...<4 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+    )
+  File "/usr/lib/python3.13/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/core.py", line 158, in convert_signatures
+    exporter = litert_converter.exported_programs_to_flatbuffer(
+        exported_programs,
+    ...<4 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+    )
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/litert_converter.py", line 130, in exported_programs_to_flatbuffer
+    lowered = backend.export.exported_program_to_mlir(
+        exported_program,
+        ir_context=ir_context,
+        lowering_context_plugins=[cross_program_inline_consts_ctx],
+    )
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 410, in exported_program_to_mlir
+    interpreter.run(*temp_func.arguments, enable_io_processing=False)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+    self.env[node] = self.run_node(node)
+                     ~~~~~~~~~~~~~^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 128, in run_node
+    res = super().run_node(node)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+    return getattr(self, n.op)(n.target, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 152, in call_function
+    return lowering(self.lctx, *args, **kwargs)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/lowerings/_jax_lowerings/lowerings.py", line 45, in _jax_lowering
+    return bridged(lctx, *args, **kwargs)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/jax_bridge/_wrap.py", line 208, in wrapped
+    vhlo_bytecode = _stablehlo_to_vhlo(ir_text)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/jax_bridge/_wrap.py", line 170, in _stablehlo_to_vhlo
+    module_bytecode = serialize_portable_artifact(ir_text, target_version)
+jax.errors.JaxRuntimeError: INVALID_ARGUMENT: Failed to serialize StableHLO to plugin version 1.19.0;
+
+Detailed error from MLIR: -:32:11: error: failed to legalize operation 'vhlo.fma_v1' that was explicitly marked illegal: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+-:32:11: note: see current operation: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+-:1:1: error: failed to convert VHLO to v1.19.0
+-:1:1: note: see current operation: 
+"builtin.module"() <{sym_name = "jit_lower_wrapper"}> ({
+  "vhlo.func_v1"() <{arg_attrs = #vhlo.array_v1<[]>, function_type = #vhlo.type_v1<!vhlo.func_v1<(!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>>>, res_attrs = #vhlo.array_v1<[#vhlo.dict_v1<{#vhlo.string_v1<"jax.result_info"> = #vhlo.string_v1<"result">}>]>, sym_name = #vhlo.string_v1<"main">, sym_visibility = #vhlo.string_v1<"public">}> ({
+  ^bb0(%arg0: !vhlo.tensor_v1<1x4x!vhlo.f32_v1>):
+    %0 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %1 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-29.7377338> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %2 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<71.7574615> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %3 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-61.3700523> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %4 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<17.3069077> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %5 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-0.709048152> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %6 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<3.21784306> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %7 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.94741154> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %8 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.12936091> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %9 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.564175904> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %10 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<2.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %11 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.166673735> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %12 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.50005281> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %13 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %14 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<4.915200e+04> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %15 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.050000e+01> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %16 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.707106769> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %17 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<5.000000e-01> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %18 = "vhlo.broadcast_in_dim_v1"(%17) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %19 = "vhlo.multiply_v1"(%18, %arg0) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %20 = "vhlo.negate_v1"(%arg0) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %21 = "vhlo.broadcast_in_dim_v1"(%16) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %22 = "vhlo.multiply_v1"(%20, %21) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %23 = "vhlo.abs_v1"(%22) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %24 = "vhlo.broadcast_in_dim_v1"(%15) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %25 = "vhlo.minimum_v1"(%23, %24) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %26 = "vhlo.broadcast_in_dim_v1"(%14) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %27 = "vhlo.add_v1"(%25, %26) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %28 = "vhlo.broadcast_in_dim_v1"(%14) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %29 = "vhlo.subtract_v1"(%27, %28) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %30 = "vhlo.subtract_v1"(%25, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %31 = "vhlo.multiply_v1"(%29, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %32 = "vhlo.add_v1"(%25, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %33 = "vhlo.multiply_v1"(%30, %32) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %34 = "vhlo.negate_v1"(%31) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %35 = "vhlo.exponential_v2"(%34) <{result_accuracy = #vhlo.result_accuracy_v1<atol = 0.000000e+00, rtol = 0.000000e+00, ulps = 0, mode = #vhlo<result_accuracy_mode_v1 DEFAULT>>}> : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %36 = "vhlo.negate_v1"(%33) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %37 = "vhlo.broadcast_in_dim_v1"(%11) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %38 = "vhlo.broadcast_in_dim_v1"(%12) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %40 = "vhlo.broadcast_in_dim_v1"(%13) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %41 = "vhlo.fma_v1"(%39, %36, %40) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %42 = "vhlo.multiply_v1"(%36, %41) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %43 = "vhlo.broadcast_in_dim_v1"(%10) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %44 = "vhlo.add_v1"(%25, %43) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %45 = "vhlo.broadcast_in_dim_v1"(%13) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %46 = "vhlo.divide_v1"(%45, %44) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %47 = "vhlo.broadcast_in_dim_v1"(%1) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %48 = "vhlo.broadcast_in_dim_v1"(%2) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %49 = "vhlo.fma_v1"(%47, %46, %48) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %50 = "vhlo.broadcast_in_dim_v1"(%3) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %51 = "vhlo.fma_v1"(%49, %46, %50) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %52 = "vhlo.broadcast_in_dim_v1"(%4) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %53 = "vhlo.fma_v1"(%51, %46, %52) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %54 = "vhlo.broadcast_in_dim_v1"(%5) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %55 = "vhlo.fma_v1"(%53, %46, %54) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %56 = "vhlo.broadcast_in_dim_v1"(%6) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %57 = "vhlo.fma_v1"(%55, %46, %56) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %58 = "vhlo.broadcast_in_dim_v1"(%7) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %59 = "vhlo.fma_v1"(%57, %46, %58) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %60 = "vhlo.broadcast_in_dim_v1"(%8) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %61 = "vhlo.fma_v1"(%59, %46, %60) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %62 = "vhlo.broadcast_in_dim_v1"(%9) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %63 = "vhlo.fma_v1"(%61, %46, %62) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %64 = "vhlo.multiply_v1"(%46, %63) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %65 = "vhlo.multiply_v1"(%64, %42) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %66 = "vhlo.add_v1"(%64, %65) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %67 = "vhlo.multiply_v1"(%35, %66) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %68 = "vhlo.broadcast_in_dim_v1"(%0) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %69 = "vhlo.compare_v1"(%22, %68) <{compare_type = #vhlo<comparison_type_v1 FLOAT>, comparison_direction = #vhlo<comparison_direction_v1 LT>}> : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.bool_v1>
+    %70 = "vhlo.broadcast_in_dim_v1"(%10) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %71 = "vhlo.subtract_v1"(%70, %67) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %72 = "vhlo.select_v1"(%69, %71, %67) : (!vhlo.tensor_v1<1x4x!vhlo.bool_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %73 = "vhlo.multiply_v1"(%19, %72) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    "vhlo.return_v1"(%73) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> ()
+  }) : () -> ()
+}) {mhlo.num_partitions = 1 : i32, mhlo.num_replicas = 1 : i32} : () -> ()
+
+[PROGRESS] 15:28:50 FAILED litert:tutorial_checks in 0.0 min -- JaxRuntimeError('INVALID_ARGUMENT: Failed to serialize StableHLO to plugin version 1.19.0;\n\nDetailed error from MLIR: -:32:11: error: failed to legalize operation \'vhlo.fma_v1\' that was explicitly marked illegal: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>\n-:32:11: note: see current operation: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x
+[PROGRESS] 15:28:50 START litert:T3.1
+[PROGRESS] 15:28:50 T3.1 converting gpt2 with litert-torch (log T3.1_litert_convert_gpt2.txt)
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:01) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:04) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:03)
+(00:04) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:04)
+(00:04) [START] LiteRT-Torch Convert > Run FX Passes
+(00:04) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:04) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:05) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:05) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:05) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:08) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:03)
+(00:08) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:12) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:04)
+(00:12) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:17) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:04)
+(00:17) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:11)
+(00:17) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:17) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:17) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:26) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:09)
+(00:26) [ DONE] LiteRT-Torch Convert (+00:26)
+(00:00) [START] Write Model to /kaggle/working/ai624_a5/models/gpt2_fp32.tflite
+(00:01) [ DONE] Write Model to /kaggle/working/ai624_a5/models/gpt2_fp32.tflite 
+(+00:01)
+
+[PROGRESS] 15:29:19 T3.1 gpt2 converted in 28s; verifying
+[PROGRESS] 15:29:20 T3.1 converting resnet18 with litert-torch (log T3.1_litert_convert_resnet18.txt)
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:01)
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes
+(00:01) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:01)
+(00:02) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:01)
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:04) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:01)
+(00:04) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:04) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:04) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:05) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:01)
+(00:05) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:03)
+(00:05) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:05) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:05) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:07) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:01)
+(00:07) [ DONE] LiteRT-Torch Convert (+00:07)
+(00:00) [START] Write Model to 
+/kaggle/working/ai624_a5/models/resnet18_fp32.tflite
+(00:00) [ DONE] Write Model to 
+/kaggle/working/ai624_a5/models/resnet18_fp32.tflite (+00:00)
+
+[PROGRESS] 15:29:27 T3.1 resnet18 converted in 7s; verifying
+[PROGRESS] 15:29:29 DONE litert:T3.1 in 0.6 min
+[PROGRESS] 15:29:29 START litert:T3.2
+[PROGRESS] 15:29:29 T3.2 gpt2 xnnpack: Python interpreter latency
+[PROGRESS] 15:29:37 T3.2 gpt2 xnnpack: benchmark_model with operator profiling
+[PROGRESS] 15:29:49 T3.2 gpt2 builtin: Python interpreter latency
+[PROGRESS] 15:30:51 T3.2 gpt2 builtin: benchmark_model with operator profiling
+[PROGRESS] 15:31:28 T3.2 resnet18 xnnpack: Python interpreter latency
+[PROGRESS] 15:31:29 T3.2 resnet18 xnnpack: benchmark_model with operator profiling
+[PROGRESS] 15:31:31 T3.2 resnet18 builtin: Python interpreter latency
+[PROGRESS] 15:31:34 T3.2 resnet18 builtin: benchmark_model with operator profiling
+[PROGRESS] 15:31:37 DONE litert:T3.2 in 2.1 min
+[PROGRESS] 15:31:37 START litert:T3.3
+[PROGRESS] 15:31:37 T3.3 gpt2: dynamic-range INT8 quantization
+Generating Quantization Parameters::   0%|          | 0/647 [00:00<?, ?it/s]Generating Quantization Parameters::   1%|          | 4/647 [00:00<00:41, 15.47it/s]Generating Quantization Parameters::  25%|██▌       | 162/647 [00:00<00:00, 567.17it/s]Generating Quantization Parameters::  49%|████▉     | 318/647 [00:00<00:00, 874.00it/s]Generating Quantization Parameters::  73%|███████▎  | 474/647 [00:00<00:00, 1075.56it/s]Generating Quantization Parameters::  97%|█████████▋| 630/647 [00:00<00:00, 1212.47it/s]Generating Quantization Parameters:: 100%|██████████| 647/647 [00:00<00:00, 952.00it/s] 
+Applying Transformations to tensors::   0%|          | 0/766 [00:00<?, ?it/s]Applying Transformations to tensors:: 100%|██████████| 766/766 [00:00<00:00, 147350.80it/s]
+Model name: /kaggle/working/ai624_a5/models/gpt2_fp32.tflite
+Original model size: 472.28 MiB
+Quantized model size: 120.38 MiB
+Quantization Ratio: 0.25 (3.9x smaller)
+Total time: 932.00 ms
+[PROGRESS] 15:31:56 T3.3 gpt2: benchmark_model profile of the INT8 model
+[PROGRESS] 15:32:08 T3.3 gpt2: perplexity on 50 windows (PyTorch, FP32, INT8)
+[PROGRESS] 15:33:10 T3.3 resnet18: dynamic-range INT8 quantization
+Model name: /kaggle/working/ai624_a5/models/resnet18_fp32.tflite
+Original model size: 44.61 MiB
+Quantized model size: 11.26 MiB
+Quantization Ratio: 0.25 (4.0x smaller)
+Total time: 68.99 ms
+[PROGRESS] 15:33:12 T3.3 resnet18: benchmark_model profile of the INT8 model
+[PROGRESS] 15:33:14 T3.3 resnet18: top-1 on 200 images (FP32 vs INT8)
+[PROGRESS] 15:33:40 DONE litert:T3.3 in 2.0 min
+[PROGRESS] 15:33:40 job litert finished in 7.3 min
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 03:43:06 job litert (session litert, mode full): executing the tutorial notebook
+[PROGRESS] 03:43:06 tutorial [litert] cell 2: Configuration
+[PROGRESS] 03:43:06 tutorial cell 2 took 0s
+[PROGRESS] 03:43:06 tutorial [litert] cell 4: Helpers (run in every session)
+Platform: kaggle, session: litert, python: /tmp/ai624_venvs/litert/bin/python, CPUs usable: [0, 1, 2, 3]
+[PROGRESS] 03:43:06 tutorial cell 4 took 0s
+[PROGRESS] 03:43:06 tutorial [litert] cell 6: Install (run before importing torch)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 03:45:14 tutorial cell 6 took 129s
+[PROGRESS] 03:45:14 tutorial [litert] cell 8: Working directory
+WORK:    /kaggle/working/ai624_a5
+SCRATCH: /tmp/ai624_scratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  3.6G   16G  19% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+
+[PROGRESS] 03:45:14 tutorial cell 8 took 0s
+[PROGRESS] 03:45:14 tutorial [litert] cell 10: def env_report():
+session: litert
+python: 3.13.18
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+vcpus: 4
+threads used: 2
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4400.43
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                     
+[PASS] C1 environment report: kaggle, 4 vCPUs, GPU present: False
+[PROGRESS] 03:45:15 tutorial cell 10 took 0s
+[PROGRESS] 03:45:15 tutorial [litert] cell 12: import numpy as np
+[PASS] C2 evaluation data: images (200, 3, 224, 224), windows (50, 128)
+[PROGRESS] 03:45:15 tutorial cell 12 took 0s
+[PROGRESS] 03:45:15 tutorial [litert] cell 14: if SESSION in ('tvm', 'litert'):
+Failed to load /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_cutlass_90a.abi3.so: Could not load this library: /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_cutlass_90a.abi3.so
+Failed to load /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so: Could not load this library: /tmp/ai624_venvs/litert/lib/python3.13/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so
+W1202 03:45:20.127000 176 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1202 03:45:20.174000 176 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  0%|          | 0.00/44.7M [00:00<?, ?B/s] 16%|█▌        | 7.00M/44.7M [00:00<00:00, 73.2MB/s] 64%|██████▍   | 28.6M/44.7M [00:00<00:00, 163MB/s] 100%|██████████| 44.7M/44.7M [00:00<00:00, 171MB/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2586.00it/s]
+[PASS] C3 ResNet-18 export: max abs diff 0.00e+00
+[PASS] C4 GPT-2 export: max abs diff 0.00e+00
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+
+ResNet-18: 69 operator nodes as exported, 91 after run_decompositions()
+     20  aten.conv2d.default
+     20  aten.batch_norm.default
+     17  aten.relu_.default
+      8  aten.add_.Tensor
+      1  aten.max_pool2d.default
+      1  aten.adaptive_avg_pool2d.default
+      1  aten.flatten.using_ints
+      1  aten.linear.default
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+
+GPT-2: 618 operator nodes as exported, 763 after run_decompositions()
+    134  aten.view.default
+     64  aten.add.Tensor
+     60  aten.transpose.int
+     60  aten.mul.Tensor
+     48  aten.addmm.default
+     37  aten.dropout.default
+     36  <built-in function getitem>
+     25  aten.layer_norm.default
+     24  aten.matmul.default
+     15  aten._assert_tensor_metadata.default
+[PROGRESS] 03:45:32 tutorial cell 14 took 17s
+[PROGRESS] 03:45:32 tutorial [litert] cell 16: if SESSION in ('tvm', 'litert'):
+Saved:
+  /kaggle/working/ai624_a5/models/resnet18.pt2  (47.6 MB)
+  /kaggle/working/ai624_a5/models/gpt2.pt2  (499.1 MB)
+
+On your own computer:
+  pip install ai-edge-model-explorer==0.1.34 torch==2.13.0
+  model-explorer resnet18.pt2 gpt2.pt2
+[PROGRESS] 03:45:35 tutorial cell 16 took 2s
+[PROGRESS] 03:45:35 tutorial [litert] cell 18: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 03:45:35 tutorial cell 18 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 20: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 20 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 23: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 23 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 25: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 25 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 27: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 27 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 29: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 29 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 31: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 31 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 33: if SESSION == 'tvm' and RUN_TUNING:
+[PROGRESS] 03:45:35 tutorial cell 33 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 35: if SESSION == 'tvm':
+[PROGRESS] 03:45:35 tutorial cell 35 took 0s
+[PROGRESS] 03:45:35 tutorial [litert] cell 38: if SESSION == 'litert':
+[PASS] L1 imports and versions: {'ai-edge-litert': '2.2.0', 'litert-torch': '0.9.4', 'ai-edge-quantizer': '0.9.0'}
+[PROGRESS] 03:45:36 tutorial cell 38 took 1s
+[PROGRESS] 03:45:36 tutorial [litert] cell 40: if SESSION == 'litert':
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ FAIL] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ FAIL] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:01) [ FAIL] LiteRT-Torch Convert
+Traceback (most recent call last):
+  File "/kaggle/working/ai624_pa5_code/pa5_pipeline/common.py", line 299, in load_tutorial
+    exec(compile(src, filename, "exec"), g)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pa5_tutorial cell 40>", line 3, in <module>
+    litert_torch.convert(tiny, (x_tiny,)).export(str(tiny_path))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/interface.py", line 323, in convert
+    return Converter().convert(
+           ~~~~~~~~~~~~~~~~~~~^
+        module,
+        ^^^^^^^
+    ...<7 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/interface.py", line 208, in convert
+    converted_model = core.convert_signatures(
+        self._signatures,
+    ...<4 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+    )
+  File "/usr/lib/python3.13/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/core.py", line 158, in convert_signatures
+    exporter = litert_converter.exported_programs_to_flatbuffer(
+        exported_programs,
+    ...<4 lines>...
+        runtime_constant_folding=runtime_constant_folding,
+    )
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/_convert/litert_converter.py", line 130, in exported_programs_to_flatbuffer
+    lowered = backend.export.exported_program_to_mlir(
+        exported_program,
+        ir_context=ir_context,
+        lowering_context_plugins=[cross_program_inline_consts_ctx],
+    )
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 410, in exported_program_to_mlir
+    interpreter.run(*temp_func.arguments, enable_io_processing=False)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+    self.env[node] = self.run_node(node)
+                     ~~~~~~~~~~~~~^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 128, in run_node
+    res = super().run_node(node)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+    return getattr(self, n.op)(n.target, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/export.py", line 152, in call_function
+    return lowering(self.lctx, *args, **kwargs)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/lowerings/_jax_lowerings/lowerings.py", line 45, in _jax_lowering
+    return bridged(lctx, *args, **kwargs)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/jax_bridge/_wrap.py", line 208, in wrapped
+    vhlo_bytecode = _stablehlo_to_vhlo(ir_text)
+  File "/tmp/ai624_venvs/litert/lib/python3.13/site-packages/litert_torch/backend/jax_bridge/_wrap.py", line 170, in _stablehlo_to_vhlo
+    module_bytecode = serialize_portable_artifact(ir_text, target_version)
+jax.errors.JaxRuntimeError: INVALID_ARGUMENT: Failed to serialize StableHLO to plugin version 1.19.0;
+
+Detailed error from MLIR: -:32:11: error: failed to legalize operation 'vhlo.fma_v1' that was explicitly marked illegal: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+-:32:11: note: see current operation: %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+-:1:1: error: failed to convert VHLO to v1.19.0
+-:1:1: note: see current operation: 
+"builtin.module"() <{sym_name = "jit_lower_wrapper"}> ({
+  "vhlo.func_v1"() <{arg_attrs = #vhlo.array_v1<[]>, function_type = #vhlo.type_v1<!vhlo.func_v1<(!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>>>, res_attrs = #vhlo.array_v1<[#vhlo.dict_v1<{#vhlo.string_v1<"jax.result_info"> = #vhlo.string_v1<"result">}>]>, sym_name = #vhlo.string_v1<"main">, sym_visibility = #vhlo.string_v1<"public">}> ({
+  ^bb0(%arg0: !vhlo.tensor_v1<1x4x!vhlo.f32_v1>):
+    %0 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %1 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-29.7377338> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %2 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<71.7574615> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %3 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-61.3700523> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %4 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<17.3069077> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %5 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<-0.709048152> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %6 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<3.21784306> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %7 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.94741154> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %8 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.12936091> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %9 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.564175904> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %10 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<2.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %11 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.166673735> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %12 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.50005281> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %13 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.000000e+00> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %14 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<4.915200e+04> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %15 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<1.050000e+01> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %16 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<0.707106769> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %17 = "vhlo.constant_v1"() <{value = #vhlo.tensor_v1<dense<5.000000e-01> : tensor<f32>>}> : () -> !vhlo.tensor_v1<!vhlo.f32_v1>
+    %18 = "vhlo.broadcast_in_dim_v1"(%17) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %19 = "vhlo.multiply_v1"(%18, %arg0) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %20 = "vhlo.negate_v1"(%arg0) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %21 = "vhlo.broadcast_in_dim_v1"(%16) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %22 = "vhlo.multiply_v1"(%20, %21) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %23 = "vhlo.abs_v1"(%22) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %24 = "vhlo.broadcast_in_dim_v1"(%15) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %25 = "vhlo.minimum_v1"(%23, %24) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %26 = "vhlo.broadcast_in_dim_v1"(%14) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %27 = "vhlo.add_v1"(%25, %26) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %28 = "vhlo.broadcast_in_dim_v1"(%14) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %29 = "vhlo.subtract_v1"(%27, %28) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %30 = "vhlo.subtract_v1"(%25, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %31 = "vhlo.multiply_v1"(%29, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %32 = "vhlo.add_v1"(%25, %29) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %33 = "vhlo.multiply_v1"(%30, %32) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %34 = "vhlo.negate_v1"(%31) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %35 = "vhlo.exponential_v2"(%34) <{result_accuracy = #vhlo.result_accuracy_v1<atol = 0.000000e+00, rtol = 0.000000e+00, ulps = 0, mode = #vhlo<result_accuracy_mode_v1 DEFAULT>>}> : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %36 = "vhlo.negate_v1"(%33) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %37 = "vhlo.broadcast_in_dim_v1"(%11) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %38 = "vhlo.broadcast_in_dim_v1"(%12) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %39 = "vhlo.fma_v1"(%37, %36, %38) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %40 = "vhlo.broadcast_in_dim_v1"(%13) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %41 = "vhlo.fma_v1"(%39, %36, %40) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %42 = "vhlo.multiply_v1"(%36, %41) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %43 = "vhlo.broadcast_in_dim_v1"(%10) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %44 = "vhlo.add_v1"(%25, %43) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %45 = "vhlo.broadcast_in_dim_v1"(%13) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %46 = "vhlo.divide_v1"(%45, %44) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %47 = "vhlo.broadcast_in_dim_v1"(%1) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %48 = "vhlo.broadcast_in_dim_v1"(%2) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %49 = "vhlo.fma_v1"(%47, %46, %48) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %50 = "vhlo.broadcast_in_dim_v1"(%3) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %51 = "vhlo.fma_v1"(%49, %46, %50) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %52 = "vhlo.broadcast_in_dim_v1"(%4) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %53 = "vhlo.fma_v1"(%51, %46, %52) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %54 = "vhlo.broadcast_in_dim_v1"(%5) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %55 = "vhlo.fma_v1"(%53, %46, %54) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %56 = "vhlo.broadcast_in_dim_v1"(%6) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %57 = "vhlo.fma_v1"(%55, %46, %56) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %58 = "vhlo.broadcast_in_dim_v1"(%7) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %59 = "vhlo.fma_v1"(%57, %46, %58) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %60 = "vhlo.broadcast_in_dim_v1"(%8) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %61 = "vhlo.fma_v1"(%59, %46, %60) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %62 = "vhlo.broadcast_in_dim_v1"(%9) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %63 = "vhlo.fma_v1"(%61, %46, %62) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %64 = "vhlo.multiply_v1"(%46, %63) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %65 = "vhlo.multiply_v1"(%64, %42) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %66 = "vhlo.add_v1"(%64, %65) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %67 = "vhlo.multiply_v1"(%35, %66) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %68 = "vhlo.broadcast_in_dim_v1"(%0) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %69 = "vhlo.compare_v1"(%22, %68) <{compare_type = #vhlo<comparison_type_v1 FLOAT>, comparison_direction = #vhlo<comparison_direction_v1 LT>}> : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.bool_v1>
+    %70 = "vhlo.broadcast_in_dim_v1"(%10) <{broadcast_dimensions = #vhlo.tensor_v1<dense<> : tensor<0xi64>>}> : (!vhlo.tensor_v1<!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %71 = "vhlo.subtract_v1"(%70, %67) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %72 = "vhlo.select_v1"(%69, %71, %67) : (!vhlo.tensor_v1<1x4x!vhlo.bool_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    %73 = "vhlo.multiply_v1"(%19, %72) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>
+    "vhlo.return_v1"(%73) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> ()
+  }) : () -> ()
+}) {mhlo.num_partitions = 1 : i32, mhlo.num_replicas = 1 : i32} : () -> ()
+
+
+[PROGRESS] 03:45:37 tutorial cell 40 took 1s
+[PROGRESS] 03:45:37 tutorial [litert] cell 42: if SESSION == 'litert':
+Saved:
+  /kaggle/working/ai624_a5/models/tiny.pt2  (0.0 MB)
+Traceback (most recent call last):
+  File "/kaggle/working/ai624_pa5_code/pa5_pipeline/common.py", line 299, in load_tutorial
+    exec(compile(src, filename, "exec"), g)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pa5_tutorial cell 42>", line 2, in <module>
+    show_in_model_explorer({'tiny': ep_tiny, 'tiny_fp32': tiny_path})
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pa5_tutorial cell 16>", line 37, in show_in_model_explorer
+    print('  {}  ({:.1f} MB)'.format(p, p.stat().st_size / 1e6))
+                                        ~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'
+
+[PROGRESS] 03:45:37 tutorial cell 42 took 0s
+[PROGRESS] 03:45:37 tutorial [litert] cell 44: if SESSION == 'litert':
+[FAIL] L4 quantizer: FileNotFoundError(2, 'No such file or directory')
+[PROGRESS] 03:45:37 tutorial cell 44 took 0s
+[PROGRESS] 03:45:37 tutorial [litert] cell 46: if SESSION == 'litert':
+XNNPACK: no delegation line found
+
+######## with XNNPACK
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [2]
+INFO: Graph: [/kaggle/working/ai624_a5/models/tiny_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [1]
+ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.
+ERROR: The model allocation is null/empty
+ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite
+ERROR: Benchmarking failed.
+
+
+######## built-in kernels only
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [2]
+INFO: Graph: [/kaggle/working/ai624_a5/models/tiny_fp32.tflite]
+INFO: Signature to run: []
+INFO: Enable op profiling: [1]
+INFO: #threads used for CPU inference: [2]
+INFO: Use xnnpack: [0]
+ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.
+ERROR: The model allocation is null/empty
+ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite
+ERROR: Benchmarking failed.
+
+[FAIL] L5 benchmark tool: ["ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.", 'ERROR: The model allocation is null/empty', 'ERROR: Failed to load model /kaggle/working/ai624_a5/models/tiny_fp32.tflite']
+[PROGRESS] 03:45:38 tutorial cell 46 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 48: if SESSION == 'litert':
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[PASS] L6 ResNet-18 conversion: max abs logit diff 9.54e-06
+Top operators: [('CONV_2D', 20), ('ADD', 8), ('PAD', 4), ('TRANSPOSE', 1), ('PADV2', 1), ('MAX_POOL_2D', 1), ('SUM', 1), ('FULLY_CONNECTED', 1)]
+[PROGRESS] 03:45:38 tutorial cell 48 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 51: if SESSION == 'llamacpp':
+[PROGRESS] 03:45:38 tutorial cell 51 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 53: if SESSION == 'llamacpp':
+[PROGRESS] 03:45:38 tutorial cell 53 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 55: if SESSION == 'llamacpp':
+[PROGRESS] 03:45:38 tutorial cell 55 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 57: if SESSION == 'llamacpp':
+[PROGRESS] 03:45:38 tutorial cell 57 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 59: if SESSION == 'llamacpp':
+[PROGRESS] 03:45:38 tutorial cell 59 took 0s
+[PROGRESS] 03:45:38 tutorial [litert] cell 61: for k, v in RESULTS.items():
+PASS   C1 environment report: kaggle, 4 vCPUs, GPU present: False
+PASS   C2 evaluation data: images (200, 3, 224, 224), windows (50, 128)
+PASS   C3 ResNet-18 export: max abs diff 0.00e+00
+PASS   C4 GPT-2 export: max abs diff 0.00e+00
+MANUAL C5 Model Explorer: manual check: did both graphs render?
+PASS   L1 imports and versions: {'ai-edge-litert': '2.2.0', 'litert-torch': '0.9.4', 'ai-edge-quantizer': '0.9.0'}
+FAIL   L4 quantizer: FileNotFoundError(2, 'No such file or directory')
+FAIL   L5 benchmark tool: ["ERROR: Could not open '/kaggle/working/ai624_a5/models/tiny_fp32.tflite'.", 'ERROR: The model allocation is null/empty
+PASS   L6 ResNet-18 conversion: max abs logit diff 9.54e-06
+
+Failed: ['L4 quantizer', 'L5 benchmark tool']
+[PROGRESS] 03:45:38 tutorial cell 61 took 0s
+[PROGRESS] 03:45:38 tutorial finished with 2 failed cell(s): [40, 42]
+[PROGRESS] 03:45:38 START litert:tutorial_checks
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes
+(00:00) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:00)
+(00:00) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:00)
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:00) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:01) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:01) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:01) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:01) [ DONE] LiteRT-Torch Convert (+00:01)
+(00:00) [START] Write Model to 
+/kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite
+(00:00) [ DONE] Write Model to 
+/kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite (+00:00)
+Model name: /kaggle/working/ai624_a5/models/tiny_tanh_fp32.tflite
+Original model size: 3.95 KiB
+Quantized model size: 3.38 KiB
+Quantization Ratio: 0.86 (1.2x smaller)
+Total time: 6.46 ms
+[PASS] L2 tiny conversion (XNNPACK) (tanh-GELU tiny model): max abs diff 2.24e-08
+[PASS] L3 XNNPACK disabled (tanh-GELU tiny model): max abs diff 7.45e-09
+[PASS] L4 quantizer (tanh-GELU tiny model): 4040 -> 3464 bytes, max abs diff 1.81e-04
+[PASS] L5 benchmark tool (tanh-GELU tiny model): per-operator tables printed
+[PROGRESS] 03:45:43 DONE litert:tutorial_checks in 0.1 min
+[PROGRESS] 03:45:43 SKIP litert:T3.1 (finished in an earlier run)
+[PROGRESS] 03:45:43 SKIP litert:T3.2 (finished in an earlier run)
+[PROGRESS] 03:45:43 SKIP litert:T3.3 (finished in an earlier run)
+[PROGRESS] 03:45:43 job litert finished in 2.6 min

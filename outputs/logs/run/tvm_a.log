@@ -1,0 +1,843 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 15:01:27 job tvm_a (session tvm, mode full): executing the tutorial notebook
+[PROGRESS] 15:01:27 tutorial [tvm] cell 2: Configuration
+[PROGRESS] 15:01:27 tutorial cell 2 took 0s
+[PROGRESS] 15:01:27 tutorial [tvm] cell 4: Helpers (run in every session)
+Platform: kaggle, session: tvm, python: /tmp/ai624_venvs/tvm/bin/python, CPUs usable: [0, 1, 2, 3]
+[PROGRESS] 15:01:28 tutorial cell 4 took 0s
+[PROGRESS] 15:01:28 tutorial [tvm] cell 6: Install (run before importing torch)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+fresh-process import: Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+0.25.0 0.1.12
+[PROGRESS] 15:03:10 tutorial cell 6 took 103s
+[PROGRESS] 15:03:10 tutorial [tvm] cell 8: Working directory
+WORK:    /kaggle/working/ai624_a5
+SCRATCH: /tmp/ai624_scratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  864K   20G   1% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+
+[PROGRESS] 15:03:10 tutorial cell 8 took 0s
+[PROGRESS] 15:03:10 tutorial [tvm] cell 10: def env_report():
+session: tvm
+python: 3.13.18
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+vcpus: 4
+threads used: 2
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4399.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                        
+[PASS] C1 environment report: kaggle, 4 vCPUs, GPU present: False
+[PROGRESS] 15:03:11 tutorial cell 10 took 0s
+[PROGRESS] 15:03:11 tutorial [tvm] cell 12: import numpy as np
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 361105.06 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 644443.18 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 494670.28 examples/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (283287 > 1024). Running this sequence through the model will result in indexing errors
+[PASS] C2 evaluation data: images (200, 3, 224, 224), windows (50, 128)
+[PROGRESS] 15:03:33 tutorial cell 12 took 22s
+[PROGRESS] 15:03:33 tutorial [tvm] cell 14: if SESSION in ('tvm', 'litert'):
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  0%|          | 0.00/44.7M [00:00<?, ?B/s] 17%|█▋        | 7.75M/44.7M [00:00<00:00, 81.0MB/s] 61%|██████▏   | 27.4M/44.7M [00:00<00:00, 154MB/s] 100%|██████████| 44.7M/44.7M [00:00<00:00, 163MB/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2282.52it/s]
+[PASS] C3 ResNet-18 export: max abs diff 0.00e+00
+[PASS] C4 GPT-2 export: max abs diff 0.00e+00
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+
+ResNet-18: 69 operator nodes as exported, 91 after run_decompositions()
+     20  aten.conv2d.default
+     20  aten.batch_norm.default
+     17  aten.relu_.default
+      8  aten.add_.Tensor
+      1  aten.max_pool2d.default
+      1  aten.adaptive_avg_pool2d.default
+      1  aten.flatten.using_ints
+      1  aten.linear.default
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+
+GPT-2: 618 operator nodes as exported, 763 after run_decompositions()
+    134  aten.view.default
+     64  aten.add.Tensor
+     60  aten.transpose.int
+     60  aten.mul.Tensor
+     48  aten.addmm.default
+     37  aten.dropout.default
+     36  <built-in function getitem>
+     25  aten.layer_norm.default
+     24  aten.matmul.default
+     15  aten._assert_tensor_metadata.default
+[PROGRESS] 15:03:48 tutorial cell 14 took 16s
+[PROGRESS] 15:03:48 tutorial [tvm] cell 16: if SESSION in ('tvm', 'litert'):
+Saved:
+  /kaggle/working/ai624_a5/models/resnet18.pt2  (47.6 MB)
+  /kaggle/working/ai624_a5/models/gpt2.pt2  (499.1 MB)
+
+On your own computer:
+  pip install ai-edge-model-explorer==0.1.34 torch==2.13.0
+  model-explorer resnet18.pt2 gpt2.pt2
+[PROGRESS] 15:03:50 tutorial cell 16 took 2s
+[PROGRESS] 15:03:50 tutorial [tvm] cell 18: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 15:03:51 tutorial cell 18 took 0s
+[PROGRESS] 15:03:51 tutorial [tvm] cell 20: if SESSION == 'tvm':
+[PASS] T1 import and build info: {'apache-tvm': '0.25.0', 'apache-tvm-ffi': '0.1.12'}, USE_LLVM=ON, LLVM 22
+host target:    {"kind":"llvm","tag":"","keys":["cpu"],"num-cores":2,"mcpu":"broadwell"}
+generic target: {"kind":"llvm","tag":"","keys":["cpu"],"mtriple":"x86_64-conda-linux-gnu"}
+host     SIMD features: avx avx2 fma sse sse2 sse3 sse4.1 sse4.2
+generic  SIMD features: sse sse2
+[PASS] T2 host target: {"kind":"llvm","tag":"","keys":["cpu"],"num-cores":2,"mcpu":"broadwell"}
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[90;03m# from tvm.script import ir as I[39;00m
+[90;03m# from tvm.script import relax as R[39;00m
+
+[95;03m@I[39;00m[35;01m.[39;00mir_module
+[32;01mclass[39;00m [34;01mModule[39;00m:
+    [95;03m@R[39;00m[35;01m.[39;00mfunction
+    [32;01mdef[39;00m [34;01mmain[39;00m(x: R[35;01m.[39;00mTensor(([92m1[39m, [92m3[39m, [92m16[39m, [92m16[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m), p_conv_weight: R[35;01m.[39;00mTensor(([92m8[39m, [92m3[39m, [92m3[39m, [92m3[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m), p_conv_bias: R[35;01m.[39;00mTensor(([92m8[39m,), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m), p_fc_weight: R[35;01m.[39;00mTensor(([92m4[39m, [92m8[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m), p_fc_bias: R[35;01m.[39;00mTensor(([92m4[39m,), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m)) [35;01m-[39;00m[35;01m>[39;00m R[35;01m.[39;00mTuple(R[35;01m.[39;00mTensor(([92m1[39m, [92m4[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m)):
+        R[35;01m.[39;00mfunc_attr({[33m"[39m[33mnum_input[39m[33m"[39m: [92m1[39m})
+        [32;01mwith[39;00m R[35;01m.[39;00mdataflow():
+            lv: R[35;01m.[39;00mTensor(([92m1[39m, [92m8[39m, [92m16[39m, [92m16[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mnn[35;01m.[39;00mconv2d(x, p_conv_weight, strides[35;01m=[39;00m[[92m1[39m, [92m1[39m], padding[35;01m=[39;00m[[92m1[39m, [92m1[39m, [92m1[39m, [92m1[39m], dilation[35;01m=[39;00m[[92m1[39m, [92m1[39m], groups[35;01m=[39;00m[92m1[39m, data_layout[35;01m=[39;00m[33m"[39m[33mNCHW[39m[33m"[39m, kernel_layout[35;01m=[39;00m[33m"[39m[33mOIHW[39m[33m"[39m, out_layout[35;01m=[39;00m[33m"[39m[33mNCHW[39m[33m"[39m, out_dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m)
+            lv1: R[35;01m.[39;00mTensor(([92m1[39m, [92m8[39m, [92m1[39m, [92m1[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mreshape(p_conv_bias, R[35;01m.[39;00mshape([[92m1[39m, [92m8[39m, [92m1[39m, [92m1[39m]))
+            lv2: R[35;01m.[39;00mTensor(([92m1[39m, [92m8[39m, [92m16[39m, [92m16[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00madd(lv, lv1)
+            lv3: R[35;01m.[39;00mTensor(([92m1[39m, [92m8[39m, [92m16[39m, [92m16[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mnn[35;01m.[39;00mrelu(lv2)
+            lv4: R[35;01m.[39;00mTensor(([92m1[39m, [92m8[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mmean(lv3, axis[35;01m=[39;00m[[92m2[39m, [92m3[39m], keepdims[35;01m=[39;00m[32;01mFalse[39;00m)
+            lv5: R[35;01m.[39;00mTensor(([92m8[39m, [92m4[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mpermute_dims(p_fc_weight, axes[35;01m=[39;00m[[92m1[39m, [92m0[39m])
+            lv6: R[35;01m.[39;00mTensor(([92m1[39m, [92m4[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mmatmul(lv4, lv5, out_dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m)
+            lv7: R[35;01m.[39;00mTensor(([92m1[39m, [92m4[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00madd(p_fc_bias, lv6)
+            lv8: R[35;01m.[39;00mTensor(([92m1[39m, [92m4[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m) [35;01m=[39;00m R[35;01m.[39;00mnn[35;01m.[39;00mgelu(lv7)
+            gv: R[35;01m.[39;00mTuple(R[35;01m.[39;00mTensor(([92m1[39m, [92m4[39m), dtype[35;01m=[39;00m[33m"[39m[33mfloat32[39m[33m"[39m)) [35;01m=[39;00m (lv8,)
+            R[35;01m.[39;00moutput(gv)
+        [32;01mreturn[39;00m gv
+
+[PROGRESS] 15:03:53 tutorial cell 20 took 2s
+[PROGRESS] 15:03:53 tutorial [tvm] cell 23: if SESSION == 'tvm':
+stage                  relax_ops call_tir  fused primfuncs
+import                         9        0      0         0
+LegalizeOps                    0        9      0         9
+AnnotateTIROpPattern           0        9      0         9
+FuseOps                        0        3      0         9
+FuseTIR                        0        5      0         5
+DeadCodeElimination            0        5      0         5
+
+Operator patterns after AnnotateTIROpPattern:
+  conv2d                       OutEWiseFusable
+  reshape                      Injective
+  add                          ElemWise
+  relu                         ElemWise
+  mean                         OutEWiseFusable
+  transpose                    Injective
+  matmul                       OutEWiseFusable
+  add1                         ElemWise
+  gelu                         ElemWise
+
+Kernels after fusion: ['reshape', 'mean', 'transpose', 'fused_conv2d_add_relu', 'fused_matmul_add1_gelu']
+[PASS] T4 pass pipeline: {'import': {'relax_ops': 9, 'call_tir': 0, 'fused_fn_calls': 0, 'primfuncs': 0}, 'LegalizeOps': {'relax_ops': 0, 'call_tir': 9, 'fused_fn_calls': 0, 'primfuncs': 9}, 'AnnotateTIROpPattern': {'relax_ops': 0, 'call_tir': 9, 'fused_fn_calls': 0, 'primfuncs': 9}, 'FuseOps': {'relax_ops': 0, 'call_tir': 3, 'fused_fn_calls': 0, 'primfuncs': 9}, 'FuseTIR': {'relax_ops': 0, 'call_tir': 5, 'fused_fn_calls': 0, 'primfuncs': 5}, 'DeadCodeElimination': {'relax_ops': 0, 'call_tir': 5, 'fused_fn_calls': 0, 'primfuncs': 5}}
+[PROGRESS] 15:03:53 tutorial cell 23 took 0s
+[PROGRESS] 15:03:53 tutorial [tvm] cell 25: if SESSION == 'tvm':
+Showing fused_conv2d_add_relu
+[90;03m# from tvm.script import tirx as T[39;00m
+[90;03m# from tvm.tirx.layout import Axis[39;00m
+
+[95;03m@T[39;00m[35;01m.[39;00mprim_func(private[35;01m=[39;00m[32;01mTrue[39;00m, s_tir[35;01m=[39;00m[32;01mTrue[39;00m)
+[32;01mdef[39;00m [34;01mmain[39;00m(x: T[35;01m.[39;00mBuffer((T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m)), [33m"[39m[33mfloat32[39m[33m"[39m), p_conv_weight: T[35;01m.[39;00mBuffer((T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m3[39m)), [33m"[39m[33mfloat32[39m[33m"[39m), lv1: T[35;01m.[39;00mBuffer((T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m1[39m)), [33m"[39m[33mfloat32[39m[33m"[39m), compute_intermediate: T[35;01m.[39;00mBuffer((T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m)), [33m"[39m[33mfloat32[39m[33m"[39m)):
+    T[35;01m.[39;00mfunc_attr({[33m"[39m[33mtirx.noalias[39m[33m"[39m: [32;01mTrue[39;00m})
+    [90;03m# with T.sblock("root"):[39;00m
+    pad_temp [35;01m=[39;00m T[35;01m.[39;00msblock_alloc_buffer((T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m18[39m), T[35;01m.[39;00mint64([92m18[39m)))
+    conv2d_nchw_intermediate [35;01m=[39;00m T[35;01m.[39;00msblock_alloc_buffer((T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m)))
+    T_add_intermediate [35;01m=[39;00m T[35;01m.[39;00msblock_alloc_buffer((T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m)))
+    [32;01mfor[39;00m i0, i1, i2, i3 [32;01min[39;00m T[35;01m.[39;00mgrid(T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m18[39m), T[35;01m.[39;00mint64([92m18[39m)):
+        [32;01mwith[39;00m T[35;01m.[39;00msblock([33m"[39m[33mpad_temp[39m[33m"[39m):
+            v_i0, v_i1, v_i2, v_i3 [35;01m=[39;00m T[35;01m.[39;00maxis[35;01m.[39;00mremap([33m"[39m[33mSSSS[39m[33m"[39m, [i0, i1, i2, i3])
+            T[35;01m.[39;00mreads(x[v_i0, v_i1, v_i2 [35;01m-[39;00m T[35;01m.[39;00mint64([92m1[39m), v_i3 [35;01m-[39;00m T[35;01m.[39;00mint64([92m1[39m)])
+            T[35;01m.[39;00mwrites(pad_temp[v_i0, v_i1, v_i2, v_i3])
+            pad_temp[v_i0, v_i1, v_i2, v_i3] [35;01m=[39;00m T[35;01m.[39;00mif_then_else(T[35;01m.[39;00mint64([92m1[39m) [35;01m<[39;00m[35;01m=[39;00m v_i2 [32;01mand[39;00m v_i2 [35;01m<[39;00m T[35;01m.[39;00mint64([92m17[39m) [32;01mand[39;00m T[35;01m.[39;00mint64([92m1[39m) [35;01m<[39;00m[35;01m=[39;00m v_i3 [32;01mand[39;00m v_i3 [35;01m<[39;00m T[35;01m.[39;00mint64([92m17[39m), x[v_i0, v_i1, v_i2 [35;01m-[39;00m T[35;01m.[39;00mint64([92m1[39m), v_i3 [35;01m-[39;00m T[35;01m.[39;00mint64([92m1[39m)], T[35;01m.[39;00mfloat32([92m0.0[39m))
+    [32;01mfor[39;00m nn, ff, yy, xx, rc, ry, rx [32;01min[39;00m T[35;01m.[39;00mgrid(T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m3[39m), T[35;01m.[39;00mint64([92m3[39m)):
+        [32;01mwith[39;00m T[35;01m.[39;00msblock([33m"[39m[33mconv2d_nchw[39m[33m"[39m):
+            v_nn, v_ff, v_yy, v_xx, v_rc, v_ry, v_rx [35;01m=[39;00m T[35;01m.[39;00maxis[35;01m.[39;00mremap([33m"[39m[33mSSSSRRR[39m[33m"[39m, [nn, ff, yy, xx, rc, ry, rx])
+            T[35;01m.[39;00mreads(pad_temp[v_nn, v_rc, v_yy [35;01m+[39;00m v_ry, v_xx [35;01m+[39;00m v_rx], p_conv_weight[v_ff, v_rc, v_ry, v_rx])
+            T[35;01m.[39;00mwrites(conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx])
+            [32;01mwith[39;00m T[35;01m.[39;00minit():
+                conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] [35;01m=[39;00m T[35;01m.[39;00mfloat32([92m0.0[39m)
+            conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] [35;01m=[39;00m conv2d_nchw_intermediate[v_nn, v_ff, v_yy, v_xx] [35;01m+[39;00m pad_temp[v_nn, v_rc, v_yy [35;01m+[39;00m v_ry, v_xx [35;01m+[39;00m v_rx] [35;01m*[39;00m p_conv_weight[v_ff, v_rc, v_ry, v_rx]
+    [32;01mfor[39;00m ax0, ax1, ax2, ax3 [32;01min[39;00m T[35;01m.[39;00mgrid(T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m)):
+        [32;01mwith[39;00m T[35;01m.[39;00msblock([33m"[39m[33mT_add[39m[33m"[39m):
+            v_ax0, v_ax1, v_ax2, v_ax3 [35;01m=[39;00m T[35;01m.[39;00maxis[35;01m.[39;00mremap([33m"[39m[33mSSSS[39m[33m"[39m, [ax0, ax1, ax2, ax3])
+            T[35;01m.[39;00mreads(conv2d_nchw_intermediate[v_ax0, v_ax1, v_ax2, v_ax3], lv1[v_ax0, v_ax1, T[35;01m.[39;00mint64([92m0[39m), T[35;01m.[39;00mint64([92m0[39m)])
+            T[35;01m.[39;00mwrites(T_add_intermediate[v_ax0, v_ax1, v_ax2, v_ax3])
+            T_add_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] [35;01m=[39;00m conv2d_nchw_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] [35;01m+[39;00m lv1[v_ax0, v_ax1, T[35;01m.[39;00mint64([92m0[39m), T[35;01m.[39;00mint64([92m0[39m)]
+    [32;01mfor[39;00m i0, i1, i2, i3 [32;01min[39;00m T[35;01m.[39;00mgrid(T[35;01m.[39;00mint64([92m1[39m), T[35;01m.[39;00mint64([92m8[39m), T[35;01m.[39;00mint64([92m16[39m), T[35;01m.[39;00mint64([92m16[39m)):
+        [32;01mwith[39;00m T[35;01m.[39;00msblock([33m"[39m[33mcompute[39m[33m"[39m):
+            v_i0, v_i1, v_i2, v_i3 [35;01m=[39;00m T[35;01m.[39;00maxis[35;01m.[39;00mremap([33m"[39m[33mSSSS[39m[33m"[39m, [i0, i1, i2, i3])
+            T[35;01m.[39;00mreads(T_add_intermediate[v_i0, v_i1, v_i2, v_i3])
+            T[35;01m.[39;00mwrites(compute_intermediate[v_i0, v_i1, v_i2, v_i3])
+            compute_intermediate[v_i0, v_i1, v_i2, v_i3] [35;01m=[39;00m T[35;01m.[39;00mmax(T_add_intermediate[v_i0, v_i1, v_i2, v_i3], T[35;01m.[39;00mfloat32([92m0.0[39m))
+
+[PROGRESS] 15:03:53 tutorial cell 25 took 0s
+[PROGRESS] 15:03:53 tutorial [tvm] cell 27: if SESSION == 'tvm':
+variant                       kernels    max err   median ms
+PyTorch eager                       -          -      0.1125
+unfused, unscheduled                9   3.73e-08      0.0199   (compile 0.2s)
+fused, unscheduled                  5   3.73e-08      0.0173   (compile 0.2s)
+fused + DLight                      5   3.73e-08      0.0467   (compile 0.2s)
+fused + DLight, generic             5   3.73e-08      0.0482   (compile 0.2s)
+scheduled    by DLight: ['fused_conv2d_add_relu', 'fused_matmul_add1_gelu', 'mean']
+unscheduled  by DLight: ['reshape', 'transpose']
+[PASS] T3 tiny model end to end: max abs diff 3.73e-08
+[PROGRESS] 15:03:54 tutorial cell 27 took 1s
+[PROGRESS] 15:03:54 tutorial [tvm] cell 29: if SESSION == 'tvm':
+build                                   xmm            ymm            zmm         vfmadd ParallelLaunch
+fused, unscheduled                      218            572              0             63              0
+fused + DLight                          420             70              0             36              7
+fused + DLight, generic                 437              0              0              0              7
+[PASS] T5 generated code: 6 source dumps written to ir/
+[PROGRESS] 15:03:55 tutorial cell 29 took 1s
+[PROGRESS] 15:03:55 tutorial [tvm] cell 31: if SESSION == 'tvm':
+kernel                                       ms/run   calls       %
+fused_conv2d_add_relu                        0.0432       1   75.2%
+fused_matmul_add1_gelu                       0.0066       1   11.4%
+mean                                         0.0056       1    9.8%
+transpose                                    0.0021       1    3.6%
+total kernel time 0.0575 ms/run; VM builtins 0.0747 ms/run
+[PASS] T6 VM profiler: instrumentation produced 11 rows
+[PROGRESS] 15:03:55 tutorial cell 31 took 0s
+[PROGRESS] 15:03:55 tutorial [tvm] cell 33: if SESSION == 'tvm' and RUN_TUNING:
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+2026-12-01 15:03:58 [INFO] Logging directory: /kaggle/working/ai624_a5/tuning/tiny/logs
+2026-12-01 15:05:27 [INFO] LocalRunner: max_workers = 1
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #1: "transpose"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #2: "mean"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:172] Initializing Task #4: "reshape"
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  1 |              transpose |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  2 |                   mean |   2056 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 0
+Total latency (us): 0
+
+2026-12-01 15:05:30 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:05:35 [INFO] [task_scheduler.cc:206] Sending 4 sample(s) to builder
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+2026-12-01 15:07:05 [INFO] [task_scheduler.cc:216] Sending 4 valid sample(s) to runner
+2026-12-01 15:07:06 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:07:06 [INFO] [task_scheduler.cc:206] Sending 1 sample(s) to builder
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+2026-12-01 15:07:45 [INFO] [task_scheduler.cc:216] Sending 1 valid sample(s) to runner
+2026-12-01 15:07:46 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #2: "mean"
+2026-12-01 15:07:50 [INFO] [task_scheduler.cc:206] Sending 4 sample(s) to builder
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+2026-12-01 15:09:14 [INFO] [task_scheduler.cc:216] Sending 4 valid sample(s) to runner
+2026-12-01 15:09:15 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:09:35 [INFO] [task_scheduler.cc:206] Sending 4 sample(s) to builder
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+2026-12-01 15:11:00 [INFO] [task_scheduler.cc:216] Sending 4 valid sample(s) to runner
+2026-12-01 15:11:02 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:02 [INFO] [task_scheduler.cc:206] Sending 1 sample(s) to builder
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+2026-12-01 15:11:40 [INFO] [task_scheduler.cc:216] Sending 1 valid sample(s) to runner
+2026-12-01 15:11:40 [DEBUG] XGB iter   0: tr-p-rmse: 0.901082	tr-a-peak@32: 0.753853	tr-rmse: 0.492516	tr-rmse: 0.492516
+2026-12-01 15:11:40 [DEBUG] XGB iter  25: tr-p-rmse: 0.183141	tr-a-peak@32: 0.996605	tr-rmse: 0.490063	tr-rmse: 0.490063
+2026-12-01 15:11:40 [DEBUG] XGB iter  50: tr-p-rmse: 0.153697	tr-a-peak@32: 0.996605	tr-rmse: 0.491561	tr-rmse: 0.491561
+2026-12-01 15:11:41 [DEBUG] XGB iter  75: tr-p-rmse: 0.153695	tr-a-peak@32: 0.996605	tr-rmse: 0.491562	tr-rmse: 0.491562
+2026-12-01 15:11:41 [DEBUG] XGB iter 100: tr-p-rmse: 0.153695	tr-a-peak@32: 0.996605	tr-rmse: 0.491562	tr-rmse: 0.491562
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [58] tr-p-rmse:0.15369	tr-a-peak@32:0.99660	tr-rmse:0.49156	tr-rmse:0.49156 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  2 |                   mean |   2056 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 4
+Total latency (us): 0.0591914
+
+2026-12-01 15:11:41 [DEBUG] XGB iter   0: tr-p-rmse: 0.866605	tr-a-peak@32: 0.805798	tr-rmse: 0.484503	tr-rmse: 0.484503
+2026-12-01 15:11:41 [DEBUG] XGB iter  25: tr-p-rmse: 0.174011	tr-a-peak@32: 1.000000	tr-rmse: 0.438369	tr-rmse: 0.438369
+2026-12-01 15:11:41 [DEBUG] XGB iter  50: tr-p-rmse: 0.174851	tr-a-peak@32: 1.000000	tr-rmse: 0.437963	tr-rmse: 0.437963
+2026-12-01 15:11:41 [DEBUG] XGB iter  75: tr-p-rmse: 0.174851	tr-a-peak@32: 1.000000	tr-rmse: 0.437963	tr-rmse: 0.437963
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [25] tr-p-rmse:0.17401	tr-a-peak@32:1.00000	tr-rmse:0.43837	tr-rmse:0.43837 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 5
+Total latency (us): 2.00082
+
+2026-12-01 15:11:41 [DEBUG] XGB iter   0: tr-p-rmse: 0.578020	tr-a-peak@32: 0.892110	tr-rmse: 0.515106	tr-rmse: 0.515106
+2026-12-01 15:11:41 [DEBUG] XGB iter  25: tr-p-rmse: 0.209297	tr-a-peak@32: 1.000000	tr-rmse: 0.564169	tr-rmse: 0.564169
+2026-12-01 15:11:41 [DEBUG] XGB iter  50: tr-p-rmse: 0.209506	tr-a-peak@32: 1.000000	tr-rmse: 0.564009	tr-rmse: 0.564009
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [24] tr-p-rmse:0.20910	tr-a-peak@32:1.00000	tr-rmse:0.56432	tr-rmse:0.56432 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #2: "mean"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 9
+Total latency (us): 4.22693
+
+2026-12-01 15:11:41 [DEBUG] XGB iter   0: tr-p-rmse: 0.468402	tr-a-peak@32: 1.000000	tr-rmse: 0.506385	tr-rmse: 0.506385
+2026-12-01 15:11:41 [DEBUG] XGB iter  25: tr-p-rmse: 0.191089	tr-a-peak@32: 1.000000	tr-rmse: 0.563260	tr-rmse: 0.563260
+2026-12-01 15:11:41 [DEBUG] XGB iter  50: tr-p-rmse: 0.191192	tr-a-peak@32: 1.000000	tr-rmse: 0.563164	tr-rmse: 0.563164
+2026-12-01 15:11:41 [DEBUG] XGB stopped. Best iteration: [23] tr-p-rmse:0.19075	tr-a-peak@32:1.00000	tr-rmse:0.56358	tr-rmse:0.56358 
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |      
+  4 |                reshape |      1 |      1 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 13
+Total latency (us): 12.6551
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |      
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #3: "fused_conv2d_add_relu"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:282] Task #3 has finished. Remaining task(s): 4
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |      
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #2: "mean"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:282] Task #2 has finished. Remaining task(s): 3
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:41 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:42 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "transpose"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |      
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "transpose"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:282] Task #1 has finished. Remaining task(s): 2
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |      
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #0: "fused_matmul_add1_gelu"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:282] Task #0 has finished. Remaining task(s): 1
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:43 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:44 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:206] Sending 0 sample(s) to builder
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:216] Sending 0 valid sample(s) to runner
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "reshape"
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+2026-12-01 15:11:45 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "reshape"
+2026-12-01 15:11:46 [INFO] [task_scheduler.cc:282] Task #4 has finished. Remaining task(s): 0
+2026-12-01 15:11:46 [INFO] [task_scheduler.cc:342] 
+ ID |                   Name |   FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 | fused_matmul_add1_gelu |     84 |      1 |         1.4191 |       0.0592 |                0.0592 |      4 |    Y 
+  1 |              transpose |      1 |      1 |         0.0005 |       1.9416 |                1.9416 |      1 |    Y 
+  2 |                   mean |   2056 |      1 |         0.9236 |       2.2261 |                2.2261 |      4 |    Y 
+  3 |  fused_conv2d_add_relu | 114688 |      1 |        13.6077 |       8.4282 |                8.4282 |      4 |    Y 
+  4 |                reshape |      1 |      1 |         0.0509 |       0.0196 |                0.0196 |      1 |    Y 
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 14
+Total latency (us): 12.6747
+
+[15:11:46] /project/src/relax/transform/meta_schedule.cc:95: Warning: Creating JSONDatabase. Workload at: /kaggle/working/ai624_a5/tuning/tiny/database_workload.json, Tuning records at: /kaggle/working/ai624_a5/tuning/tiny/database_tuning_record.json
+tuned: 471s tuning + compile, max abs diff 2.24e-08, median 0.0367 ms
+schedule report: {'scheduled': ['reshape', 'mean', 'transpose', 'fused_conv2d_add_relu', 'fused_matmul_add1_gelu'], 'unscheduled': []}
+[15:11:46] /project/src/relax/transform/meta_schedule.cc:95: Warning: Creating JSONDatabase. Workload at: /kaggle/working/ai624_a5/tuning/tiny/database_workload.json, Tuning records at: /kaggle/working/ai624_a5/tuning/tiny/database_tuning_record.json
+rebuilt from saved records in 0.4s
+[PASS] T8 MetaSchedule: tuned in 471s, reused in 0.4s
+[PROGRESS] 15:11:47 tutorial cell 33 took 472s
+[PROGRESS] 15:11:47 tutorial [tvm] cell 35: if SESSION == 'tvm':
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+resnet18 {'relax_ops': 72, 'call_tir': 0, 'fused_fn_calls': 0, 'primfuncs': 0}
+  compiled (fused + DLight) in 4.4s
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+gpt2 {'relax_ops': 690, 'call_tir': 0, 'fused_fn_calls': 0, 'primfuncs': 0}
+[15:11:55] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:11:55] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:55] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:56] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:11:57] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+  compiled (fused + DLight) in 2.9s
+[PASS] T7 full models: ResNet-18 and GPT-2 import and compile
+[PROGRESS] 15:11:58 tutorial cell 35 took 11s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 38: if SESSION == 'litert':
+[PROGRESS] 15:11:58 tutorial cell 38 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 40: if SESSION == 'litert':
+[PROGRESS] 15:11:58 tutorial cell 40 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 42: if SESSION == 'litert':
+[PROGRESS] 15:11:58 tutorial cell 42 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 44: if SESSION == 'litert':
+[PROGRESS] 15:11:58 tutorial cell 44 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 46: if SESSION == 'litert':
+[PROGRESS] 15:11:58 tutorial cell 46 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 48: if SESSION == 'litert':
+[PROGRESS] 15:11:58 tutorial cell 48 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 51: if SESSION == 'llamacpp':
+[PROGRESS] 15:11:58 tutorial cell 51 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 53: if SESSION == 'llamacpp':
+[PROGRESS] 15:11:58 tutorial cell 53 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 55: if SESSION == 'llamacpp':
+[PROGRESS] 15:11:58 tutorial cell 55 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 57: if SESSION == 'llamacpp':
+[PROGRESS] 15:11:58 tutorial cell 57 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 59: if SESSION == 'llamacpp':
+[PROGRESS] 15:11:58 tutorial cell 59 took 0s
+[PROGRESS] 15:11:58 tutorial [tvm] cell 61: for k, v in RESULTS.items():
+PASS   C1 environment report: kaggle, 4 vCPUs, GPU present: False
+PASS   C2 evaluation data: images (200, 3, 224, 224), windows (50, 128)
+PASS   C3 ResNet-18 export: max abs diff 0.00e+00
+PASS   C4 GPT-2 export: max abs diff 0.00e+00
+MANUAL C5 Model Explorer: manual check: did both graphs render?
+PASS   T1 import and build info: {'apache-tvm': '0.25.0', 'apache-tvm-ffi': '0.1.12'}, USE_LLVM=ON, LLVM 22
+PASS   T2 host target: {"kind":"llvm","tag":"","keys":["cpu"],"num-cores":2,"mcpu":"broadwell"}
+PASS   T4 pass pipeline: {'import': {'relax_ops': 9, 'call_tir': 0, 'fused_fn_calls': 0, 'primfuncs': 0}, 'LegalizeOps': {'relax_ops': 0, 'call_t
+PASS   T3 tiny model end to end: max abs diff 3.73e-08
+PASS   T5 generated code: 6 source dumps written to ir/
+PASS   T6 VM profiler: instrumentation produced 11 rows
+PASS   T8 MetaSchedule: tuned in 471s, reused in 0.4s
+PASS   T7 full models: ResNet-18 and GPT-2 import and compile
+
+All automated checks passed.
+[PROGRESS] 15:11:58 tutorial cell 61 took 0s
+[PROGRESS] 15:11:59 START tvm_a:T1
+[PROGRESS] 15:11:59 T1 resnet18: decompositions, histograms, export check, FLOP count
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[PROGRESS] 15:12:02 T1 gpt2: decompositions, histograms, export check, FLOP count
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[PROGRESS] 15:12:09 DONE tvm_a:T1 in 0.2 min
+[PROGRESS] 15:12:09 START tvm_a:T2.1
+[PROGRESS] 15:12:09 T2.1 importing resnet18 into Relax
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[PROGRESS] 15:12:10 T2.1 importing gpt2 into Relax
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[PROGRESS] 15:12:14 DONE tvm_a:T2.1 in 0.1 min
+[PROGRESS] 15:12:14 START tvm_a:T2.2
+[PROGRESS] 15:12:14 T2.2 pass-by-pass lowering for resnet18
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+stage                  relax_ops call_tir  fused primfuncs
+import                        72        0      0         0
+LegalizeOps                    1       72      0        32
+AnnotateTIROpPattern           1       72      0        32
+FuseOps                        1       25      0        32
+FuseTIR                        0       42      0        28
+DeadCodeElimination            0       42      0        28
+[PROGRESS] 15:12:15 T2.2 pass-by-pass lowering for gpt2
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[15:12:18] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:12:18] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:12:18] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+stage                  relax_ops call_tir  fused primfuncs
+import                       694        0      0         0
+LegalizeOps                    3      689      0        82
+AnnotateTIROpPattern           3      689      0        82
+FuseOps                        1       96      0        82
+FuseTIR                        1      274      0        39
+DeadCodeElimination            1      274      0        39
+[PROGRESS] 15:12:19 DONE tvm_a:T2.2 in 0.1 min
+[PROGRESS] 15:12:19 START tvm_a:T2.3a
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[PROGRESS] 15:12:20 T2.3 resnet18 unscheduled build
+[15:12:24] /project/src/relax/transform/meta_schedule.cc:95: Warning: Creating JSONDatabase. Workload at: /kaggle/working/ai624_a5/tuning/_no_records/database_workload.json, Tuning records at: /kaggle/working/ai624_a5/tuning/_no_records/database_tuning_record.json
+[PROGRESS] 15:14:10 T2.3 resnet18 dlight build
+[15:14:14] /project/src/relax/transform/meta_schedule.cc:95: Warning: Creating JSONDatabase. Workload at: /kaggle/working/ai624_a5/tuning/_no_records/database_workload.json, Tuning records at: /kaggle/working/ai624_a5/tuning/_no_records/database_tuning_record.json
+/usr/lib/python3.13/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[PROGRESS] 15:15:27 T2.3 gpt2 unscheduled build
+[15:15:27] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:15:27] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:27] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:28] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:15:29] /project/src/relax/transform/meta_schedule.cc:95: Warning: Creating JSONDatabase. Workload at: /kaggle/working/ai624_a5/tuning/_no_records/database_workload.json, Tuning records at: /kaggle/working/ai624_a5/tuning/_no_records/database_tuning_record.json
+[15:15:29] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[PROGRESS] 15:15:32 T2.3 gpt2 unscheduled: profiling (1 warm-up + 2 runs, ~30-60 s each)
+[PROGRESS] 15:19:32 T2.3 gpt2 dlight build
+[15:19:32] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:19:32] /project/include/tvm/topi/transform.h:1256: Warning: Fast mode segfaults when there are out-of-bounds indices. Make sure input indices are in bound
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:32] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[15:19:34] /project/src/relax/transform/meta_schedule.cc:95: Warning: Creating JSONDatabase. Workload at: /kaggle/working/ai624_a5/tuning/_no_records/database_workload.json, Tuning records at: /kaggle/working/ai624_a5/tuning/_no_records/database_tuning_record.json
+[15:19:34] /project/src/tirx/op/op.cc:886: Warning: Detected pow(x, y) where y >= 3, it is recommended to avoid this as it may lead to uninteded behaviors when x < 0. Perhaps with `x * x * x ...` or `pow(x, 2) * pow(x, 2) ...`.
+[PROGRESS] 15:19:36 T2.3 gpt2 dlight: profiling (1 warm-up + 2 runs, ~30-60 s each)
+[PROGRESS] 15:21:25 T2.3 gpt2 dlight: latency (2 warm-up + 5 timed runs)
+[PROGRESS] 15:26:19 DONE tvm_a:T2.3a in 14.0 min
+[PROGRESS] 15:26:19 job tvm_a finished in 24.9 min

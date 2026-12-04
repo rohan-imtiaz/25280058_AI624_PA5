@@ -1,0 +1,1 @@
+{"tune_seconds": 914.8389121069995, "tune_trials": 224, "trials_per_task": 32, "tune_ops": ["matmul"]}

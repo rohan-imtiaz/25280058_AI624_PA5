@@ -1,0 +1,2 @@
+# One "job:task" per line: run again on the next resumed run even though it finished.
+llama_d:T9

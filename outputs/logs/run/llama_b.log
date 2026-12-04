@@ -1,0 +1,1591 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 15:48:56 job llama_b (session llamacpp, mode full): executing the tutorial notebook
+[PROGRESS] 15:48:56 tutorial [llamacpp] cell 2: Configuration
+[PROGRESS] 15:48:56 tutorial cell 2 took 0s
+[PROGRESS] 15:48:56 tutorial [llamacpp] cell 4: Helpers (run in every session)
+Platform: kaggle, session: llamacpp, python: /tmp/ai624_venvs/llamacpp/bin/python, CPUs usable: [0, 1, 2, 3]
+[PROGRESS] 15:48:56 tutorial cell 4 took 0s
+[PROGRESS] 15:48:56 tutorial [llamacpp] cell 6: Install (run before importing torch)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 15:48:56 tutorial cell 6 took 1s
+[PROGRESS] 15:48:56 tutorial [llamacpp] cell 8: Working directory
+WORK:    /kaggle/working/ai624_a5
+SCRATCH: /tmp/ai624_scratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  3.6G   16G  19% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+
+[PROGRESS] 15:48:56 tutorial cell 8 took 0s
+[PROGRESS] 15:48:56 tutorial [llamacpp] cell 10: def env_report():
+session: llamacpp
+python: 3.13.18
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+vcpus: 4
+threads used: 2
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4399.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                   
+[PASS] C1 environment report: kaggle, 4 vCPUs, GPU present: False
+[PROGRESS] 15:48:57 tutorial cell 10 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 12: import numpy as np
+[PASS] C2 evaluation data: windows (50, 128), text files present
+[PROGRESS] 15:48:57 tutorial cell 12 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 14: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 15:48:57 tutorial cell 14 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 16: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 15:48:57 tutorial cell 16 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 18: if SESSION in ('tvm', 'litert'):
+[PROGRESS] 15:48:57 tutorial cell 18 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 20: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 20 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 23: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 23 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 25: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 25 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 27: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 27 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 29: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 29 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 31: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 31 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 33: if SESSION == 'tvm' and RUN_TUNING:
+[PROGRESS] 15:48:57 tutorial cell 33 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 35: if SESSION == 'tvm':
+[PROGRESS] 15:48:57 tutorial cell 35 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 38: if SESSION == 'litert':
+[PROGRESS] 15:48:57 tutorial cell 38 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 40: if SESSION == 'litert':
+[PROGRESS] 15:48:57 tutorial cell 40 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 42: if SESSION == 'litert':
+[PROGRESS] 15:48:57 tutorial cell 42 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 44: if SESSION == 'litert':
+[PROGRESS] 15:48:57 tutorial cell 44 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 46: if SESSION == 'litert':
+[PROGRESS] 15:48:57 tutorial cell 46 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 48: if SESSION == 'litert':
+[PROGRESS] 15:48:57 tutorial cell 48 took 0s
+[PROGRESS] 15:48:57 tutorial [llamacpp] cell 51: if SESSION == 'llamacpp':
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- ggml version: 0.29.0
+-- ggml commit:  0c6dca2
+-- Generating embedded license file for target: llama-app
+-- Configuring done (0.2s)
+-- Generating done (0.6s)
+-- Build files have been written to: /tmp/ai624_scratch/llama.cpp/build
+[100%] Built target llama-common
+[100%] Built target llama-imatrix
+[  0%] Built target llama-common-base
+[  0%] Built target cpp-httplib
+[  5%] Built target ggml-base
+[ 20%] Built target ggml-cpu
+[ 23%] Built target ggml
+[ 55%] Built target llama
+[ 97%] Built target llama-common
+[100%] Built target llama-eval-callback
+[PASS] G1 build: 0.0 min, missing: []
+[PASS] G2 version: b12223 (commit 0c6dca2); version: 0.9.0-dev (build 1, commit 0c6dca2)
+built with GNU 13.3.0 for Linux x86_64
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+[PROGRESS] 15:49:03 tutorial cell 51 took 6s
+[PROGRESS] 15:49:03 tutorial [llamacpp] cell 53: if SESSION == 'llamacpp':
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1128.11it/s]
+metadata keys: ['GGUF.version', 'GGUF.tensor_count', 'GGUF.kv_count', 'general.architecture', 'general.type', 'general.name', 'general.finetune', 'general.size_label', 'gpt2.block_count', 'gpt2.context_length', 'gpt2.embedding_length', 'gpt2.feed_forward_length', 'gpt2.attention.head_count', 'gpt2.attention.layer_norm_epsilon', 'general.file_type', 'general.quantization_version', 'tokenizer.ggml.model', 'tokenizer.ggml.pre', 'tokenizer.ggml.tokens', 'tokenizer.ggml.token_type', 'tokenizer.ggml.merges', 'tokenizer.ggml.bos_token_id', 'tokenizer.ggml.eos_token_id', 'tokenizer.ggml.add_bos_token', 'tokenizer.ggml.add_eos_token']
+blk.0.attn_qkv.bias          F32   [np.uint64(2304)]
+blk.0.attn_qkv.weight        F32   [np.uint64(768), np.uint64(2304)]
+blk.0.attn_output.bias       F32   [np.uint64(768)]
+blk.0.attn_output.weight     F32   [np.uint64(768), np.uint64(768)]
+blk.0.attn_norm.bias         F32   [np.uint64(768)]
+blk.0.attn_norm.weight       F32   [np.uint64(768)]
+blk.0.ffn_norm.bias          F32   [np.uint64(768)]
+blk.0.ffn_norm.weight        F32   [np.uint64(768)]
+[PASS] G3 GPT-2 conversion: 148 tensors, 500 MB
+* File is LITTLE endian, script is running on a LITTLE endian host.
+* Dumping 25 key/value pair(s)
+      1: UINT32     |        1 | GGUF.version = 3
+      2: UINT64     |        1 | GGUF.tensor_count = 148
+      3: UINT64     |        1 | GGUF.kv_count = 22
+      4: STRING     |        1 | general.architecture = 'gpt2'
+      5: STRING     |        1 | general.type = 'model'
+      6: STRING     |        1 | general.name = '607a30d783dfa663caf39e06633721c8d4cfcd7e'
+      7: STRING     |        1 | general.finetune = '607a30d783dfa663caf39e06633721c8d4cfcd7e'
+      8: STRING     |        1 | general.size_label = '124M'
+      9: UINT32     |        1 | gpt2.block_count = 12
+     10: UINT32     |        1 | gpt2.context_length = 1024
+     11: UINT32     |        1 | gpt2.embedding_length = 768
+     12: UINT32     |        1 | gpt2.feed_forward_length = 3072
+     13: UINT32     |        1 | gpt2.attention.head_count = 12
+     14: FLOAT32    |        1 | gpt2.attention.layer_norm_epsilon = 9.999999747378752e-06
+     15: UINT32     |        1 | general.file_type = 0
+     16: UINT32     |        1 | general.quantization_version = 2
+     17: STRING     |        1 | tokenizer.ggml.model = 'gpt2'
+     18: STRING     |        1 | tokenizer.ggml.pre = 'gpt-2'
+     19: [STRING]   |    50257 | tokenizer.ggml.tokens = ['!', '"', '#', '$', '%', '&', ...]
+     20: [INT32]    |    50257 | tokenizer.ggml.token_type = [1, 1, 1, 1, 1, 1, ...]
+     21: [STRING]   |    50000 | tokenizer.ggml.merges = ['Ġ t', 'Ġ a', 'h e', 'i n', 'r e', 'o n', ...]
+     22: UINT32     |        1 | tokenizer.ggml.bos_token_id = 50256
+     23: UINT32     |        1 | tokenizer.ggml.eos_token_id = 50256
+     24: BOOL       |        1 | tokenizer.ggml.add_bos_token = False
+     25: BOOL       |        1 | tokenizer.ggml.add_eos_token = False
+* Dumping 148 tensor(s)
+      1:       2304 |  2304,     1,     1,     1 | F32     | blk.0.attn_qkv.bias
+      2:    1769472 |   768,  2304,     1,     1 | F32     | blk.0.attn_qkv.weight
+      3:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_output.bias
+      4:     589824 |   768,   768,     1,     1 | F32     | blk.0.attn_output.weight
+      5:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_norm.bias
+      6:        768 |   768,     1,     1,     1 | F32     | blk.0.attn_norm.weight
+      7:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_norm.bias
+      8:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_norm.weight
+      9:       3072 |  3072,     1,     1,     1 | F32     | blk.0.ffn_up.bias
+     10:    2359296 |   768,  3072,     1,     1 | F32     | blk.0.ffn_up.weight
+     11:        768 |   768,     1,     1,     1 | F32     | blk.0.ffn_down.bias
+     12:    2359296 |  3072,   768,     1,     1 | F32     | blk.0.ffn_down.weight
+
+[PROGRESS] 15:49:10 tutorial cell 53 took 7s
+[PROGRESS] 15:49:10 tutorial [llamacpp] cell 55: if SESSION == 'llamacpp':
+blk.0.ffn_up.weight Q8_0
+  raw bytes: uint8 (3072, 816)   original weights: float32 (3072, 768)
+[PASS] G4 quantization: Q8_0 max error / max |w| = 0.0039
+[PROGRESS] 15:49:17 tutorial cell 55 took 7s
+[PROGRESS] 15:49:17 tutorial [llamacpp] cell 57: if SESSION == 'llamacpp':
+[PASS] G5 generation: The capital of France is the capital of the French Republic. The French Republic is a state of the French people, a state of the French people
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.1B Q8_0                 | 128.64 MiB |   124.44 M | CPU        |       2 |            pp64 |        412.36 ± 0.12 |
+| gpt2 0.1B Q8_0                 | 128.64 MiB |   124.44 M | CPU        |       2 |            tg16 |         96.52 ± 0.52 |
+
+build: 0c6dca2 (1)
+
+[PASS] G6 benchmark: pp and tg rows present
+common_debug_cb_eval:                     embd = (f32)   GET_ROWS(token_embd.weight{768, 50257, 1, 1}, inp_tokens{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   node_1 = (f32)   GET_ROWS(token_embd.weight{768, 50257, 1, 1}, inp_mixed_tokens{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   node_2 = (f32)        DUP(inp_mixed_embd{768, 2, 1, 1}, }) = {768, 2, 1, 1}
+common_debug_cb_eval:                   (view) = (f32)   SET_ROWS(node_1{768, 2, 1, 1}, inp_mixed_slots{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                 pos_embd = (f32)   GET_ROWS(position_embd.weight{768, 1024, 1, 1}, inp_pos{2, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                     inpL = (f32)        ADD(embd{768, 2, 1, 1}, pos_embd{768, 2, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   norm-0 = (f32)       NORM(inpL{768, 2, 1, 1}, }) = {768, 2, 1, 1}
+common_debug_cb_eval:                 norm_w-0 = (f32)        MUL(norm-0{768, 2, 1, 1}, blk.0.attn_norm.weight{768, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:              attn_norm-0 = (f32)        ADD(norm_w-0{768, 2, 1, 1}, blk.0.attn_norm.bias{768, 1, 1, 1}}) = {768, 2, 1, 1}
+common_debug_cb_eval:                   wqkv-0 = (f32)    MUL_MAT(blk.0.attn_qkv.weight{768, 2304, 1, 1}, attn_norm-0{768, 2, 1, 1}}) = {2304, 2, 1, 1}
+common_debug_cb_eval:                 wqkv_b-0 = (f32)        ADD(wqkv-0{2304, 2, 1, 1}, blk.0.attn_qkv.bias{2304, 1, 1, 1}}) = {2304, 2, 1, 1}
+common_debug_cb_eval:                   Qcur-0 = (f32)       VIEW(wqkv_b-0{2304, 2, 1, 1}, }) = {64, 12, 2, 1}
+[PASS] G7 graph inspection: 276 graph nodes printed
+[PASS] G8 perplexity: PPL 23.5820; system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+[PASS] G9 importance matrix: imatrix and quantize succeeded
+[PASS] G10 peak memory: 165 MB
+[PROGRESS] 15:49:35 tutorial cell 57 took 18s
+[PROGRESS] 15:49:35 tutorial [llamacpp] cell 59: if SESSION == 'llamacpp':
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Row lengths of 2-D tensors (multiple of 256?): {1536: (170, True), 8960: (28, True)}
+Q4_K_M file, share of weights by tensor type:
+  Q4_K    75.7%
+  Q6_K    24.3%
+  F32      0.0%
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |            pp64 |         38.92 ± 1.02 |
+| qwen2 1.5B Q4_K - Medium       |   1.04 GiB |     1.78 B | CPU        |       2 |            tg16 |         12.74 ± 0.06 |
+
+build: 0c6dca2 (1)
+
+[PASS] G11 LLM download: Qwen2.5-1.5B Q4_K_M benchmarked
+[PROGRESS] 15:49:55 tutorial cell 59 took 20s
+[PROGRESS] 15:49:55 START llama_b:T7.1
+[PROGRESS] 15:49:55 T7.1 measuring memory bandwidth (1 GiB arrays)
+[PROGRESS] 15:51:05 DONE llama_b:T7.1 in 1.2 min
+[PROGRESS] 15:51:05 START llama_b:T7.2
+[PROGRESS] 15:51:05 T7.2 llama-bench qwen F16 threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_F16_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf",
+    "model_type": "qwen2 1.5B F16",
+    "model_size": 3554465792,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T15:51:05Z",
+    "avg_ns": 29228837931,
+    "stddev_ns": 55402391,
+    "avg_ts": 17.516997,
+    "stddev_ts": 0.033251,
+    "samples_ns": [ 29140707488, 29278924498, 29255403503, 29259380277, 29209773890 ],
+    "samples_ts": [ 17.5699, 17.487, 17.501, 17.4987, 17.5284 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf",
+    "model_type": "qwen2 1.5B F16",
+    "model_size": 3554465792,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T15:54:03Z",
+    "avg_ns": 43714968521,
+    "stddev_ns": 81780830,
+    "avg_ts": 2.928067,
+    "stddev_ts": 0.005477,
+    "samples_ns": [ 43763549997, 43609079468, 43689030997, 43689352179, 43823829964 ],
+    "samples_ts": [ 2.92481, 2.93517, 2.9298, 2.92978, 2.92079 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 15:57:42 T7.2 llama-bench qwen F16 threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_F16_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf",
+    "model_type": "qwen2 1.5B F16",
+    "model_size": 3554465792,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T15:57:42Z",
+    "avg_ns": 16888100009,
+    "stddev_ns": 4135998109,
+    "avg_ts": 31.312321,
+    "stddev_ts": 5.957647,
+    "samples_ns": [ 14391201250, 14349814253, 14407927543, 19439497339, 21852059664 ],
+    "samples_ts": [ 35.5773, 35.6799, 35.536, 26.3381, 23.4303 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf",
+    "model_type": "qwen2 1.5B F16",
+    "model_size": 3554465792,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T15:59:21Z",
+    "avg_ns": 23566470526,
+    "stddev_ns": 45551511,
+    "avg_ts": 5.431462,
+    "stddev_ts": 0.010492,
+    "samples_ns": [ 23585281709, 23531161577, 23632036839, 23566393171, 23517479336 ],
+    "samples_ts": [ 5.42711, 5.4396, 5.41638, 5.43146, 5.44276 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:01:19 T7.2 llama-bench qwen Q8_0 threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q8_0_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf",
+    "model_type": "qwen2 1.5B Q8_0",
+    "model_size": 1888581632,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:01:29Z",
+    "avg_ns": 34183782747,
+    "stddev_ns": 56595041,
+    "avg_ts": 14.977895,
+    "stddev_ts": 0.024810,
+    "samples_ns": [ 34115126561, 34238696967, 34223626173, 34210447314, 34131016720 ],
+    "samples_ts": [ 15.008, 14.9538, 14.9604, 14.9662, 15.001 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf",
+    "model_type": "qwen2 1.5B Q8_0",
+    "model_size": 1888581632,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:04:55Z",
+    "avg_ns": 26749119328,
+    "stddev_ns": 31921967,
+    "avg_ts": 4.785210,
+    "stddev_ts": 0.005709,
+    "samples_ns": [ 26753249166, 26718958327, 26794336761, 26760979321, 26718073068 ],
+    "samples_ts": [ 4.78447, 4.79061, 4.77713, 4.78308, 4.79076 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:07:09 T7.2 llama-bench qwen Q8_0 threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q8_0_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf",
+    "model_type": "qwen2 1.5B Q8_0",
+    "model_size": 1888581632,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:07:09Z",
+    "avg_ns": 17993750593,
+    "stddev_ns": 643494309,
+    "avg_ts": 28.482153,
+    "stddev_ts": 0.972762,
+    "samples_ns": [ 19140842259, 17688126429, 17660176827, 17681217324, 17798390128 ],
+    "samples_ts": [ 26.7491, 28.946, 28.9918, 28.9573, 28.7666 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf",
+    "model_type": "qwen2 1.5B Q8_0",
+    "model_size": 1888581632,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:08:57Z",
+    "avg_ns": 15987127125,
+    "stddev_ns": 228424984,
+    "avg_ts": 8.200399,
+    "stddev_ts": 1.276105,
+    "samples_ns": [ 14305219584, 15688535350, 21328398705, 14368598981, 14244883005 ],
+    "samples_ts": [ 8.94778, 8.15882, 6.00139, 8.90831, 8.98568 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:10:17 T7.2 llama-bench qwen Q4_K_M threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q4_K_M_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+    "model_type": "qwen2 1.5B Q4_K - Medium",
+    "model_size": 1111370240,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:10:24Z",
+    "avg_ns": 25145621856,
+    "stddev_ns": 40712471,
+    "avg_ts": 20.361440,
+    "stddev_ts": 0.032970,
+    "samples_ns": [ 25160031845, 25155188518, 25198968196, 25091220323, 25122700400 ],
+    "samples_ts": [ 20.3497, 20.3537, 20.3183, 20.4055, 20.38 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+    "model_type": "qwen2 1.5B Q4_K - Medium",
+    "model_size": 1111370240,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:12:55Z",
+    "avg_ns": 18989276883,
+    "stddev_ns": 14272944,
+    "avg_ts": 6.740649,
+    "stddev_ts": 0.005068,
+    "samples_ns": [ 18991976850, 18983663701, 19003885536, 18967711120, 18999147212 ],
+    "samples_ts": [ 6.73969, 6.74264, 6.73546, 6.74831, 6.73714 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:14:31 T7.2 llama-bench qwen Q4_K_M threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q4_K_M_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+    "model_type": "qwen2 1.5B Q4_K - Medium",
+    "model_size": 1111370240,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:14:32Z",
+    "avg_ns": 12967659870,
+    "stddev_ns": 53750135,
+    "avg_ts": 39.483378,
+    "stddev_ts": 0.163217,
+    "samples_ns": [ 12935764082, 12985229369, 12951943038, 13051717437, 12913645425 ],
+    "samples_ts": [ 39.5802, 39.4294, 39.5307, 39.2286, 39.648 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+    "model_type": "qwen2 1.5B Q4_K - Medium",
+    "model_size": 1111370240,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:15:50Z",
+    "avg_ns": 10462342347,
+    "stddev_ns": 35973610,
+    "avg_ts": 12.234469,
+    "stddev_ts": 0.041934,
+    "samples_ns": [ 10447770852, 10522400047, 10464716049, 10448565851, 10428258938 ],
+    "samples_ts": [ 12.2514, 12.1645, 12.2316, 12.2505, 12.2743 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:16:42 T7.2 llama-bench qwen Q2_K threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q2_K_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf",
+    "model_type": "qwen2 1.5B Q2_K - Medium",
+    "model_size": 746929664,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:16:46Z",
+    "avg_ns": 25718513430,
+    "stddev_ns": 58816471,
+    "avg_ts": 19.907921,
+    "stddev_ts": 0.045542,
+    "samples_ns": [ 25665742203, 25650152203, 25770895189, 25778108472, 25727669087 ],
+    "samples_ts": [ 19.9488, 19.9609, 19.8674, 19.8618, 19.9008 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf",
+    "model_type": "qwen2 1.5B Q2_K - Medium",
+    "model_size": 746929664,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:19:20Z",
+    "avg_ns": 18271798934,
+    "stddev_ns": 4266217414,
+    "avg_ts": 7.074945,
+    "stddev_ts": 0.761843,
+    "samples_ns": [ 16696860943, 21306342799, 19622457708, 16877910383, 16855422839 ],
+    "samples_ts": [ 7.66611, 6.0076, 6.52314, 7.58388, 7.594 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:20:52 T7.2 llama-bench qwen Q2_K threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q2_K_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf",
+    "model_type": "qwen2 1.5B Q2_K - Medium",
+    "model_size": 746929664,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:20:52Z",
+    "avg_ns": 13240039723,
+    "stddev_ns": 52380434,
+    "avg_ts": 38.671062,
+    "stddev_ts": 0.152743,
+    "samples_ns": [ 13191014689, 13280944008, 13205691583, 13212199866, 13310348471 ],
+    "samples_ts": [ 38.8143, 38.5515, 38.7712, 38.7521, 38.4663 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf",
+    "model_type": "qwen2 1.5B Q2_K - Medium",
+    "model_size": 746929664,
+    "model_n_params": 1777088000,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:22:12Z",
+    "avg_ns": 9095077476,
+    "stddev_ns": 27191252,
+    "avg_ts": 14.073648,
+    "stddev_ts": 0.042095,
+    "samples_ns": [ 9104298487, 9056675415, 9084259649, 9099573189, 9130580640 ],
+    "samples_ts": [ 14.0593, 14.1332, 14.0903, 14.0666, 14.0188 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:22:58 T7.2 llama-bench gpt2 F16 threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-f16.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_F16_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-f16.gguf",
+    "model_type": "gpt2 0.1B F16",
+    "model_size": 250695168,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:22:59Z",
+    "avg_ns": 2176595756,
+    "stddev_ns": 18153414,
+    "avg_ts": 235.242680,
+    "stddev_ts": 1.943167,
+    "samples_ns": [ 2162129662, 2171892767, 2168258460, 2172474723, 2208223171 ],
+    "samples_ts": [ 236.804, 235.739, 236.134, 235.676, 231.861 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-f16.gguf",
+    "model_type": "gpt2 0.1B F16",
+    "model_size": 250695168,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:23:12Z",
+    "avg_ns": 3939673621,
+    "stddev_ns": 13801225,
+    "avg_ts": 32.490320,
+    "stddev_ts": 0.113881,
+    "samples_ns": [ 3924459420, 3943991141, 3954922920, 3925883682, 3949110944 ],
+    "samples_ts": [ 32.616, 32.4544, 32.3647, 32.6041, 32.4124 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:23:32 T7.2 llama-bench gpt2 F16 threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-f16.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_F16_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-f16.gguf",
+    "model_type": "gpt2 0.1B F16",
+    "model_size": 250695168,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:23:32Z",
+    "avg_ns": 1108022357,
+    "stddev_ns": 4517502,
+    "avg_ts": 462.090682,
+    "stddev_ts": 1.883494,
+    "samples_ns": [ 1105374832, 1113921139, 1107696978, 1110768933, 1102349903 ],
+    "samples_ts": [ 463.191, 459.638, 462.22, 460.942, 464.462 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-f16.gguf",
+    "model_type": "gpt2 0.1B F16",
+    "model_size": 250695168,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:23:39Z",
+    "avg_ns": 2156489226,
+    "stddev_ns": 22633872,
+    "avg_ts": 59.360959,
+    "stddev_ts": 0.622400,
+    "samples_ns": [ 2144219418, 2185056077, 2173370978, 2128783879, 2151015782 ],
+    "samples_ts": [ 59.6954, 58.5797, 58.8947, 60.1282, 59.5068 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:23:50 T7.2 llama-bench gpt2 Q8_0 threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q8_0_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q8_0.gguf",
+    "model_type": "gpt2 0.1B Q8_0",
+    "model_size": 134883888,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:23:50Z",
+    "avg_ns": 2542277027,
+    "stddev_ns": 21225344,
+    "avg_ts": 201.405381,
+    "stddev_ts": 1.665072,
+    "samples_ns": [ 2531464673, 2537903910, 2536370793, 2579362530, 2526283231 ],
+    "samples_ts": [ 202.254, 201.741, 201.863, 198.499, 202.669 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q8_0.gguf",
+    "model_type": "gpt2 0.1B Q8_0",
+    "model_size": 134883888,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:24:06Z",
+    "avg_ns": 2438345350,
+    "stddev_ns": 13958703,
+    "avg_ts": 52.495985,
+    "stddev_ts": 0.299168,
+    "samples_ns": [ 2435133356, 2435853264, 2461348765, 2436178129, 2423213240 ],
+    "samples_ts": [ 52.5639, 52.5483, 52.004, 52.5413, 52.8224 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:24:18 T7.2 llama-bench gpt2 Q8_0 threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q8_0_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q8_0.gguf",
+    "model_type": "gpt2 0.1B Q8_0",
+    "model_size": 134883888,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:24:18Z",
+    "avg_ns": 1334377523,
+    "stddev_ns": 31253865,
+    "avg_ts": 383.863943,
+    "stddev_ts": 8.776309,
+    "samples_ns": [ 1337195241, 1387505791, 1312443782, 1320300438, 1314442363 ],
+    "samples_ts": [ 382.891, 369.007, 390.112, 387.791, 389.519 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q8_0.gguf",
+    "model_type": "gpt2 0.1B Q8_0",
+    "model_size": 134883888,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:24:26Z",
+    "avg_ns": 1389528335,
+    "stddev_ns": 22019147,
+    "avg_ts": 92.135734,
+    "stddev_ts": 1.431297,
+    "samples_ns": [ 1376921318, 1376481787, 1381369591, 1428480103, 1384388877 ],
+    "samples_ts": [ 92.961, 92.9907, 92.6617, 89.6057, 92.4596 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:24:33 T7.2 llama-bench gpt2 Q4_0 threads=1 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q4_0.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q4_0_t1.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q4_0.gguf",
+    "model_type": "gpt2 0.1B Q4_0",
+    "model_size": 83068758,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:24:34Z",
+    "avg_ns": 2187299686,
+    "stddev_ns": 18204037,
+    "avg_ts": 234.091417,
+    "stddev_ts": 1.928345,
+    "samples_ns": [ 2183653014, 2175350066, 2219365861, 2177394486, 2180735005 ],
+    "samples_ts": [ 234.469, 235.364, 230.697, 235.143, 234.783 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q4_0.gguf",
+    "model_type": "gpt2 0.1B Q4_0",
+    "model_size": 83068758,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 1,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:24:47Z",
+    "avg_ns": 1897334511,
+    "stddev_ns": 12596445,
+    "avg_ts": 67.465427,
+    "stddev_ts": 0.444958,
+    "samples_ns": [ 1895065521, 1889691155, 1918660187, 1886569146, 1896686550 ],
+    "samples_ts": [ 67.5438, 67.7359, 66.7132, 67.848, 67.4861 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:24:56 T7.2 llama-bench gpt2 Q4_0 threads=2 (-p 512 -n 128 -r 5)
+$ /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q4_0.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q4_0_t2.stderr.txt
+[
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q4_0.gguf",
+    "model_type": "gpt2 0.1B Q4_0",
+    "model_size": 83068758,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:24:56Z",
+    "avg_ns": 1146748156,
+    "stddev_ns": 21510066,
+    "avg_ts": 446.602911,
+    "stddev_ts": 8.197917,
+    "samples_ns": [ 1131386886, 1135447508, 1145076281, 1184183692, 1137646414 ],
+    "samples_ts": [ 452.542, 450.924, 447.132, 432.365, 450.052 ]
+  },
+  {
+    "build_commit": "0c6dca2",
+    "build_number": 1,
+    "cpu_info": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu_info": "",
+    "backends": "CPU",
+    "model_filename": "/kaggle/working/ai624_a5/models/gpt2-q4_0.gguf",
+    "model_type": "gpt2 0.1B Q4_0",
+    "model_size": 83068758,
+    "model_n_params": 124439808,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "n_threads": 2,
+    "cpu_mask": "0x0",
+    "cpu_strict": false,
+    "poll": 50,
+    "type_k": "f16",
+    "type_v": "f16",
+    "n_gpu_layers": -1,
+    "n_cpu_moe": 0,
+    "split_mode": "layer",
+    "main_gpu": 0,
+    "no_kv_offload": false,
+    "flash_attn": -1,
+    "devices": "auto",
+    "tensor_split": "0.00",
+    "tensor_buft_overrides": "none",
+    "load_mode": "auto",
+    "lazy_mode": "auto",
+    "embeddings": false,
+    "no_op_offload": 0,
+    "no_host": false,
+    "repack": true,
+    "fit_target": 0,
+    "fit_min_ctx": 0,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "test_time": "2026-12-01T16:25:03Z",
+    "avg_ns": 1075665606,
+    "stddev_ns": 13756839,
+    "avg_ts": 119.011589,
+    "stddev_ts": 1.515024,
+    "samples_ns": [ 1094728239, 1084625991, 1065053398, 1071916844, 1062003561 ],
+    "samples_ts": [ 116.924, 118.013, 120.182, 119.412, 120.527 ]
+  }
+]
+
+[exit code 0]
+[PROGRESS] 16:25:09 DONE llama_b:T7.2 in 34.1 min
+[PROGRESS] 16:25:09 job llama_b finished in 36.2 min

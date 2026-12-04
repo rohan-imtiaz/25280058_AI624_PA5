@@ -1,0 +1,24 @@
+{
+  "reason": "tutorial cell 40: litert-torch failed to lower exact GELU (jax erf -> vhlo.fma_v1, not serializable to StableHLO plugin 1.19.0)",
+  "original_errors": [
+    "tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>\n    %72 = \"vhlo.select_v1\"(%69, %71, %67) : (!vhlo.tensor_v1<1x4x!vhlo.bool_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>\n    %73 = \"vhlo.multiply_v1\"(%19, %72) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>, !vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> !vhlo.tensor_v1<1x4x!vhlo.f32_v1>\n    \"vhlo.return_v1\"(%73) : (!vhlo.tensor_v1<1x4x!vhlo.f32_v1>) -> ()\n  }) : () -> ()\n}) {mhlo.num_partitions = 1 : i32, mhlo.num_replicas = 1 : i32} : () -> ()\n\n"
+  ],
+  "checks_on_tanh_gelu_tiny_model": {
+    "L2 tiny conversion (XNNPACK)": {
+      "pass": true,
+      "detail": "max abs diff 2.24e-08"
+    },
+    "L3 XNNPACK disabled": {
+      "pass": true,
+      "detail": "max abs diff 7.45e-09"
+    },
+    "L4 quantizer": {
+      "pass": true,
+      "detail": "4040 -> 3464 bytes, max abs diff 1.81e-04"
+    },
+    "L5 benchmark tool": {
+      "pass": true,
+      "detail": "per-operator tables printed"
+    }
+  }
+}

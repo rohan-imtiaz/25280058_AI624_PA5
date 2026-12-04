@@ -1,0 +1,284 @@
+2026-12-01 19:23:20 [INFO] Logging directory: /kaggle/working/ai624_a5/tuning/gpt2_full/logs
+2026-12-01 19:23:20 [INFO] LocalRunner: max_workers = 1
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #0: "matmul6"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #1: "fused_matmul_add2"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #2: "fused_matmul5_add4"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #3: "fused_matmul3_add4"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #4: "matmul1"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #5: "matmul2"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:172] Initializing Task #6: "fused_matmul4_add5"
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |            N/A |          N/A |                   N/A |      0 |      
+  1 |  fused_matmul_add2 |  453279744 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  2 | fused_matmul5_add4 |  604078080 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 0
+Total latency (us): 0
+
+2026-12-01 19:23:23 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #0: "matmul6"
+2026-12-01 19:23:26 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:24:57 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:27:46 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #1: "fused_matmul_add2"
+2026-12-01 19:27:49 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:29:23 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:29:32 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #2: "fused_matmul5_add4"
+2026-12-01 19:29:35 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:31:04 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:31:18 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #3: "fused_matmul3_add4"
+2026-12-01 19:31:22 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:32:50 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:32:58 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #4: "matmul1"
+2026-12-01 19:33:03 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:34:38 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:34:45 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #5: "matmul2"
+2026-12-01 19:34:50 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:36:32 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:36:39 [INFO] [task_scheduler.cc:193] TaskScheduler picks Task #6: "fused_matmul4_add5"
+2026-12-01 19:36:43 [INFO] [task_scheduler.cc:206] Sending 32 sample(s) to builder
+2026-12-01 19:38:11 [INFO] [task_scheduler.cc:216] Sending 32 valid sample(s) to runner
+2026-12-01 19:38:26 [DEBUG] XGB iter   0: tr-p-rmse: 0.534375	tr-a-peak@32: 1.000000	tr-rmse: 0.290923	tr-rmse: 0.290923
+2026-12-01 19:38:26 [DEBUG] XGB iter  25: tr-p-rmse: 0.128208	tr-a-peak@32: 1.000000	tr-rmse: 0.293894	tr-rmse: 0.293894
+2026-12-01 19:38:26 [DEBUG] XGB iter  50: tr-p-rmse: 0.125802	tr-a-peak@32: 1.000000	tr-rmse: 0.294127	tr-rmse: 0.294127
+2026-12-01 19:38:26 [DEBUG] XGB iter  75: tr-p-rmse: 0.125802	tr-a-peak@32: 1.000000	tr-rmse: 0.294127	tr-rmse: 0.294127
+2026-12-01 19:38:26 [DEBUG] XGB stopped. Best iteration: [47] tr-p-rmse:0.12580	tr-a-peak@32:1.00000	tr-rmse:0.29413	tr-rmse:0.29413 
+2026-12-01 19:38:26 [INFO] [task_scheduler.cc:259] [Updated] Task #0: "matmul6"
+2026-12-01 19:38:26 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |      
+  1 |  fused_matmul_add2 |  453279744 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  2 | fused_matmul5_add4 |  604078080 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 32
+Total latency (us): 157093
+
+2026-12-01 19:38:26 [INFO] [task_scheduler.cc:282] Task #0 has finished. Remaining task(s): 6
+2026-12-01 19:38:26 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  2 | fused_matmul5_add4 |  604078080 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 32
+Total latency (us): 157093
+
+2026-12-01 19:38:26 [DEBUG] XGB iter   0: tr-p-rmse: 0.491976	tr-a-peak@32: 1.000000	tr-rmse: 0.284845	tr-rmse: 0.284845
+2026-12-01 19:38:27 [DEBUG] XGB iter  25: tr-p-rmse: 0.091755	tr-a-peak@32: 0.999665	tr-rmse: 0.318945	tr-rmse: 0.318945
+2026-12-01 19:38:27 [DEBUG] XGB iter  50: tr-p-rmse: 0.091739	tr-a-peak@32: 0.999665	tr-rmse: 0.318964	tr-rmse: 0.318964
+2026-12-01 19:38:27 [DEBUG] XGB iter  75: tr-p-rmse: 0.091739	tr-a-peak@32: 0.999665	tr-rmse: 0.318964	tr-rmse: 0.318964
+2026-12-01 19:38:27 [DEBUG] XGB stopped. Best iteration: [32] tr-p-rmse:0.09174	tr-a-peak@32:0.99967	tr-rmse:0.31896	tr-rmse:0.31896 
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:259] [Updated] Task #1: "fused_matmul_add2"
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |      
+  2 | fused_matmul5_add4 |  604078080 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 64
+Total latency (us): 247542
+
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:282] Task #1 has finished. Remaining task(s): 5
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 64
+Total latency (us): 247542
+
+2026-12-01 19:38:27 [DEBUG] XGB iter   0: tr-p-rmse: 0.516840	tr-a-peak@32: 1.000000	tr-rmse: 0.279045	tr-rmse: 0.279045
+2026-12-01 19:38:27 [DEBUG] XGB iter  25: tr-p-rmse: 0.086744	tr-a-peak@32: 1.000000	tr-rmse: 0.304718	tr-rmse: 0.304718
+2026-12-01 19:38:27 [DEBUG] XGB iter  50: tr-p-rmse: 0.086732	tr-a-peak@32: 1.000000	tr-rmse: 0.304730	tr-rmse: 0.304730
+2026-12-01 19:38:27 [DEBUG] XGB iter  75: tr-p-rmse: 0.086732	tr-a-peak@32: 1.000000	tr-rmse: 0.304730	tr-rmse: 0.304730
+2026-12-01 19:38:27 [DEBUG] XGB stopped. Best iteration: [31] tr-p-rmse:0.08673	tr-a-peak@32:1.00000	tr-rmse:0.30473	tr-rmse:0.30473 
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:259] [Updated] Task #2: "fused_matmul5_add4"
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |      
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 96
+Total latency (us): 342930
+
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:282] Task #2 has finished. Remaining task(s): 4
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 96
+Total latency (us): 342930
+
+2026-12-01 19:38:27 [DEBUG] XGB iter   0: tr-p-rmse: 0.526415	tr-a-peak@32: 1.000000	tr-rmse: 0.281969	tr-rmse: 0.281969
+2026-12-01 19:38:27 [DEBUG] XGB iter  25: tr-p-rmse: 0.085416	tr-a-peak@32: 1.000000	tr-rmse: 0.301722	tr-rmse: 0.301722
+2026-12-01 19:38:27 [DEBUG] XGB iter  50: tr-p-rmse: 0.085407	tr-a-peak@32: 1.000000	tr-rmse: 0.301731	tr-rmse: 0.301731
+2026-12-01 19:38:27 [DEBUG] XGB iter  75: tr-p-rmse: 0.085407	tr-a-peak@32: 1.000000	tr-rmse: 0.301731	tr-rmse: 0.301731
+2026-12-01 19:38:27 [DEBUG] XGB stopped. Best iteration: [32] tr-p-rmse:0.08541	tr-a-peak@32:1.00000	tr-rmse:0.30173	tr-rmse:0.30173 
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:259] [Updated] Task #3: "fused_matmul3_add4"
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |      
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 128
+Total latency (us): 365273
+
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:282] Task #3 has finished. Remaining task(s): 3
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 128
+Total latency (us): 365273
+
+2026-12-01 19:38:27 [DEBUG] XGB iter   0: tr-p-rmse: 0.504923	tr-a-peak@32: 0.999665	tr-rmse: 0.276429	tr-rmse: 0.276429
+2026-12-01 19:38:27 [DEBUG] XGB iter  25: tr-p-rmse: 0.078816	tr-a-peak@32: 1.000000	tr-rmse: 0.305915	tr-rmse: 0.305915
+2026-12-01 19:38:27 [DEBUG] XGB iter  50: tr-p-rmse: 0.078807	tr-a-peak@32: 1.000000	tr-rmse: 0.305926	tr-rmse: 0.305926
+2026-12-01 19:38:27 [DEBUG] XGB iter  75: tr-p-rmse: 0.078807	tr-a-peak@32: 1.000000	tr-rmse: 0.305926	tr-rmse: 0.305926
+2026-12-01 19:38:27 [DEBUG] XGB stopped. Best iteration: [30] tr-p-rmse:0.07881	tr-a-peak@32:1.00000	tr-rmse:0.30592	tr-rmse:0.30592 
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:259] [Updated] Task #4: "matmul1"
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |        68.7910 |     365.8301 |             4389.9607 |     32 |      
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 160
+Total latency (us): 369663
+
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:282] Task #4 has finished. Remaining task(s): 2
+2026-12-01 19:38:27 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |        68.7910 |     365.8301 |             4389.9607 |     32 |    Y 
+  5 |            matmul2 |   25165824 |     12 |            N/A |          N/A |                   N/A |      0 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 160
+Total latency (us): 369663
+
+2026-12-01 19:38:28 [DEBUG] XGB iter   0: tr-p-rmse: 0.510842	tr-a-peak@32: 0.999665	tr-rmse: 0.273840	tr-rmse: 0.273840
+2026-12-01 19:38:28 [DEBUG] XGB iter  25: tr-p-rmse: 0.076572	tr-a-peak@32: 1.000000	tr-rmse: 0.301238	tr-rmse: 0.301238
+2026-12-01 19:38:28 [DEBUG] XGB iter  50: tr-p-rmse: 0.076560	tr-a-peak@32: 1.000000	tr-rmse: 0.301252	tr-rmse: 0.301252
+2026-12-01 19:38:28 [DEBUG] XGB iter  75: tr-p-rmse: 0.076560	tr-a-peak@32: 1.000000	tr-rmse: 0.301252	tr-rmse: 0.301252
+2026-12-01 19:38:28 [DEBUG] XGB stopped. Best iteration: [32] tr-p-rmse:0.07656	tr-a-peak@32:1.00000	tr-rmse:0.30125	tr-rmse:0.30125 
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:259] [Updated] Task #5: "matmul2"
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |        68.7910 |     365.8301 |             4389.9607 |     32 |    Y 
+  5 |            matmul2 |   25165824 |     12 |       110.2416 |     228.2789 |             2739.3463 |     32 |      
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 192
+Total latency (us): 372403
+
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:282] Task #5 has finished. Remaining task(s): 1
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |        68.7910 |     365.8301 |             4389.9607 |     32 |    Y 
+  5 |            matmul2 |   25165824 |     12 |       110.2416 |     228.2789 |             2739.3463 |     32 |    Y 
+  6 | fused_matmul4_add5 |  604372992 |     12 |            N/A |          N/A |                   N/A |      0 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 192
+Total latency (us): 372403
+
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:259] [Updated] Task #6: "fused_matmul4_add5"
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |        68.7910 |     365.8301 |             4389.9607 |     32 |    Y 
+  5 |            matmul2 |   25165824 |     12 |       110.2416 |     228.2789 |             2739.3463 |     32 |    Y 
+  6 | fused_matmul4_add5 |  604372992 |     12 |        73.6704 |    8203.7473 |            98444.9672 |     32 |      
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 224
+Total latency (us): 470848
+
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:282] Task #6 has finished. Remaining task(s): 0
+2026-12-01 19:38:28 [INFO] [task_scheduler.cc:342] 
+ ID |               Name |       FLOP | Weight | Speed (GFLOPS) | Latency (us) | Weighted Latency (us) | Trials | Done 
+-----------------------------------------------------------------------------------------------------------------------
+  0 |            matmul6 | 9880928256 |      1 |        62.8987 |  157092.6167 |           157092.6167 |     32 |    Y 
+  1 |  fused_matmul_add2 |  453279744 |     12 |        60.1369 |    7537.4684 |            90449.6211 |     32 |    Y 
+  2 | fused_matmul5_add4 |  604078080 |     12 |        75.9943 |    7948.9929 |            95387.9151 |     32 |    Y 
+  3 | fused_matmul3_add4 |  151093248 |     12 |        81.1489 |    1861.9270 |            22343.1246 |     32 |    Y 
+  4 |            matmul1 |   25165824 |     12 |        68.7910 |     365.8301 |             4389.9607 |     32 |    Y 
+  5 |            matmul2 |   25165824 |     12 |       110.2416 |     228.2789 |             2739.3463 |     32 |    Y 
+  6 | fused_matmul4_add5 |  604372992 |     12 |        73.6704 |    8203.7473 |            98444.9672 |     32 |    Y 
+-----------------------------------------------------------------------------------------------------------------------
+Total trials: 224
+Total latency (us): 470848
+

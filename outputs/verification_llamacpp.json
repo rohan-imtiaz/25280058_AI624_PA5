@@ -1,0 +1,54 @@
+{
+  "C1 environment report": {
+    "pass": true,
+    "detail": "kaggle, 4 vCPUs, GPU present: False"
+  },
+  "C2 evaluation data": {
+    "pass": true,
+    "detail": "windows (50, 128), text files present"
+  },
+  "G1 build": {
+    "pass": true,
+    "detail": "5.9 min, missing: []"
+  },
+  "G2 version": {
+    "pass": true,
+    "detail": "b12223 (commit 0c6dca2); version: 0.9.0-dev (build 1, commit 0c6dca2)\nbuilt with GNU 13.3.0 for Linux x86_64"
+  },
+  "G3 GPT-2 conversion": {
+    "pass": true,
+    "detail": "148 tensors, 500 MB"
+  },
+  "G4 quantization": {
+    "pass": true,
+    "detail": "Q8_0 max error / max |w| = 0.0039"
+  },
+  "G5 generation": {
+    "pass": true,
+    "detail": "The capital of France is the capital of the French Republic. The French Republic is a state of the French people, a state of the French people"
+  },
+  "G6 benchmark": {
+    "pass": true,
+    "detail": "pp and tg rows present"
+  },
+  "G7 graph inspection": {
+    "pass": true,
+    "detail": "276 graph nodes printed"
+  },
+  "G8 perplexity": {
+    "pass": true,
+    "detail": "PPL 23.5820; system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | "
+  },
+  "G9 importance matrix": {
+    "pass": true,
+    "detail": "imatrix and quantize succeeded"
+  },
+  "G10 peak memory": {
+    "pass": true,
+    "detail": "166 MB"
+  },
+  "G11 LLM download": {
+    "pass": true,
+    "detail": "Qwen2.5-1.5B Q4_K_M benchmarked"
+  }
+}

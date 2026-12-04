@@ -1,0 +1,646 @@
+{
+  "flag_styles": {
+    "llama-bench": "on",
+    "llama-perplexity": "on"
+  },
+  "source_0.5B": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-fp16.gguf",
+  "constraints": {
+    "peak_rss_mb_max": 1000,
+    "decode_tps_min": 8,
+    "n_ctx": 2048,
+    "threads": 2,
+    "note": "1 GB taken as 1e9 bytes"
+  },
+  "calculated": {
+    "C1": {
+      "weights_mb": 918.505472,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1434.898176,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "C2": {
+      "weights_mb": 918.505472,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1407.373056,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "C3": {
+      "weights_mb": 746.929664,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1263.322368,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "C4": {
+      "weights_mb": 746.929664,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1235.797248,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "C5": {
+      "weights_mb": 669.763072,
+      "kv_mb": 25.165824,
+      "compute_buffer_mb": 366.739456,
+      "runtime_mb": 60,
+      "total_mb": 1121.668352,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 24,
+        "n_embd": 896,
+        "n_head": 14,
+        "n_kv_head": 2,
+        "d_head": 64,
+        "n_ff": 4864,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 24 layers x 2048 ctx x 2 kv heads x 64 dims x 2 B"
+    },
+    "C6": {
+      "weights_mb": 1111.37024,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1600.237824,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    }
+  },
+  "calculated_lean": {
+    "C1": {
+      "weights_mb": 918.505472,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 1085.558528,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "C2": {
+      "weights_mb": 918.505472,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 1058.033408,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "C3": {
+      "weights_mb": 746.929664,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 913.98272,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "C4": {
+      "weights_mb": 746.929664,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 886.4576,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "C5": {
+      "weights_mb": 669.763072,
+      "kv_mb": 25.165824,
+      "compute_buffer_mb": 44.2368,
+      "runtime_mb": 60,
+      "total_mb": 799.165696,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 24,
+        "n_embd": 896,
+        "n_head": 14,
+        "n_kv_head": 2,
+        "d_head": 64,
+        "n_ff": 4864,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 24 layers x 2048 ctx x 2 kv heads x 64 dims x 2 B"
+    },
+    "C6": {
+      "weights_mb": 1111.37024,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 1250.898176,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    }
+  },
+  "configs": {
+    "default": "",
+    "lean": "-b 64 -ub 64 -mmp 0"
+  },
+  "cand_C1": {
+    "id": "C1",
+    "label": "1.5B Q3_K_M (imatrix)",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf",
+    "file_mb": 924.456256,
+    "kv_type": "f16",
+    "calc": {
+      "weights_mb": 918.505472,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1434.898176,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "calc_lean": {
+      "weights_mb": 918.505472,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 1085.558528,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "measured": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2",
+      "peak_rss_mb": 1432.440832,
+      "tg_tps": 8.35,
+      "tg_std": 0.04,
+      "rc": 0
+    },
+    "measured_lean": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64",
+      "peak_rss_mb": 1368.776704,
+      "tg_tps": 8.88,
+      "tg_std": 0.09,
+      "rc": 0,
+      "runtime_flags": "-b 64 -ub 64",
+      "failed_attempts": []
+    },
+    "ppl": {
+      "ppl": 10.132,
+      "pm": 0.26847,
+      "seconds": 518.750994774,
+      "extra_flags": "",
+      "chunks": 40
+    }
+  },
+  "cand_C2": {
+    "id": "C2",
+    "label": "1.5B Q3_K_M (imatrix)",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf",
+    "file_mb": 924.456256,
+    "kv_type": "q8_0",
+    "calc": {
+      "weights_mb": 918.505472,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1407.373056,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "calc_lean": {
+      "weights_mb": 918.505472,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 1058.033408,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "measured": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on",
+      "peak_rss_mb": 1375.789056,
+      "tg_tps": 8.02,
+      "tg_std": 0.02,
+      "rc": 0
+    },
+    "measured_lean": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64",
+      "peak_rss_mb": 1311.4368,
+      "tg_tps": 8.63,
+      "tg_std": 0.07,
+      "rc": 0,
+      "runtime_flags": "-b 64 -ub 64",
+      "failed_attempts": []
+    },
+    "ppl": {
+      "ppl": 10.1339,
+      "pm": 0.26866,
+      "seconds": 582.8394083739986,
+      "extra_flags": "-ctk q8_0 -ctv q8_0 -fa on",
+      "chunks": 40
+    }
+  },
+  "cand_C3": {
+    "id": "C3",
+    "label": "1.5B Q2_K (imatrix)",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf",
+    "file_mb": 752.880448,
+    "kv_type": "f16",
+    "calc": {
+      "weights_mb": 746.929664,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1263.322368,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "calc_lean": {
+      "weights_mb": 746.929664,
+      "kv_mb": 58.720256,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 913.98272,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 2 B"
+    },
+    "measured": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2",
+      "peak_rss_mb": 1015.484416,
+      "tg_tps": 9.46,
+      "tg_std": 0.05,
+      "rc": 0
+    },
+    "measured_lean": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64",
+      "peak_rss_mb": 951.476224,
+      "tg_tps": 7.92,
+      "tg_std": 1.16,
+      "rc": 0,
+      "runtime_flags": "-b 64 -ub 64",
+      "failed_attempts": []
+    },
+    "ppl": {
+      "ppl": 12.9995,
+      "pm": 0.34637,
+      "seconds": 521.9561725570002,
+      "extra_flags": "",
+      "chunks": 40
+    }
+  },
+  "cand_C4": {
+    "id": "C4",
+    "label": "1.5B Q2_K (imatrix)",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf",
+    "file_mb": 752.880448,
+    "kv_type": "q8_0",
+    "calc": {
+      "weights_mb": 746.929664,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1235.797248,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "calc_lean": {
+      "weights_mb": 746.929664,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 886.4576,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "measured": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on",
+      "peak_rss_mb": 958.664704,
+      "tg_tps": 9.27,
+      "tg_std": 0.06,
+      "rc": 0
+    },
+    "measured_lean": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64",
+      "peak_rss_mb": 894.242816,
+      "tg_tps": 10.08,
+      "tg_std": 0.04,
+      "rc": 0,
+      "runtime_flags": "-b 64 -ub 64",
+      "failed_attempts": []
+    },
+    "ppl": {
+      "ppl": 13.0531,
+      "pm": 0.34818,
+      "seconds": 581.6015918079993,
+      "extra_flags": "-ctk q8_0 -ctv q8_0 -fa on",
+      "chunks": 40
+    }
+  },
+  "cand_C5": {
+    "id": "C5",
+    "label": "0.5B Q8_0",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf",
+    "file_mb": 675.710816,
+    "kv_type": "f16",
+    "calc": {
+      "weights_mb": 669.763072,
+      "kv_mb": 25.165824,
+      "compute_buffer_mb": 366.739456,
+      "runtime_mb": 60,
+      "total_mb": 1121.668352,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 24,
+        "n_embd": 896,
+        "n_head": 14,
+        "n_kv_head": 2,
+        "d_head": 64,
+        "n_ff": 4864,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 24 layers x 2048 ctx x 2 kv heads x 64 dims x 2 B"
+    },
+    "calc_lean": {
+      "weights_mb": 669.763072,
+      "kv_mb": 25.165824,
+      "compute_buffer_mb": 44.2368,
+      "runtime_mb": 60,
+      "total_mb": 799.165696,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 24,
+        "n_embd": 896,
+        "n_head": 14,
+        "n_kv_head": 2,
+        "d_head": 64,
+        "n_ff": 4864,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 24 layers x 2048 ctx x 2 kv heads x 64 dims x 2 B"
+    },
+    "measured": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2",
+      "peak_rss_mb": 827.539456,
+      "tg_tps": 16.99,
+      "tg_std": 0.15,
+      "rc": 0
+    },
+    "measured_lean": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64",
+      "peak_rss_mb": 790.867968,
+      "tg_tps": 17.88,
+      "tg_std": 0.16,
+      "rc": 0,
+      "runtime_flags": "-b 64 -ub 64",
+      "failed_attempts": []
+    },
+    "ppl": {
+      "ppl": 14.2154,
+      "pm": 0.40816,
+      "seconds": 225.49502001600013,
+      "extra_flags": "",
+      "chunks": 40
+    }
+  },
+  "cand_C6": {
+    "id": "C6",
+    "label": "1.5B Q4_K_M",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+    "file_mb": 1117.320736,
+    "kv_type": "q8_0",
+    "calc": {
+      "weights_mb": 1111.37024,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 397.672448,
+      "runtime_mb": 60,
+      "total_mb": 1600.237824,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "calc_lean": {
+      "weights_mb": 1111.37024,
+      "kv_mb": 31.195136,
+      "compute_buffer_mb": 48.3328,
+      "runtime_mb": 60,
+      "total_mb": 1250.898176,
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "kv_formula": "2 x 28 layers x 2048 ctx x 2 kv heads x 128 dims x 1.0625 B"
+    },
+    "measured": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on",
+      "peak_rss_mb": 1935.01184,
+      "tg_tps": 8.45,
+      "tg_std": 0.03,
+      "rc": 0
+    },
+    "measured_lean": {
+      "args": "-p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64",
+      "peak_rss_mb": 1870.31552,
+      "tg_tps": 8.66,
+      "tg_std": 0.02,
+      "rc": 0,
+      "runtime_flags": "-b 64 -ub 64",
+      "failed_attempts": []
+    },
+    "ppl": {
+      "ppl": 9.5805,
+      "pm": 0.25212,
+      "seconds": 597.1776481950001,
+      "extra_flags": "-ctk q8_0 -ctv q8_0 -fa on",
+      "chunks": 40
+    }
+  },
+  "imatrix_recomputed": {
+    "seconds": 633.5595060090002,
+    "chunks": 40,
+    "calibration": "/kaggle/working/ai624_a5/data/calib.train.txt",
+    "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf",
+    "note": "SCRATCH was empty in this session; the matrix was computed again with the T8.2 command"
+  },
+  "lean_options": [
+    "-b 64 -ub 64",
+    "-ub 64"
+  ],
+  "llama_bench_help": "          process/thread priority (default: 0)\n  --delay <0...N> (seconds)                   delay between each test (default: 0)\n  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)\n  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)\n  --list-devices                              list available devices and exit\n  -v, --verbose                               verbose output\n  --progress                                  print test progress indicators\n  --no-warmup                                 skip warmup runs before benchmarking\n  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)\n  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 0)\n\ntest parameters:\n  -m, --model <filename>                            (default: models/7B/ggml-model-q4_0.gguf)\n  -hf, -hfr, --hf-repo <user>/<model>[:quant]       Hugging Face model repository; quant is optional, case-insensitive\n                                                    default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.\n                                                    example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M\n                                                    (default: unused)\n  -hff, --hf-file <file>                            Hugging Face model file. If specified, it will override the quant in --hf-repo\n                                                    (default: unused)\n  -hft, --hf-token <token>                          Hugging Face access token\n                                                    (default: value from HF_TOKEN environment variable)\n  --offline                                         Offline mode: forces use of cache, prevents network access\n                                                    (default: disabled)\n  -p, --n-prompt <n>                                (default: 512)\n  -n, --n-gen <n>                                   (default: 128)\n  -pg <pp,tg>                                       (default: )\n  -d, --n-depth <n>                                 (default: 0)\n  -b, --batch-size <n>                              (default: 2048)\n  -ub, --ubatch-size <n>                            (default: 512)\n  -ctk, --cache-type-k <t>                          (default: f16)\n  -ctv, --cache-type-v <t>                          (default: f16)\n  -t, --threads <n>                                 (default: 2)\n  -C, --cpu-mask <hex,hex>                          (default: 0x0)\n  --cpu-strict <0|1>                                (default: 0)\n  --poll <0...100>                                  (default: 50)\n  -ngl, --n-gpu-layers <n>                          (default: -1)\n  -ncmoe, --n-cpu-moe <n>                           (default: 0)\n  -sm, --split-mode <none|layer|row|tensor>         (default: layer)\n  -mg, --main-gpu <i>                               (default: 0)\n  -nkvo, --no-kv-offload <0|1>                      (default: 0)\n  -fa, --flash-attn <on|off|auto>                   (default: auto)\n  -dev, --device <dev0/dev1/...>                    (default: auto)\n  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: auto)\n  -lzm, --lazy-mode <on|auto|off>                   (default: auto)\n  -embd, --embeddings <0|1>                         (default: 0)\n  -ts, --tensor-split <ts0/ts1/..>                  (default: 0)\n  -ot --override-tensor <tensor name pattern>=<buffer type>;...\n                                                    (default: disabled)\n  -nopo, --no-op-offload <0|1>                      (default: 0)\n  --no-host <0|1>                                   (default: 0)\n  --repack <0|1>                                    (default: 1)\n\nMultiple values can be given for each parameter by separating them with ','\nor by specifying the parameter multiple times. Ranges can be given as\n'first-last' or 'first-last+step' or 'first-last*mult'.\n"
+}

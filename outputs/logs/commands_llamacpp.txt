@@ -1,0 +1,368 @@
+# 2026-12-01 15:33:43
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q 'torch<2.14' torchvision --index-url https://download.pytorch.org/whl/cpu
+# 2026-12-01 15:34:17
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q transformers
+# 2026-12-01 15:34:39
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q sentencepiece datasets huggingface_hub cmake
+# 2026-12-01 15:34:54
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 15:34:54
+lscpu
+# 2026-12-01 15:34:54
+free -h
+# 2026-12-01 15:34:54
+/tmp/ai624_venvs/llamacpp/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 15:34:55
+nvidia-smi -L
+# 2026-12-01 15:34:55
+git clone -q --depth 1 --branch b12223 https://github.com/ggml-org/llama.cpp /tmp/ai624_scratch/llama.cpp
+# 2026-12-01 15:35:00
+/tmp/ai624_venvs/llamacpp/bin/cmake -S /tmp/ai624_scratch/llama.cpp -B /tmp/ai624_scratch/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_OPENSSL=OFF
+# 2026-12-01 15:35:05
+/tmp/ai624_venvs/llamacpp/bin/cmake --build /tmp/ai624_scratch/llama.cpp/build --config Release -j 4 --target llama-simple llama-bench llama-quantize llama-perplexity llama-imatrix llama-eval-callback
+# 2026-12-01 15:40:57
+cd /tmp/ai624_scratch/llama.cpp && git rev-parse --short HEAD
+# 2026-12-01 15:40:57
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --version
+# 2026-12-01 15:40:57
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q -e /tmp/ai624_scratch/llama.cpp/gguf-py
+# 2026-12-01 15:41:02
+/tmp/ai624_venvs/llamacpp/bin/python /tmp/ai624_scratch/llama.cpp/convert_hf_to_gguf.py /root/.cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e --outtype f32 --outfile /kaggle/working/ai624_a5/models/gpt2-f32.gguf
+# 2026-12-01 15:41:14
+gguf-dump /kaggle/working/ai624_a5/models/gpt2-f32.gguf 2>/dev/null | head -40
+# 2026-12-01 15:41:18
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --pure /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf Q8_0
+# 2026-12-01 15:41:26
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 24 'The capital of France is'
+# 2026-12-01 15:41:26
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 15:41:27
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-eval-callback -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -p 'Hello world' -n 1 -t 2
+# 2026-12-01 15:41:28
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw --chunks 2 -c 512 -t 2
+# 2026-12-01 15:41:33
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf --chunks 2 -c 128 -t 2
+# 2026-12-01 15:41:36
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_k_m-imat.gguf Q4_K_M
+# 2026-12-01 15:41:44
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 8 Hello
+# 2026-12-01 15:42:12
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 15:42:23
+/tmp/ai624_venvs/llamacpp/bin/python /tmp/ai624_scratch/llama.cpp/convert_hf_to_gguf.py /root/.cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e --outtype f16 --outfile /kaggle/working/ai624_a5/models/gpt2-f16.gguf
+# 2026-12-01 15:42:31
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --pure /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_0-pure.gguf.part Q4_0 4
+# 2026-12-01 15:42:32
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q8_0.gguf.part Q8_0 4
+# 2026-12-01 15:42:33
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_0.gguf.part Q4_0 4
+# 2026-12-01 15:42:34
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_k_m.gguf.part Q4_K_M 4
+# 2026-12-01 15:42:39
+gguf-dump /kaggle/working/ai624_a5/models/gpt2-f32.gguf
+# 2026-12-01 15:43:26
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-eval-callback -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -p 'The capital of France is' -n 1 -t 2
+# 2026-12-01 15:43:27
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf.part Q8_0 4
+# 2026-12-01 15:43:45
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q6_k.gguf.part Q6_K 4
+# 2026-12-01 15:44:35
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf.part Q4_K_M 4
+# 2026-12-01 15:46:14
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m.gguf.part Q3_K_M 4
+# 2026-12-01 15:47:06
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf.part Q2_K 4
+# 2026-12-01 15:48:56
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q sentencepiece datasets huggingface_hub cmake
+# 2026-12-01 15:48:56
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 15:48:56
+lscpu
+# 2026-12-01 15:48:56
+free -h
+# 2026-12-01 15:48:56
+/tmp/ai624_venvs/llamacpp/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 15:48:57
+nvidia-smi -L
+# 2026-12-01 15:48:57
+/tmp/ai624_venvs/llamacpp/bin/cmake -S /tmp/ai624_scratch/llama.cpp -B /tmp/ai624_scratch/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_OPENSSL=OFF
+# 2026-12-01 15:48:58
+/tmp/ai624_venvs/llamacpp/bin/cmake --build /tmp/ai624_scratch/llama.cpp/build --config Release -j 4 --target llama-simple llama-bench llama-quantize llama-perplexity llama-imatrix llama-eval-callback
+# 2026-12-01 15:49:00
+cd /tmp/ai624_scratch/llama.cpp && git rev-parse --short HEAD
+# 2026-12-01 15:49:00
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --version
+# 2026-12-01 15:49:00
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q -e /tmp/ai624_scratch/llama.cpp/gguf-py
+# 2026-12-01 15:49:07
+gguf-dump /kaggle/working/ai624_a5/models/gpt2-f32.gguf 2>/dev/null | head -40
+# 2026-12-01 15:49:17
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 24 'The capital of France is'
+# 2026-12-01 15:49:17
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 15:49:18
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-eval-callback -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -p 'Hello world' -n 1 -t 2
+# 2026-12-01 15:49:19
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw --chunks 2 -c 512 -t 2
+# 2026-12-01 15:49:24
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf --chunks 2 -c 128 -t 2
+# 2026-12-01 15:49:26
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_k_m-imat.gguf Q4_K_M
+# 2026-12-01 15:49:34
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 8 Hello
+# 2026-12-01 15:49:46
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 15:49:55
+gcc -O2 -march=native -fopenmp -o /kaggle/working/ai624_a5/code_t7/copy_bw /kaggle/working/ai624_a5/code_t7/copy_bw.c
+# 2026-12-01 15:49:55
+OMP_NUM_THREADS=1 OMP_PLACES=cores OMP_PROC_BIND=spread /kaggle/working/ai624_a5/code_t7/copy_bw 1073741824 10
+# 2026-12-01 15:50:02
+OMP_NUM_THREADS=2 OMP_PLACES=cores OMP_PROC_BIND=spread /kaggle/working/ai624_a5/code_t7/copy_bw 1073741824 10
+# 2026-12-01 15:50:04
+OMP_NUM_THREADS=4 OMP_PLACES=cores OMP_PROC_BIND=spread /kaggle/working/ai624_a5/code_t7/copy_bw 1073741824 10
+# 2026-12-01 15:51:05
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_F16_t1.stderr.txt
+# 2026-12-01 15:57:42
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_F16_t2.stderr.txt
+# 2026-12-01 16:01:19
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q8_0_t1.stderr.txt
+# 2026-12-01 16:07:09
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q8_0_t2.stderr.txt
+# 2026-12-01 16:10:17
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q4_K_M_t1.stderr.txt
+# 2026-12-01 16:14:31
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q4_K_M_t2.stderr.txt
+# 2026-12-01 16:16:42
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q2_K_t1.stderr.txt
+# 2026-12-01 16:20:52
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q2_K_t2.stderr.txt
+# 2026-12-01 16:22:58
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-f16.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_F16_t1.stderr.txt
+# 2026-12-01 16:23:32
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-f16.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_F16_t2.stderr.txt
+# 2026-12-01 16:23:50
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q8_0_t1.stderr.txt
+# 2026-12-01 16:24:18
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q8_0_t2.stderr.txt
+# 2026-12-01 16:24:33
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q4_0.gguf -p 512 -n 128 -r 5 -t 1 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q4_0_t1.stderr.txt
+# 2026-12-01 16:24:56
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q4_0.gguf -p 512 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/gpt2_Q4_0_t2.stderr.txt
+# 2026-12-01 16:25:11
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q sentencepiece datasets huggingface_hub cmake
+# 2026-12-01 16:25:13
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 16:25:13
+lscpu
+# 2026-12-01 16:25:13
+free -h
+# 2026-12-01 16:25:13
+/tmp/ai624_venvs/llamacpp/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 16:25:13
+nvidia-smi -L
+# 2026-12-01 16:25:13
+/tmp/ai624_venvs/llamacpp/bin/cmake -S /tmp/ai624_scratch/llama.cpp -B /tmp/ai624_scratch/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_OPENSSL=OFF
+# 2026-12-01 16:25:15
+/tmp/ai624_venvs/llamacpp/bin/cmake --build /tmp/ai624_scratch/llama.cpp/build --config Release -j 4 --target llama-simple llama-bench llama-quantize llama-perplexity llama-imatrix llama-eval-callback
+# 2026-12-01 16:25:17
+cd /tmp/ai624_scratch/llama.cpp && git rev-parse --short HEAD
+# 2026-12-01 16:25:17
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --version
+# 2026-12-01 16:25:17
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q -e /tmp/ai624_scratch/llama.cpp/gguf-py
+# 2026-12-01 16:25:26
+gguf-dump /kaggle/working/ai624_a5/models/gpt2-f32.gguf 2>/dev/null | head -40
+# 2026-12-01 16:25:36
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 24 'The capital of France is'
+# 2026-12-01 16:25:37
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 16:25:39
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-eval-callback -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -p 'Hello world' -n 1 -t 2
+# 2026-12-01 16:25:42
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw --chunks 2 -c 512 -t 2
+# 2026-12-01 16:25:47
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf --chunks 2 -c 128 -t 2
+# 2026-12-01 16:25:50
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_k_m-imat.gguf Q4_K_M
+# 2026-12-01 16:25:58
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 8 Hello
+# 2026-12-01 16:26:09
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 16:26:20
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 16:36:45
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 16:49:00
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q6_k.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 16:57:32
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 17:06:57
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 17:15:43
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 17:24:35
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q6_k.gguf -p 0 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q6_K_tg_t2.stderr.txt
+# 2026-12-01 17:25:46
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m.gguf -p 0 -n 128 -r 5 -t 2 -o json 2> /kaggle/working/ai624_a5/logs/bench/qwen_Q3_K_M_tg_t2.stderr.txt
+# 2026-12-01 17:26:44
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf.part.gguf -c 512 --chunks 40 -t 4
+# 2026-12-01 17:38:23
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf.part Q3_K_M 4
+# 2026-12-01 17:39:52
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 17:48:30
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf.part Q2_K 4
+# 2026-12-01 17:50:46
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 17:59:37
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q sentencepiece datasets huggingface_hub cmake
+# 2026-12-01 17:59:39
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-01 17:59:39
+lscpu
+# 2026-12-01 17:59:39
+free -h
+# 2026-12-01 17:59:39
+/tmp/ai624_venvs/llamacpp/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-01 17:59:39
+nvidia-smi -L
+# 2026-12-01 17:59:40
+/tmp/ai624_venvs/llamacpp/bin/cmake -S /tmp/ai624_scratch/llama.cpp -B /tmp/ai624_scratch/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_OPENSSL=OFF
+# 2026-12-01 17:59:42
+/tmp/ai624_venvs/llamacpp/bin/cmake --build /tmp/ai624_scratch/llama.cpp/build --config Release -j 4 --target llama-simple llama-bench llama-quantize llama-perplexity llama-imatrix llama-eval-callback
+# 2026-12-01 17:59:45
+cd /tmp/ai624_scratch/llama.cpp && git rev-parse --short HEAD
+# 2026-12-01 17:59:45
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --version
+# 2026-12-01 17:59:45
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q -e /tmp/ai624_scratch/llama.cpp/gguf-py
+# 2026-12-01 17:59:55
+gguf-dump /kaggle/working/ai624_a5/models/gpt2-f32.gguf 2>/dev/null | head -40
+# 2026-12-01 18:00:08
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 24 'The capital of France is'
+# 2026-12-01 18:00:09
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 18:00:10
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-eval-callback -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -p 'Hello world' -n 1 -t 2
+# 2026-12-01 18:00:13
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw --chunks 2 -c 512 -t 2
+# 2026-12-01 18:00:18
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf --chunks 2 -c 128 -t 2
+# 2026-12-01 18:00:21
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_k_m-imat.gguf Q4_K_M
+# 2026-12-01 18:00:29
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 8 Hello
+# 2026-12-01 18:00:40
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-01 18:00:55
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench --help
+# 2026-12-01 18:00:55
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --help
+# 2026-12-01 18:01:00
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-0.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf.part Q8_0 4
+# 2026-12-01 18:03:23
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2
+# 2026-12-01 18:04:42
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2  -b 64 -ub 64 -mmp 0
+# 2026-12-01 18:04:42
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on
+# 2026-12-01 18:06:33
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64 -mmp 0
+# 2026-12-01 18:06:33
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 -ctk q8_0 -ctv q8_0 -fa on
+# 2026-12-01 18:16:16
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2
+# 2026-12-01 18:17:36
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2  -b 64 -ub 64 -mmp 0
+# 2026-12-01 18:17:36
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on
+# 2026-12-01 18:19:26
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64 -mmp 0
+# 2026-12-01 18:19:26
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 -ctk q8_0 -ctv q8_0 -fa on
+# 2026-12-01 18:29:08
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -p 0 -n 64 -d 2048 -r 3 -t 2
+# 2026-12-01 18:29:46
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -p 0 -n 64 -d 2048 -r 3 -t 2  -b 64 -ub 64 -mmp 0
+# 2026-12-01 18:29:46
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 
+# 2026-12-01 18:33:31
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on
+# 2026-12-01 18:35:37
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64 -mmp 0
+# 2026-12-01 18:35:37
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw -c 512 --chunks 40 -t 4 -ctk q8_0 -ctv q8_0 -fa on
+# 2026-12-02 03:45:45
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q 'torch<2.14' torchvision --index-url https://download.pytorch.org/whl/cpu
+# 2026-12-02 03:46:23
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q transformers
+# 2026-12-02 03:46:49
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q sentencepiece datasets huggingface_hub cmake
+# 2026-12-02 03:47:06
+df -h /kaggle/working/ai624_a5 /tmp/ai624_scratch | uniq
+# 2026-12-02 03:47:06
+lscpu
+# 2026-12-02 03:47:06
+free -h
+# 2026-12-02 03:47:06
+/tmp/ai624_venvs/llamacpp/bin/python -m pip list 2>/dev/null | grep -i -E 'torch|transformers|tvm|litert|quantizer|model-explorer|numpy|gguf|jax|xgboost'
+# 2026-12-02 03:47:06
+nvidia-smi -L
+# 2026-12-02 03:47:06
+git clone -q --depth 1 --branch b12223 https://github.com/ggml-org/llama.cpp /tmp/ai624_scratch/llama.cpp
+# 2026-12-02 03:47:12
+/tmp/ai624_venvs/llamacpp/bin/cmake -S /tmp/ai624_scratch/llama.cpp -B /tmp/ai624_scratch/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_OPENSSL=OFF
+# 2026-12-02 03:47:15
+/tmp/ai624_venvs/llamacpp/bin/cmake --build /tmp/ai624_scratch/llama.cpp/build --config Release -j 4 --target llama-simple llama-bench llama-quantize llama-perplexity llama-imatrix llama-eval-callback
+# 2026-12-02 03:53:04
+cd /tmp/ai624_scratch/llama.cpp && git rev-parse --short HEAD
+# 2026-12-02 03:53:04
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --version
+# 2026-12-02 03:53:04
+/tmp/ai624_venvs/llamacpp/bin/python -m pip install -q -e /tmp/ai624_scratch/llama.cpp/gguf-py
+# 2026-12-02 03:53:13
+gguf-dump /kaggle/working/ai624_a5/models/gpt2-f32.gguf 2>/dev/null | head -40
+# 2026-12-02 03:53:23
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 24 'The capital of France is'
+# 2026-12-02 03:53:24
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-02 03:53:24
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-eval-callback -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -p 'Hello world' -n 1 -t 2
+# 2026-12-02 03:53:25
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -f /kaggle/working/ai624_a5/data/wiki.test.raw --chunks 2 -c 512 -t 2
+# 2026-12-02 03:53:30
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /kaggle/working/ai624_a5/models/gpt2-f32.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf --chunks 2 -c 128 -t 2
+# 2026-12-02 03:53:33
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /kaggle/working/ai624_a5/models/gpt2-imatrix.gguf /kaggle/working/ai624_a5/models/gpt2-f32.gguf /kaggle/working/ai624_a5/models/gpt2-q4_k_m-imat.gguf Q4_K_M
+# 2026-12-02 03:53:41
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-simple -m /kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf -n 8 Hello
+# 2026-12-02 03:54:11
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf -p 64 -n 16 -t 2 -r 2
+# 2026-12-02 03:54:20
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench --help
+# 2026-12-02 03:54:20
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-perplexity --help
+# 2026-12-02 03:54:23
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-0.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf.part Q8_0 4
+# 2026-12-02 03:54:32
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-imatrix -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf -f /kaggle/working/ai624_a5/data/calib.train.txt -o /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf.part.gguf -c 512 --chunks 40 -t 4
+# 2026-12-02 04:05:05
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf.part Q3_K_M 4
+# 2026-12-02 04:06:37
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize --imatrix /tmp/ai624_scratch/qwen/qwen2.5-1.5b-imatrix.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf.part Q2_K 4
+# 2026-12-02 04:08:58
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-quantize /tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf.part Q4_K_M 4
+# 2026-12-02 04:12:51
+/tmp/ai624_scratch/llama.cpp/build/bin/llama-bench --help
+# 2026-12-02 04:12:51
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64
+# 2026-12-02 04:14:10
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q3_k_m-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64
+# 2026-12-02 04:15:55
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64
+# 2026-12-02 04:17:23
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k-imat.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64
+# 2026-12-02 04:19:07
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-0.5b-q8_0.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -b 64 -ub 64
+# 2026-12-02 04:19:45
+/tmp/ai624_venvs/llamacpp/bin/python -c 'import resource, subprocess, sys; r = subprocess.run(sys.argv[1:]); print("Maximum resident set size (kbytes):", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss); sys.exit(r.returncode)' /tmp/ai624_scratch/llama.cpp/build/bin/llama-bench -m /tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf -p 0 -n 64 -d 2048 -r 3 -t 2 -ctk q8_0 -ctv q8_0 -fa on -b 64 -ub 64

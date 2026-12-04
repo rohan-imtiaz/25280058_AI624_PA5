@@ -1,0 +1,184 @@
+{
+  "bpw_by_hand": {
+    "Q8_0": {
+      "bytes_per_block": 34,
+      "weights_per_block": 32,
+      "bpw": 8.5,
+      "layout": "fp16 d (2 B) + 32 x int8 qs (32 B)"
+    },
+    "Q4_0": {
+      "bytes_per_block": 18,
+      "weights_per_block": 32,
+      "bpw": 4.5,
+      "layout": "fp16 d (2 B) + 16 B qs: 32 x 4-bit, element j in the low nibble of byte j, element j+16 in the high nibble"
+    },
+    "Q4_K": {
+      "bytes_per_block": 144,
+      "weights_per_block": 256,
+      "bpw": 4.5,
+      "layout": "super-block of 256: fp16 d + fp16 dmin (4 B) + 12 B of 6-bit scales and mins for 8 sub-blocks of 32 + 128 B of 4-bit quants"
+    },
+    "Q6_K": {
+      "bytes_per_block": 210,
+      "weights_per_block": 256,
+      "bpw": 6.5625,
+      "layout": "128 B low 4 bits + 64 B high 2 bits + 16 x int8 scales + fp16 d"
+    },
+    "Q5_K": {
+      "bytes_per_block": 176,
+      "weights_per_block": 256,
+      "bpw": 5.5,
+      "layout": "d, dmin (4 B) + 12 B scales/mins + 32 B high bits + 128 B low 4 bits"
+    },
+    "Q3_K": {
+      "bytes_per_block": 110,
+      "weights_per_block": 256,
+      "bpw": 3.4375,
+      "layout": "32 B high-bit mask + 64 B low 2 bits + 12 B 6-bit scales + fp16 d"
+    },
+    "Q2_K": {
+      "bytes_per_block": 84,
+      "weights_per_block": 256,
+      "bpw": 2.625,
+      "layout": "16 B 4-bit scales/mins + 64 B 2-bit quants + fp16 d, dmin (4 B)"
+    }
+  },
+  "f32_header_and_metadata_bytes": 1775296,
+  "Q8_0": {
+    "nominal_type": "Q8_0",
+    "nominal_bpw": 8.5,
+    "predicted_bytes": 134349040.0,
+    "actual_bytes": 136659200,
+    "diff_pct": 1.7195210326772712,
+    "tensor_bytes": 134883888,
+    "header_bytes": 1775312,
+    "effective_bpw_all_tensors": 8.671430158426475,
+    "type_hist": {
+      "F32": {
+        "tensors": 99,
+        "elements": 907776,
+        "bytes": 3631104
+      },
+      "Q8_0": {
+        "tensors": 49,
+        "elements": 123532032,
+        "bytes": 131252784
+      }
+    },
+    "non_nominal_tensors": []
+  },
+  "Q4_0": {
+    "nominal_type": "Q4_0",
+    "nominal_bpw": 4.5,
+    "predicted_bytes": 72189808.0,
+    "actual_bytes": 84844064,
+    "diff_pct": 17.52914483440654,
+    "tensor_bytes": 83068758,
+    "header_bytes": 1775306,
+    "effective_bpw_all_tensors": 5.340333408421845,
+    "type_hist": {
+      "F32": {
+        "tensors": 99,
+        "elements": 907776,
+        "bytes": 3631104
+      },
+      "Q6_K": {
+        "tensors": 1,
+        "elements": 38597376,
+        "bytes": 31661910
+      },
+      "Q4_0": {
+        "tensors": 48,
+        "elements": 84934656,
+        "bytes": 47775744
+      }
+    },
+    "non_nominal_tensors": [
+      [
+        "token_embd.weight",
+        "Q6_K"
+      ]
+    ]
+  },
+  "Q4_K_M": {
+    "nominal_type": "Q4_K",
+    "nominal_bpw": 4.5,
+    "predicted_bytes": 72189808.0,
+    "actual_bytes": 91230752,
+    "diff_pct": 26.37622197305193,
+    "tensor_bytes": 89455446,
+    "header_bytes": 1775306,
+    "effective_bpw_all_tensors": 5.7509215057612435,
+    "type_hist": {
+      "F32": {
+        "tensors": 99,
+        "elements": 907776,
+        "bytes": 3631104
+      },
+      "Q6_K": {
+        "tensors": 13,
+        "elements": 63369984,
+        "bytes": 51983190
+      },
+      "Q4_K": {
+        "tensors": 36,
+        "elements": 60162048,
+        "bytes": 33841152
+      }
+    },
+    "non_nominal_tensors": [
+      [
+        "token_embd.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.0.attn_qkv.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.0.ffn_down.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.3.attn_qkv.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.3.ffn_down.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.6.attn_qkv.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.6.ffn_down.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.9.attn_qkv.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.9.ffn_down.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.10.attn_qkv.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.10.ffn_down.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.11.attn_qkv.weight",
+        "Q6_K"
+      ],
+      [
+        "blk.11.ffn_down.weight",
+        "Q6_K"
+      ]
+    ]
+  }
+}

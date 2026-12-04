@@ -1,0 +1,404 @@
+{
+  "bandwidth": {
+    "method": "C OpenMP copy b[i]=a[i], two 1.00 GiB arrays, best of 10 reps; bytes = read + written",
+    "source": "\n#include <stdio.h>\n#include <stdlib.h>\n#include <omp.h>\n/* Large-array copy b[i] = a[i]; bandwidth counts bytes read + bytes written. */\nint main(int argc, char **argv) {\n    size_t bytes = argc > 1 ? strtoull(argv[1], 0, 10) : (1ULL << 30);\n    int reps = argc > 2 ? atoi(argv[2]) : 10;\n    size_t n = bytes / sizeof(double);\n    double *a = aligned_alloc(64, n * sizeof(double)), *b = aligned_alloc(64, n * sizeof(double));\n    #pragma omp parallel for schedule(static)\n    for (size_t i = 0; i < n; i++) { a[i] = (double)(i & 1023); b[i] = 0.0; }\n    double best = 1e30, sum = 0.0;\n    for (int r = 0; r < reps; r++) {\n        double t0 = omp_get_wtime();\n        #pragma omp parallel for schedule(static)\n        for (size_t i = 0; i < n; i++) b[i] = a[i];\n        double t = omp_get_wtime() - t0;\n        if (t < best) best = t;\n        sum += b[(r * 7919) % n];\n    }\n    printf(\"threads=%d array_bytes=%zu best_s=%.6f GBps=%.3f check=%.1f\\n\",\n           omp_get_max_threads(), n * sizeof(double), best, 2.0 * n * sizeof(double) / best / 1e9, sum);\n    return 0;\n}\n",
+    "c": {
+      "1": 10.637,
+      "2": 20.655,
+      "4": 23.584
+    },
+    "numpy": {
+      "1": 10.142962247224233,
+      "2": 13.651060881758681
+    },
+    "used_GBps": {
+      "1": 10.637,
+      "2": 20.655
+    }
+  },
+  "predictions": {
+    "qwen_F16": {
+      "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-instruct-fp16.gguf",
+      "file_mb": 3560.416288,
+      "params_total": 1777088000,
+      "matmul_params_per_token": 1543569408,
+      "bpw_actual": 16.028092195771958,
+      "type_hist": {
+        "F16": {
+          "tensors": 198,
+          "elements": 1776943104,
+          "bytes": 3553886208
+        },
+        "F32": {
+          "tensors": 141,
+          "elements": 144896,
+          "bytes": 579584
+        }
+      },
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "tied_embeddings": false,
+      "bytes_per_token": 3089556480.0,
+      "bytes_breakdown": {
+        "output (LM head)": 466747392,
+        "token_embd: 1 row lookup": 3072.0,
+        "norms and biases (1-D)": 579584,
+        "FFN weights": 2312110080,
+        "attention weights": 308281344,
+        "KV cache read (avg 64 positions)": 1835008
+      },
+      "pred_tg_tps": {
+        "1": 3.442888993568423,
+        "2": 6.685425605166474
+      },
+      "flops_per_token_decode": 3098148864,
+      "ai_decode": 1.0027811059793281,
+      "flops_prefill": 1603207692288.0,
+      "bytes_prefill": 3102401536.0,
+      "ai_prefill": 516.7634407359964,
+      "prefill_tokens": 512
+    },
+    "qwen_Q8_0": {
+      "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q8_0.gguf",
+      "file_mb": 1894.532128,
+      "params_total": 1777088000,
+      "matmul_params_per_token": 1543569408,
+      "bpw_actual": 8.52870371304066,
+      "type_hist": {
+        "Q8_0": {
+          "tensors": 198,
+          "elements": 1776943104,
+          "bytes": 1888002048
+        },
+        "F32": {
+          "tensors": 141,
+          "elements": 144896,
+          "bytes": 579584
+        }
+      },
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "tied_embeddings": false,
+      "bytes_per_token": 1642458720.0,
+      "bytes_breakdown": {
+        "output (LM head)": 247959552,
+        "norms and biases (1-D)": 579584,
+        "token_embd: 1 row lookup": 1632.0,
+        "attention weights": 163774464,
+        "FFN weights": 1228308480,
+        "KV cache read (avg 64 positions)": 1835008
+      },
+      "pred_tg_tps": {
+        "1": 6.476266265005431,
+        "2": 12.575658522486338
+      },
+      "flops_per_token_decode": 3098148864,
+      "ai_decode": 1.8862872023961734,
+      "flops_prefill": 1603207692288.0,
+      "bytes_prefill": 1655303776.0,
+      "ai_prefill": 968.5277805395401,
+      "prefill_tokens": 512
+    },
+    "qwen_Q4_K_M": {
+      "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q4_k_m.gguf",
+      "file_mb": 1117.320736,
+      "params_total": 1777088000,
+      "matmul_params_per_token": 1543569408,
+      "bpw_actual": 5.029894911225555,
+      "type_hist": {
+        "Q6_K": {
+          "tensors": 29,
+          "elements": 431554560,
+          "bytes": 354009600
+        },
+        "F32": {
+          "tensors": 141,
+          "elements": 144896,
+          "bytes": 579584
+        },
+        "Q4_K": {
+          "tensors": 169,
+          "elements": 1345388544,
+          "bytes": 756781056
+        }
+      },
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "tied_embeddings": false,
+      "bytes_per_token": 981933408.0,
+      "bytes_breakdown": {
+        "output (LM head)": 191439360,
+        "norms and biases (1-D)": 579584,
+        "token_embd: 1 row lookup": 864.0,
+        "attention weights": 88123392,
+        "FFN weights": 699955200,
+        "KV cache read (avg 64 positions)": 1835008
+      },
+      "pred_tg_tps": {
+        "1": 10.832710154617736,
+        "2": 21.03503132872326
+      },
+      "flops_per_token_decode": 3098148864,
+      "ai_decode": 3.155151702507305,
+      "flops_prefill": 1603207692288.0,
+      "bytes_prefill": 994778464.0,
+      "ai_prefill": 1611.6228389600521,
+      "prefill_tokens": 512
+    },
+    "qwen_Q2_K": {
+      "file": "/tmp/ai624_scratch/qwen/qwen2.5-1.5b-q2_k.gguf",
+      "file_mb": 752.88016,
+      "params_total": 1777088000,
+      "matmul_params_per_token": 1543569408,
+      "bpw_actual": 3.38927575899449,
+      "type_hist": {
+        "Q6_K": {
+          "tensors": 1,
+          "elements": 233373696,
+          "bytes": 191439360
+        },
+        "F32": {
+          "tensors": 141,
+          "elements": 144896,
+          "bytes": 579584
+        },
+        "Q2_K": {
+          "tensors": 113,
+          "elements": 1081147392,
+          "bytes": 354751488
+        },
+        "Q3_K": {
+          "tensors": 56,
+          "elements": 451411968,
+          "bytes": 193966080
+        },
+        "Q4_K": {
+          "tensors": 28,
+          "elements": 11010048,
+          "bytes": 6193152
+        }
+      },
+      "hparams": {
+        "arch": "qwen2",
+        "n_layer": 28,
+        "n_embd": 1536,
+        "n_head": 12,
+        "n_kv_head": 2,
+        "d_head": 128,
+        "n_ff": 8960,
+        "n_ctx_train": 8192
+      },
+      "tied_embeddings": false,
+      "bytes_per_token": 672189432.0,
+      "bytes_breakdown": {
+        "output (LM head)": 191439360,
+        "norms and biases (1-D)": 579584,
+        "token_embd: 1 row lookup": 504.0,
+        "attention weights": 59867136,
+        "FFN weights": 418467840,
+        "KV cache read (avg 64 positions)": 1835008
+      },
+      "pred_tg_tps": {
+        "1": 15.824408259962052,
+        "2": 30.727945154603383
+      },
+      "flops_per_token_decode": 3098148864,
+      "ai_decode": 4.6090413156034264,
+      "flops_prefill": 1603207692288.0,
+      "bytes_prefill": 685034488.0,
+      "ai_prefill": 2340.331356117066,
+      "prefill_tokens": 512
+    },
+    "gpt2_F16": {
+      "file": "/kaggle/working/ai624_a5/models/gpt2-f16.gguf",
+      "file_mb": 252.470464,
+      "params_total": 124439808,
+      "matmul_params_per_token": 123532032,
+      "bpw_actual": 16.23084882933924,
+      "type_hist": {
+        "F32": {
+          "tensors": 99,
+          "elements": 907776,
+          "bytes": 3631104
+        },
+        "F16": {
+          "tensors": 49,
+          "elements": 123532032,
+          "bytes": 247064064
+        }
+      },
+      "hparams": {
+        "arch": "gpt2",
+        "n_layer": 12,
+        "n_embd": 768,
+        "n_head": 12,
+        "n_kv_head": 12,
+        "d_head": 64,
+        "n_ff": 3072,
+        "n_ctx_train": 1024
+      },
+      "tied_embeddings": true,
+      "bytes_per_token": 249913344.0,
+      "bytes_breakdown": {
+        "norms and biases (1-D)": 485376,
+        "attention weights": 56623104,
+        "FFN weights": 113246208,
+        "position_embd: 1 row": 3072.0,
+        "token_embd: 1 row lookup": 1536.0,
+        "token_embd as tied LM head (full read)": 77194752,
+        "KV cache read (avg 64 positions)": 2359296
+      },
+      "pred_tg_tps": {
+        "1": 42.56275327179008,
+        "2": 82.64864800496608
+      },
+      "flops_per_token_decode": 249423360,
+      "ai_decode": 0.9980393844035795,
+      "flops_prefill": 131338076160.0,
+      "bytes_prefill": 266428416.0,
+      "ai_prefill": 492.95821418688314,
+      "prefill_tokens": 512
+    },
+    "gpt2_Q8_0": {
+      "file": "/kaggle/working/ai624_a5/models/gpt2-q8_0.gguf",
+      "file_mb": 136.6592,
+      "params_total": 124439808,
+      "matmul_params_per_token": 123532032,
+      "bpw_actual": 8.785561610638293,
+      "type_hist": {
+        "F32": {
+          "tensors": 99,
+          "elements": 907776,
+          "bytes": 3631104
+        },
+        "Q8_0": {
+          "tensors": 49,
+          "elements": 123532032,
+          "bytes": 131252784
+        }
+      },
+      "hparams": {
+        "arch": "gpt2",
+        "n_layer": 12,
+        "n_embd": 768,
+        "n_head": 12,
+        "n_kv_head": 12,
+        "d_head": 64,
+        "n_ff": 3072,
+        "n_ctx_train": 1024
+      },
+      "tied_embeddings": true,
+      "bytes_per_token": 134101344.0,
+      "bytes_breakdown": {
+        "norms and biases (1-D)": 485376,
+        "position_embd: 1 row": 3072.0,
+        "token_embd: 1 row lookup": 816.0,
+        "token_embd as tied LM head (full read)": 41009712,
+        "attention weights": 30081024,
+        "FFN weights": 60162048,
+        "KV cache read (avg 64 positions)": 2359296
+      },
+      "pred_tg_tps": {
+        "1": 79.3206069582718,
+        "2": 154.0253019388083
+      },
+      "flops_per_token_decode": 249423360,
+      "ai_decode": 1.8599616719725047,
+      "flops_prefill": 131338076160.0,
+      "bytes_prefill": 150616416.0,
+      "ai_prefill": 872.0037274024633,
+      "prefill_tokens": 512
+    },
+    "gpt2_Q4_0": {
+      "file": "/kaggle/working/ai624_a5/models/gpt2-q4_0.gguf",
+      "file_mb": 84.844064,
+      "params_total": 124439808,
+      "matmul_params_per_token": 123532032,
+      "bpw_actual": 5.4544644749050075,
+      "type_hist": {
+        "F32": {
+          "tensors": 99,
+          "elements": 907776,
+          "bytes": 3631104
+        },
+        "Q6_K": {
+          "tensors": 1,
+          "elements": 38597376,
+          "bytes": 31661910
+        },
+        "Q4_0": {
+          "tensors": 48,
+          "elements": 84934656,
+          "bytes": 47775744
+        }
+      },
+      "hparams": {
+        "arch": "gpt2",
+        "n_layer": 12,
+        "n_embd": 768,
+        "n_head": 12,
+        "n_kv_head": 12,
+        "d_head": 64,
+        "n_ff": 3072,
+        "n_ctx_train": 1024
+      },
+      "tied_embeddings": true,
+      "bytes_per_token": 82286028.0,
+      "bytes_breakdown": {
+        "norms and biases (1-D)": 485376,
+        "position_embd: 1 row": 3072.0,
+        "token_embd: 1 row lookup": 630.0,
+        "token_embd as tied LM head (full read)": 31661910,
+        "attention weights": 15925248,
+        "FFN weights": 31850496,
+        "KV cache read (avg 64 positions)": 2359296
+      },
+      "pred_tg_tps": {
+        "1": 129.268604385668,
+        "2": 251.01466800657823
+      },
+      "flops_per_token_decode": 249423360,
+      "ai_decode": 3.0311751103115587,
+      "flops_prefill": 131338076160.0,
+      "bytes_prefill": 98801100.0,
+      "ai_prefill": 1329.317954557186,
+      "prefill_tokens": 512
+    }
+  },
+  "n_kv_avg": 64,
+  "cpu": {
+    "mhz": 2200.0,
+    "simd_fp32_lanes": 8,
+    "flops_per_cycle_per_core": 32,
+    "peak_gflops_per_core": 70.4,
+    "assumption": "2 FMA units per core, all cores at the listed clock",
+    "L1d": "64 KiB (2 instances)",
+    "L2": "512 KiB (2 instances)",
+    "L3": "55 MiB (1 instance)",
+    "model": "Intel(R) Xeon(R) CPU @ 2.20GHz"
+  }
+}

@@ -1,0 +1,1503 @@
+{
+  "code": "def dequant_q8_0(raw):\n    \"\"\"block_q8_0 (ggml-common.h): fp16 d, then 32 int8 qs.  x = d * q.\n    raw: uint8 array (rows, bytes_per_row) as stored in the file -> float32 (rows, cols).\"\"\"\n    raw = np.ascontiguousarray(raw, dtype = np.uint8)\n    rows, bpr = raw.shape\n    nb = bpr // 34\n    b = raw.reshape(rows, nb, 34)\n    d = b[:, :, :2].copy().view(np.float16).astype(np.float32) # (rows, nb, 1)\n    q = b[:, :, 2:].view(np.int8).astype(np.float32) # (rows, nb, 32)\n    return (d * q).reshape(rows, nb * 32)\n\n\ndef dequant_q4_0(raw):\n    \"\"\"block_q4_0 (ggml-common.h): fp16 d, then 16 bytes qs holding 32 4-bit values.\n    Byte j holds element j in its low nibble and element j + 16 in its high nibble.\n    x = d * (q - 8).\"\"\"\n    raw = np.ascontiguousarray(raw, dtype = np.uint8)\n    rows, bpr = raw.shape\n    nb = bpr // 18\n    b = raw.reshape(rows, nb, 18)\n    d = b[:, :, :2].copy().view(np.float16).astype(np.float32) # (rows, nb, 1)\n    qs = b[:, :, 2:] # (rows, nb, 16)\n    lo = (qs & 0x0F).astype(np.int8) - 8 # elements 0..15\n    hi = (qs >> 4).astype(np.int8) - 8 # elements 16..31\n    q = np.concatenate([lo, hi], axis = -1).astype(np.float32) # (rows, nb, 32)\n    return (d * q).reshape(rows, nb * 32)\n",
+  "layouts": {
+    "Q8_0": [
+      34,
+      32,
+      "fp16 d (2 B) + 32 x int8 qs (32 B)"
+    ],
+    "Q4_0": [
+      18,
+      32,
+      "fp16 d (2 B) + 16 B qs: 32 x 4-bit, element j in the low nibble of byte j, element j+16 in the high nibble"
+    ]
+  },
+  "Q8_0": {
+    "file": "/kaggle/working/ai624_a5/models/gpt2-q8_0-pure.gguf",
+    "types_in_file": {
+      "F32": 99,
+      "Q8_0": 49
+    },
+    "classes": {
+      "embeddings": {
+        "tensors": 1,
+        "max_abs_err": 0.006913885474205017,
+        "rmse": 0.0007967714502292337,
+        "rel_err_fro": 0.005544838933885102
+      },
+      "attention": {
+        "tensors": 24,
+        "max_abs_err": 0.03531789779663086,
+        "rmse": 0.000750945215033625,
+        "rel_err_fro": 0.005510150706915193
+      },
+      "mlp": {
+        "tensors": 24,
+        "max_abs_err": 0.06414175033569336,
+        "rmse": 0.0007279533099001607,
+        "rel_err_fro": 0.005697836712820762
+      }
+    },
+    "per_tensor": [
+      {
+        "name": "token_embd.weight",
+        "class": "embeddings",
+        "shape": [
+          50257,
+          768
+        ],
+        "max_abs_err": 0.006913885474205017,
+        "rmse": 0.0007967714502292337,
+        "rel_err_fro": 0.005546582632651039,
+        "max_abs_w": 1.785156488418579,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.012937426567077637,
+        "rmse": 0.0007970436878846865,
+        "rel_err_fro": 0.005405120372607464,
+        "max_abs_w": 3.317139148712158,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.010731130838394165,
+        "rmse": 0.0011664741321334247,
+        "rel_err_fro": 0.005843581742816764,
+        "max_abs_w": 2.8436343669891357,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.024005427956581116,
+        "rmse": 0.0005918452369805897,
+        "rel_err_fro": 0.0067281975124291364,
+        "max_abs_w": 6.143251895904541,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.018047645688056946,
+        "rmse": 0.0008263547105359695,
+        "rel_err_fro": 0.005853599944300498,
+        "max_abs_w": 4.587719440460205,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.018504798412322998,
+        "rmse": 0.0005628259280197993,
+        "rel_err_fro": 0.005522357901969763,
+        "max_abs_w": 4.726237773895264,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.004770644009113312,
+        "rmse": 0.0007766641906711863,
+        "rel_err_fro": 0.0055453277672029505,
+        "max_abs_w": 1.2382850646972656,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.05085672065615654,
+        "rmse": 0.000556408629961896,
+        "rel_err_fro": 0.006381534771355626,
+        "max_abs_w": 13.736218452453613,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.008585944771766663,
+        "rmse": 0.0007145293267714454,
+        "rel_err_fro": 0.005466047072473158,
+        "max_abs_w": 2.2892165184020996,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.008909933269023895,
+        "rmse": 0.00043958942599901487,
+        "rel_err_fro": 0.005424662137359008,
+        "max_abs_w": 2.2955470085144043,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.006592020392417908,
+        "rmse": 0.0008558791436152598,
+        "rel_err_fro": 0.005606166897704949,
+        "max_abs_w": 1.6774147748947144,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.05574619770050049,
+        "rmse": 0.0005917107627927036,
+        "rel_err_fro": 0.006356525546711382,
+        "max_abs_w": 15.068066596984863,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.04122722148895264,
+        "rmse": 0.0007390199769332797,
+        "rel_err_fro": 0.00553067218760654,
+        "max_abs_w": 10.555802345275879,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.007852911949157715,
+        "rmse": 0.00045109453410881303,
+        "rel_err_fro": 0.005362194061756362,
+        "max_abs_w": 2.093752145767212,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.007430054247379303,
+        "rmse": 0.0007818524738799765,
+        "rel_err_fro": 0.005513512111423699,
+        "max_abs_w": 1.8960033655166626,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.06414175033569336,
+        "rmse": 0.0005673839298245092,
+        "rel_err_fro": 0.0061802719996154505,
+        "max_abs_w": 17.10232925415039,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.010408855974674225,
+        "rmse": 0.00069837000664608,
+        "rel_err_fro": 0.0053859096551070905,
+        "max_abs_w": 2.643746852874756,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.007352948188781738,
+        "rmse": 0.0004983449667673834,
+        "rel_err_fro": 0.005359758068003218,
+        "max_abs_w": 1.8387548923492432,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.012868285179138184,
+        "rmse": 0.0008130146914563693,
+        "rel_err_fro": 0.005551978131693455,
+        "max_abs_w": 3.334056854248047,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.018672509118914604,
+        "rmse": 0.0005344756531890445,
+        "rel_err_fro": 0.005873433162016261,
+        "max_abs_w": 4.777113437652588,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.008144657127559185,
+        "rmse": 0.0006992895756702606,
+        "rel_err_fro": 0.005389368408958946,
+        "max_abs_w": 2.161364793777466,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.007510356605052948,
+        "rmse": 0.0005049473189148513,
+        "rel_err_fro": 0.00538468455722268,
+        "max_abs_w": 1.9833359718322754,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.005340751260519028,
+        "rmse": 0.0006961919437157898,
+        "rel_err_fro": 0.005438480678395737,
+        "max_abs_w": 1.3923866748809814,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.010945288464426994,
+        "rmse": 0.0005592997621423715,
+        "rel_err_fro": 0.005744867870211224,
+        "max_abs_w": 2.840672254562378,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.00665755569934845,
+        "rmse": 0.0006808676996386581,
+        "rel_err_fro": 0.00537064655405154,
+        "max_abs_w": 1.9645612239837646,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.006785929203033447,
+        "rmse": 0.0006109314202686042,
+        "rel_err_fro": 0.0053736705181787565,
+        "max_abs_w": 1.858312964439392,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.0062675923109054565,
+        "rmse": 0.0006913047683510551,
+        "rel_err_fro": 0.0054493649053282125,
+        "max_abs_w": 1.6261327266693115,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.010315582156181335,
+        "rmse": 0.0006165137440622695,
+        "rel_err_fro": 0.0057440296313655435,
+        "max_abs_w": 2.7699458599090576,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.008315205574035645,
+        "rmse": 0.00067998684744429,
+        "rel_err_fro": 0.005380187662065731,
+        "max_abs_w": 2.13280987739563,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.008770465850830078,
+        "rmse": 0.0006136555532243284,
+        "rel_err_fro": 0.00538685357601303,
+        "max_abs_w": 2.2343900203704834,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.007036099210381508,
+        "rmse": 0.0007006284614351049,
+        "rel_err_fro": 0.005431841965516617,
+        "max_abs_w": 1.805177092552185,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.017503654584288597,
+        "rmse": 0.0006747900467066303,
+        "rel_err_fro": 0.005683191968123135,
+        "max_abs_w": 4.532768249511719,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.004869937896728516,
+        "rmse": 0.000679078799303414,
+        "rel_err_fro": 0.005369411458494392,
+        "max_abs_w": 1.2321834564208984,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.0115281343460083,
+        "rmse": 0.0006570178141751328,
+        "rel_err_fro": 0.005369394298587589,
+        "max_abs_w": 2.939852714538574,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.007593750953674316,
+        "rmse": 0.0006893801823950716,
+        "rel_err_fro": 0.005431169744931372,
+        "max_abs_w": 1.948027491569519,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.021006718277931213,
+        "rmse": 0.0007759344757849222,
+        "rel_err_fro": 0.005730549818981103,
+        "max_abs_w": 5.3740081787109375,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.005523756146430969,
+        "rmse": 0.0006837962137120995,
+        "rel_err_fro": 0.005371667458078549,
+        "max_abs_w": 1.4544461965560913,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.007623493671417236,
+        "rmse": 0.0007324984518863183,
+        "rel_err_fro": 0.00535375996695011,
+        "max_abs_w": 1.9868767261505127,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.007666992023587227,
+        "rmse": 0.0006872588257859028,
+        "rel_err_fro": 0.0054450707983937285,
+        "max_abs_w": 1.9860024452209473,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.01901644468307495,
+        "rmse": 0.0008931226187212627,
+        "rel_err_fro": 0.0057298088913242525,
+        "max_abs_w": 5.487473964691162,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.010513350367546082,
+        "rmse": 0.0006870441621202847,
+        "rel_err_fro": 0.0053823282414485205,
+        "max_abs_w": 2.7817769050598145,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.016331851482391357,
+        "rmse": 0.0007889837938556851,
+        "rel_err_fro": 0.005380880803189098,
+        "max_abs_w": 4.212166786193848,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.007413584738969803,
+        "rmse": 0.0006915214531682946,
+        "rel_err_fro": 0.005459095824601568,
+        "max_abs_w": 1.8937952518463135,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.04127192497253418,
+        "rmse": 0.001036425091218809,
+        "rel_err_fro": 0.0058178965840065275,
+        "max_abs_w": 11.050446510314941,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.009798459708690643,
+        "rmse": 0.0006900630964831532,
+        "rel_err_fro": 0.0054043060113202505,
+        "max_abs_w": 2.553544282913208,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.03531789779663086,
+        "rmse": 0.0009128154254450159,
+        "rel_err_fro": 0.005017499261462595,
+        "max_abs_w": 8.881817817687988,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.008930519223213196,
+        "rmse": 0.0007067466195526071,
+        "rel_err_fro": 0.005501068209227368,
+        "max_abs_w": 2.307142496109009,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.035565346479415894,
+        "rmse": 0.0012083910148332694,
+        "rel_err_fro": 0.006096259790846779,
+        "max_abs_w": 9.211531639099121,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.00770734716206789,
+        "rmse": 0.0007062798906881671,
+        "rel_err_fro": 0.005432211768634976,
+        "max_abs_w": 1.9648672342300415,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      }
+    ],
+    "all_bit_exact_vs_reference": true,
+    "max_diff_vs_reference": 0.0,
+    "seconds_mine": 0.5369343180009309,
+    "seconds_reference": 0.6024638290009534,
+    "example_block": {
+      "tensor": "token_embd.weight",
+      "first_block_bytes_hex": "bc17c6eb1247e6d681d10dc7a0dc27f70642ffd5127dd7eef4cf47dde519dad017d1",
+      "d": 0.001888275146484375,
+      "first_8_values_mine": [
+        -0.10951995849609375,
+        -0.039653778076171875,
+        0.03398895263671875,
+        0.13406753540039062,
+        -0.04909515380859375,
+        -0.07930755615234375,
+        -0.23981094360351562,
+        -0.08874893188476562
+      ],
+      "first_8_values_orig": [
+        -0.11010301113128662,
+        -0.03926672413945198,
+        0.03310750797390938,
+        0.13382644951343536,
+        -0.04847569391131401,
+        -0.07891767472028732,
+        -0.2397741675376892,
+        -0.08947388082742691
+      ]
+    }
+  },
+  "Q4_0": {
+    "file": "/kaggle/working/ai624_a5/models/gpt2-q4_0-pure.gguf",
+    "types_in_file": {
+      "F32": 99,
+      "Q4_0": 49
+    },
+    "classes": {
+      "embeddings": {
+        "tensors": 1,
+        "max_abs_err": 0.10662777721881866,
+        "rmse": 0.012771892631439317,
+        "rel_err_fro": 0.08888130655513621
+      },
+      "attention": {
+        "tensors": 24,
+        "max_abs_err": 0.6385068893432617,
+        "rmse": 0.012035106285503815,
+        "rel_err_fro": 0.08830903783560155
+      },
+      "mlp": {
+        "tensors": 24,
+        "max_abs_err": 1.025720238685608,
+        "rmse": 0.011552498047858456,
+        "rel_err_fro": 0.09042372169570317
+      }
+    },
+    "per_tensor": [
+      {
+        "name": "token_embd.weight",
+        "class": "embeddings",
+        "shape": [
+          50257,
+          768
+        ],
+        "max_abs_err": 0.10662777721881866,
+        "rmse": 0.012771892631439317,
+        "rel_err_fro": 0.08890925727248984,
+        "max_abs_w": 1.785156488418579,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.23485779762268066,
+        "rmse": 0.012827953997474119,
+        "rel_err_fro": 0.0869922647209408,
+        "max_abs_w": 3.317139148712158,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.18262267112731934,
+        "rmse": 0.018648300312233926,
+        "rel_err_fro": 0.09342073196242029,
+        "max_abs_w": 2.8436343669891357,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.34936386346817017,
+        "rmse": 0.008547061679102411,
+        "rel_err_fro": 0.09716445370295569,
+        "max_abs_w": 6.143251895904541,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.0.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.21943128108978271,
+        "rmse": 0.013183206913618148,
+        "rel_err_fro": 0.09338510239168979,
+        "max_abs_w": 4.587719440460205,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.28387343883514404,
+        "rmse": 0.009011344567071219,
+        "rel_err_fro": 0.08841787025061563,
+        "max_abs_w": 4.726237773895264,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.09136849641799927,
+        "rmse": 0.012445234135205738,
+        "rel_err_fro": 0.08885809755134755,
+        "max_abs_w": 1.2382850646972656,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.35531333088874817,
+        "rmse": 0.008078960693466999,
+        "rel_err_fro": 0.09265882268092199,
+        "max_abs_w": 13.736218452453613,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.1.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.14253491163253784,
+        "rmse": 0.011458955305708436,
+        "rel_err_fro": 0.08765936786021097,
+        "max_abs_w": 2.2892165184020996,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.13964879512786865,
+        "rmse": 0.007072787696223168,
+        "rel_err_fro": 0.08728026961541437,
+        "max_abs_w": 2.2955470085144043,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.09843578189611435,
+        "rmse": 0.013686499699774677,
+        "rel_err_fro": 0.08964910774460369,
+        "max_abs_w": 1.6774147748947144,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.8810728192329407,
+        "rmse": 0.008994812426570301,
+        "rel_err_fro": 0.09662787728842086,
+        "max_abs_w": 15.068066596984863,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.2.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.6208492517471313,
+        "rmse": 0.011813138841034033,
+        "rel_err_fro": 0.08840708028970937,
+        "max_abs_w": 10.555802345275879,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.12318873405456543,
+        "rmse": 0.007233639399456097,
+        "rel_err_fro": 0.08598680608994622,
+        "max_abs_w": 2.093752145767212,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.11419925838708878,
+        "rmse": 0.012533547113404753,
+        "rel_err_fro": 0.08838478628317657,
+        "max_abs_w": 1.8960033655166626,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 1.025720238685608,
+        "rmse": 0.00882835323348304,
+        "rel_err_fro": 0.09616349956983393,
+        "max_abs_w": 17.10232925415039,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.3.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.15567749738693237,
+        "rmse": 0.01120533379439573,
+        "rel_err_fro": 0.08641682044990269,
+        "max_abs_w": 2.643746852874756,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.1293630599975586,
+        "rmse": 0.008008202794764701,
+        "rel_err_fro": 0.08612915229758891,
+        "max_abs_w": 1.8387548923492432,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.2066899687051773,
+        "rmse": 0.013012322108496122,
+        "rel_err_fro": 0.08885956004006232,
+        "max_abs_w": 3.334056854248047,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.23938775062561035,
+        "rmse": 0.008473207806468956,
+        "rel_err_fro": 0.09311335216529815,
+        "max_abs_w": 4.777113437652588,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.4.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.13395355641841888,
+        "rmse": 0.011223707399836724,
+        "rel_err_fro": 0.08650020849245338,
+        "max_abs_w": 2.161364793777466,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.1029278039932251,
+        "rmse": 0.008096849779074846,
+        "rel_err_fro": 0.08634362503643081,
+        "max_abs_w": 1.9833359718322754,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.08311040699481964,
+        "rmse": 0.011160945933441503,
+        "rel_err_fro": 0.08718657169123752,
+        "max_abs_w": 1.3923866748809814,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.1683129072189331,
+        "rmse": 0.0089523413079694,
+        "rel_err_fro": 0.09195429968773293,
+        "max_abs_w": 2.840672254562378,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.5.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.12065787613391876,
+        "rmse": 0.010932812676237552,
+        "rel_err_fro": 0.08623741845425376,
+        "max_abs_w": 1.9645612239837646,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.11434280872344971,
+        "rmse": 0.009823875515632118,
+        "rel_err_fro": 0.08640948636984394,
+        "max_abs_w": 1.858312964439392,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.09281529486179352,
+        "rmse": 0.01107754850705686,
+        "rel_err_fro": 0.08732126094748678,
+        "max_abs_w": 1.6261327266693115,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.19042682647705078,
+        "rmse": 0.009858620470389108,
+        "rel_err_fro": 0.09185230443229385,
+        "max_abs_w": 2.7699458599090576,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.6.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.1323607712984085,
+        "rmse": 0.010918550798365812,
+        "rel_err_fro": 0.08638968902676673,
+        "max_abs_w": 2.13280987739563,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.18890976905822754,
+        "rmse": 0.009849385509158265,
+        "rel_err_fro": 0.08646087739736205,
+        "max_abs_w": 2.2343900203704834,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.11074696481227875,
+        "rmse": 0.011240003596849887,
+        "rel_err_fro": 0.08714165437251457,
+        "max_abs_w": 1.805177092552185,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.2654467225074768,
+        "rmse": 0.01081057722462992,
+        "rel_err_fro": 0.09104844677784808,
+        "max_abs_w": 4.532768249511719,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.7.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.07276678085327148,
+        "rmse": 0.010893494050725998,
+        "rel_err_fro": 0.08613382105140975,
+        "max_abs_w": 1.2321834564208984,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.21883511543273926,
+        "rmse": 0.010539395429933407,
+        "rel_err_fro": 0.08613186508967145,
+        "max_abs_w": 2.939852714538574,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.11539682000875473,
+        "rmse": 0.011055809403154636,
+        "rel_err_fro": 0.08710139784918784,
+        "max_abs_w": 1.948027491569519,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.327327698469162,
+        "rmse": 0.012422367627518095,
+        "rel_err_fro": 0.09174356699021151,
+        "max_abs_w": 5.3740081787109375,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.8.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.08430051803588867,
+        "rmse": 0.01098291531818678,
+        "rel_err_fro": 0.08627799865878394,
+        "max_abs_w": 1.4544461965560913,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.1723949909210205,
+        "rmse": 0.01174966614099876,
+        "rel_err_fro": 0.08587716745163766,
+        "max_abs_w": 1.9868767261505127,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.1221754252910614,
+        "rmse": 0.011018262308943797,
+        "rel_err_fro": 0.08729639561756526,
+        "max_abs_w": 1.9860024452209473,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.33436957001686096,
+        "rmse": 0.014320588841680318,
+        "rel_err_fro": 0.09187342874770925,
+        "max_abs_w": 5.487473964691162,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.9.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.15831759572029114,
+        "rmse": 0.011019077327651646,
+        "rel_err_fro": 0.08632384112295079,
+        "max_abs_w": 2.7817769050598145,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.28152036666870117,
+        "rmse": 0.012651204373845655,
+        "rel_err_fro": 0.08628139548947161,
+        "max_abs_w": 4.212166786193848,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.11745832860469818,
+        "rmse": 0.011082189764040212,
+        "rel_err_fro": 0.08748641938891266,
+        "max_abs_w": 1.8937952518463135,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.6117343902587891,
+        "rmse": 0.016560625166818565,
+        "rel_err_fro": 0.09296186034413896,
+        "max_abs_w": 11.050446510314941,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.10.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.1566610187292099,
+        "rmse": 0.01106974865912397,
+        "rel_err_fro": 0.0866939697647868,
+        "max_abs_w": 2.553544282913208,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.attn_output.weight",
+        "class": "attention",
+        "shape": [
+          768,
+          768
+        ],
+        "max_abs_err": 0.6385068893432617,
+        "rmse": 0.014740241896354159,
+        "rel_err_fro": 0.08102311898670887,
+        "max_abs_w": 8.881817817687988,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.attn_qkv.weight",
+        "class": "attention",
+        "shape": [
+          2304,
+          768
+        ],
+        "max_abs_err": 0.14171691238880157,
+        "rmse": 0.011334410635044796,
+        "rel_err_fro": 0.08822308347826456,
+        "max_abs_w": 2.307142496109009,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.ffn_down.weight",
+        "class": "mlp",
+        "shape": [
+          768,
+          3072
+        ],
+        "max_abs_err": 0.5545164346694946,
+        "rmse": 0.01896290382458726,
+        "rel_err_fro": 0.09566670612779749,
+        "max_abs_w": 9.211531639099121,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      },
+      {
+        "name": "blk.11.ffn_up.weight",
+        "class": "mlp",
+        "shape": [
+          3072,
+          768
+        ],
+        "max_abs_err": 0.12117363512516022,
+        "rmse": 0.011333861829117232,
+        "rel_err_fro": 0.08717215147131269,
+        "max_abs_w": 1.9648672342300415,
+        "ref_max_diff": 0.0,
+        "ref_bit_exact": true
+      }
+    ],
+    "all_bit_exact_vs_reference": true,
+    "max_diff_vs_reference": 0.0,
+    "seconds_mine": 0.5269110399985948,
+    "seconds_reference": 0.897047457998724,
+    "example_block": {
+      "tensor": "token_embd.weight",
+      "first_block_bytes_hex": "ac27845799fc56757055c96462a66a57985c",
+      "d": 0.02996826171875,
+      "first_8_values_mine": [
+        -0.119873046875,
+        -0.02996826171875,
+        0.02996826171875,
+        0.119873046875,
+        -0.0599365234375,
+        -0.08990478515625,
+        -0.23974609375,
+        -0.08990478515625
+      ],
+      "first_8_values_orig": [
+        -0.11010301113128662,
+        -0.03926672413945198,
+        0.03310750797390938,
+        0.13382644951343536,
+        -0.04847569391131401,
+        -0.07891767472028732,
+        -0.2397741675376892,
+        -0.08947388082742691
+      ]
+    }
+  }
+}
